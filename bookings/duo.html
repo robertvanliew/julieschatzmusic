@@ -1633,18 +1633,18 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         </div>
         <div class="field-row">
           <div class="field-group">
-            <label class="field-label" for="duo-start_time">Start Time (optional)</label>
-            <input id="duo-start_time" type="time" name="start_time" step="900">
+            <label class="field-label" for="duo-start_time">Start time (approximate)</label>
+            <select id="duo-start_time" name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="duo-end_time">End Time (optional)</label>
-            <input id="duo-end_time" type="time" name="end_time" step="900">
+            <label class="field-label" for="duo-hours">How long do you need music?</label>
+            <select id="duo-hours" name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="duo-venue">Venue Name + City</label>
-          <input id="duo-venue" type="text" name="venue" placeholder="e.g. The Plaza, New York, NY" required minlength="5">
+          <label class="field-label" for="duo-venue">Venue or town</label>
+          <input id="duo-venue" type="text" name="venue" placeholder="Venue name, or just the town for now" required minlength="2">
         </div>
 
         <div class="field-row">
@@ -1661,23 +1661,9 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="duo-hours">Event Length</label>
-            <select id="duo-hours" name="event_hours" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="30-min">30 minutes (ceremony only)</option>
-              <option value="1-hr">1 hour</option>
-              <option value="1.5-hr">1.5 hours</option>
-              <option value="2-hr">2 hours</option>
-              <option value="3-hr">3 hours</option>
-              <option value="4-hr">4 hours</option>
-              <option value="5-plus-hr">5+ hours</option>
-              <option value="not-sure">Not sure yet</option>
-            </select>
+            <label class="field-label" for="duo-referral">How Did You Hear About The Duo?</label>
+            <input id="duo-referral" type="text" name="referral" placeholder="Instagram, planner, friend…">
           </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="duo-referral">How Did You Hear About The Duo?</label>
-          <input id="duo-referral" type="text" name="referral" placeholder="Instagram, planner, friend…">
         </div>
 
         <div class="field-group">
@@ -1685,7 +1671,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <select id="duo-package" name="service" required>
             <option value="" disabled selected>Choose a package…</option>
             <option value="extended">Extended Experience · From $3,500</option>
-            <option value="luxury">Luxury &amp; Destination Events · From $4,500</option>
+            <option value="luxury">Luxury &amp; Destination · From $4,500</option>
             <option value="undecided">Not sure yet · let's talk</option>
           </select>
         </div>

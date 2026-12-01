@@ -125,3 +125,17 @@
   .nav-links .nav-dropdown,
   .finder-nav__links .nav-dropdown { margin-top: 6px; max-width: calc(100vw - 32px); }
 }
+
+/* Form fields: stop browser autofill (most often the phone field) from
+   painting a white/blue box on the dark site. The long transition keeps the
+   field's own background; text-fill keeps the ivory text. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #F4EFE6;
+  caret-color: #F4EFE6;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+input:autofill { background: transparent; }

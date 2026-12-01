@@ -1255,18 +1255,18 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         </div>
         <div class="field-row">
           <div class="field-group">
-            <label class="field-label" for="bk-start_time">Start Time (optional)</label>
-            <input id="bk-start_time" type="time" name="start_time" step="900">
+            <label class="field-label" for="bk-start_time">Start time (approximate)</label>
+            <select id="bk-start_time" name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="bk-end_time">End Time (optional)</label>
-            <input id="bk-end_time" type="time" name="end_time" step="900">
+            <label class="field-label" for="bk-hours">How long do you need music?</label>
+            <select id="bk-hours" name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="bk-venue">Venue Name + City</label>
-          <input id="bk-venue" type="text" name="venue" placeholder="e.g. The Plaza, New York, NY" required minlength="5">
+          <label class="field-label" for="bk-venue">Venue or town</label>
+          <input id="bk-venue" type="text" name="venue" placeholder="Venue name, or just the town for now" required minlength="2">
         </div>
 
         <div class="field-row">
@@ -1282,24 +1282,10 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
               <option value="not-sure">Not sure yet</option>
             </select>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="bk-hours">Event Length</label>
-            <select id="bk-hours" name="event_hours" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="30-min">30 minutes (ceremony only)</option>
-              <option value="1-hr">1 hour</option>
-              <option value="1.5-hr">1.5 hours</option>
-              <option value="2-hr">2 hours</option>
-              <option value="3-hr">3 hours</option>
-              <option value="4-hr">4 hours</option>
-              <option value="5-plus-hr">5+ hours</option>
-              <option value="not-sure">Not sure yet</option>
-            </select>
-          </div>
-        </div>
         <div class="field-group">
           <label class="field-label" for="bk-referral">How Did You Hear About Julie?</label>
           <input id="bk-referral" type="text" name="referral" placeholder="Instagram, planner, friend…">
+        </div>
         </div>
 
         <div class="field-group">
@@ -1320,16 +1306,16 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
             </optgroup>
             <optgroup label="Soul Shades · Violin + Piano Duo">
               <option value="soulshades-ceremony-nyc">Ceremony · NYC · $2,875</option>
-              <option value="soulshades-ceremony-zone">Ceremony · Inner-Ring Zone · $2,975</option>
+              <option value="soulshades-ceremony-zone">Ceremony · 20–40 mi · $2,975</option>
               <option value="soulshades-cocktail-nyc">Ceremony + Cocktail · NYC · $3,825</option>
-              <option value="soulshades-cocktail-zone">Ceremony + Cocktail · Inner-Ring Zone · $3,925</option>
+              <option value="soulshades-cocktail-zone">Ceremony + Cocktail · 20–40 mi · $3,925</option>
             </optgroup>
             <optgroup label="DJ DX × Julie · DJ + Live Musician Duo">
               <option value="duo-extended">Extended Experience · $3,500</option>
               <option value="duo-luxury">Luxury &amp; Destination · $4,500</option>
             </optgroup>
             <optgroup label="Private Events">
-              <option value="private-1hr">Private Event 1hr · $725 NYC / $825 Zone</option>
+              <option value="private-1hr">Private Event, 1 hr · from $725</option>
               <option value="proposal">Proposal · $355 NYC / $455 Zone</option>
               <option value="corporate">Corporate / Gala · From $1,200</option>
             </optgroup>

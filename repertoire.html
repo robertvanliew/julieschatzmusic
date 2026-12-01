@@ -1550,29 +1550,17 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         </div>
         <div class="field-group is-row">
           <div class="field-group">
-            <label class="field-label" for="inq-start_time">Start Time (optional)</label>
-            <input type="time" id="inq-start_time" name="start_time" step="900">
+            <label class="field-label" for="inq-start_time">Start time (approximate)</label>
+            <select id="inq-start_time" name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="inq-end_time">End Time (optional)</label>
-            <input type="time" id="inq-end_time" name="end_time" step="900">
+            <label class="field-label" for="inq-hours">How long do you need music?</label>
+            <select id="inq-hours" name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
           </div>
         </div>
-        <div class="field-group is-row">
-          <div class="field-group">
-            <label class="field-label" for="inq-venue">Venue Name + City</label>
-            <input type="text" id="inq-venue" name="venue" placeholder="e.g. The Plaza, New York, NY" required minlength="5">
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-state">Venue State / Zone</label>
-            <select id="inq-state" name="venue_state" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="nyc">NYC (Manhattan, Brooklyn, Queens, Bronx, Staten Island, Hoboken, Jersey City)</option>
-              <option value="li-westch-nnj-greenwich">Long Island / Westchester / Northern NJ / Greenwich</option>
-              <option value="hudson-valley-beyond">Zone 4 (60+ mi, custom-quoted)</option>
-              <option value="other">Other / Destination</option>
-            </select>
-          </div>
+        <div class="field-group">
+          <label class="field-label" for="inq-venue">Venue or town</label>
+          <input type="text" id="inq-venue" name="venue" placeholder="Venue name, or just the town for now" required minlength="2">
         </div>
         <div class="field-group is-row">
           <div class="field-group">
@@ -1587,24 +1575,10 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
               <option value="not-sure">Not sure yet</option>
             </select>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-hours">Event Length</label>
-            <select id="inq-hours" name="event_hours" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="30-min">30 minutes (ceremony only)</option>
-              <option value="1-hr">1 hour</option>
-              <option value="1.5-hr">1.5 hours</option>
-              <option value="2-hr">2 hours</option>
-              <option value="3-hr">3 hours</option>
-              <option value="4-hr">4 hours</option>
-              <option value="5-plus-hr">5+ hours</option>
-              <option value="not-sure">Not sure yet</option>
-            </select>
-          </div>
-        </div>
         <div class="field-group">
           <label class="field-label" for="inq-referral">How Did You Hear About Julie?</label>
           <input type="text" id="inq-referral" name="referral" placeholder="Instagram, planner, friend…">
+        </div>
         </div>
         <div class="field-group">
           <label class="field-label" for="inq-event-type">Event Type</label>
@@ -1614,7 +1588,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
               <option value="wedding-ceremony">Wedding Ceremony</option>
               <option value="wedding-cocktail">Cocktail Hour Only</option>
               <option value="wedding-ceremony-cocktail">Ceremony + Cocktail Hour</option>
-              <option value="wedding-full-day">Full Day Soloist (Ceremony + Cocktail + Dinner)</option>
+              <option value="wedding-full-day">Full Day Soloist (through dinner)</option>
             </optgroup>
             <optgroup label="Wedding · Soul Shades Duo (Violin + Piano)">
               <option value="duo-ceremony">Soul Shades · Ceremony</option>

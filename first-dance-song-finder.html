@@ -3339,31 +3339,19 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
       </div>
       <div class="inquiry-modal__row">
         <label class="inquiry-modal__field">
-          <span>Start time (optional)</span>
-          <input type="time" name="start_time" step="900">
+          <span>Start time (approximate)</span>
+          <select name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
         </label>
         <label class="inquiry-modal__field">
-          <span>End time (optional)</span>
-          <input type="time" name="end_time" step="900">
+          <span>How long do you need music?</span>
+          <select name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
         </label>
       </div>
 
-      <div class="inquiry-modal__row">
-        <label class="inquiry-modal__field">
-          <span>Venue + city</span>
-          <input type="text" name="venue" placeholder="e.g. The Plaza, New York, NY" required minlength="5" maxlength="160">
-        </label>
-        <label class="inquiry-modal__field">
-          <span>Venue zone</span>
-          <select name="venue_state" required>
-            <option value="" disabled selected>Choose…</option>
-            <option value="nyc">NYC (Manhattan, Brooklyn, Queens, Bronx, SI, Hoboken, JC)</option>
-            <option value="li-westch-nnj-greenwich">Long Island / Westchester / Northern NJ / Greenwich</option>
-            <option value="hudson-valley-beyond">Zone 3 &amp; 4 (40+ mi)</option>
-            <option value="other">Other / Destination</option>
-          </select>
-        </label>
-      </div>
+      <label class="inquiry-modal__field">
+        <span>Venue or town</span>
+        <input type="text" name="venue" placeholder="Venue name, or just the town for now" required minlength="2" maxlength="160">
+      </label>
 
       <label class="inquiry-modal__field inquiry-modal__field--full">
         <span>Tell Julie about your event</span>
