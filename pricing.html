@@ -1537,7 +1537,14 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       if (base == null) { quoted = true; lines.push([labelMusic + ', ' + labelCov + ' in Zone ' + zone.value, 'quoted']); }
       else { total += base; lines.push([labelMusic + ': ' + labelCov, money(base)]); }
     }
-    var xh = +extra.value;
+    var xhPicked = +extra.value, xh = xhPicked;
+    // Two hours of wedding music is the ceremony + cocktail hour package, so
+    // one service plus extra time never undercuts the package rate.
+    if (xh && !extra.disabled && ev.value === 'wedding' && cov.value === 'one' && base != null && zone.value !== '4' && table.both && table.both[z] != null) {
+      total += table.both[z] - base;
+      lines[lines.length - 1] = [labelMusic + ': 2 hours, priced as the ceremony and cocktail hour package', money(table.both[z])];
+      xh -= 1;
+    }
     if (xh && !extra.disabled) {
       if (music.value === 'duo') { quoted = true; lines.push([xh + ' extra hour' + (xh > 1 ? 's' : '') + ' (duo)', 'quoted']); }
       else { total += 300 * xh; lines.push([xh + ' extra hour' + (xh > 1 ? 's' : '') + ' at $300', money(300 * xh)]); }
@@ -1547,7 +1554,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       else { var add = total > 0 ? DJ_ADD[z] : DJ_ALONE[z]; total += add; lines.push(['DJ and live violin, 4 hours' + (total - add > 0 ? ' (added to booking)' : ' (standalone)'), money(add)]); }
     }
     var price = total > 0 ? money(total) + (quoted ? '+' : '') : 'Quoted';
-    var summary = (ev.value === 'wedding' ? 'Wedding' : 'Private event') + ' · ' + labelMusic + ' · ' + labelCov + ' · Zone ' + zone.value + (xh ? ' · +' + xh + ' hr' : '') + (dj.checked ? ' · DJ + live violin' : '') + ' · starting ' + price;
+    var summary = (ev.value === 'wedding' ? 'Wedding' : 'Private event') + ' · ' + labelMusic + ' · ' + labelCov + ' · Zone ' + zone.value + (xhPicked ? ' · +' + xhPicked + ' hr' : '') + (dj.checked ? ' · DJ + live violin' : '') + ' · starting ' + price;
     return { price: price, lines: lines, quoted: quoted, summary: summary };
   }
 
