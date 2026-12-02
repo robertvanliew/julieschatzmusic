@@ -2616,7 +2616,7 @@ nav {
   background: rgba(255,255,255,0.06);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.14);
+  border: 1px solid rgba(244,239,230,0.4);
   padding: 13px 16px;
   color: #ffffff;
   font-family: 'Inter', 'Helvetica Neue', system-ui, sans-serif;
@@ -2900,14 +2900,12 @@ nav {
   border-radius: 0;
   padding: 0;
   cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.25,1,0.5,1);
 }
-.video-card:hover {
-  transform: translateY(-4px);
-}
-/* A playing card stays put: moving a decoding video by a fraction of a pixel
-   makes the browser draw a strip of noise along its bottom edge. */
-.video-card.is-playing, .video-card.is-playing:hover { transform: none; transition: none; }
+/* Cards never move: lifting one on hover left a dark notch under it, and moving
+   a card (with its video and play button) made the browser draw black patches
+   and a strip of noise along the bottom edge. Hover is shown on the play
+   button instead. */
+.video-card, .video-card:hover, .video-card.is-playing { transform: none; }
 /* Pinned to the card and 1px taller at each end, so a ragged edge row from the
    video decoder is always clipped by the card. */
 .video-card video {
@@ -2961,10 +2959,10 @@ nav {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(15, 10, 26, 0.55);
+  /* Solid, not a backdrop blur: a blur layer over a video drew black patches
+     on some graphics cards. */
+  background: rgba(15, 10, 26, 0.62);
   border: 1.5px solid rgba(244, 239, 230, 0.85);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2977,10 +2975,10 @@ nav {
   height: 26px;
   margin-left: 3px; /* optical centering of triangle */
 }
-.video-card:hover .video-play {
-  background: rgba(168, 85, 247, 0.35);
+.video-card:hover .video-play,
+.video-card:focus-visible .video-play {
+  background: rgba(123, 44, 191, 0.85);
   border-color: rgba(244, 239, 230, 1);
-  transform: translate(-50%, -50%) scale(1.05);
 }
 .carousel-arrow {
   flex-shrink: 0;
@@ -3227,7 +3225,7 @@ nav {
 .date-check h3 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: clamp(24px, 2.6vw, 30px); color: #fff; margin: 0 0 6px; }
 .dc-lead { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ivory-dim); margin: 0 0 16px; }
 .dc-form { display: grid; gap: 10px; }
-.dc-form input[type="date"], .dc-form input[type="text"] { width: 100%; min-height: 50px; padding: 10px 14px; background: rgba(244, 239, 230, 0.05); border: 1px solid rgba(244, 239, 230, 0.3); border-radius: 6px; color: var(--ivory); font: 16px 'Inter', system-ui, sans-serif; color-scheme: dark; }
+.dc-form input[type="date"], .dc-form input[type="text"] { width: 100%; min-height: 50px; padding: 10px 14px; background: rgba(244, 239, 230, 0.05); border: 1px solid rgba(244, 239, 230, 0.5); border-radius: 6px; color: var(--ivory); font: 16px 'Inter', system-ui, sans-serif; color-scheme: dark; }
 .dc-form input:focus { outline: none; border-color: #a855f7; }
 .dc-result { margin: 0; padding: 12px 14px; border-radius: 6px; font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.45; text-align: left; }
 .dc-result[data-status="open"] { background: rgba(143, 214, 163, 0.1); color: #b9ecc7; }
