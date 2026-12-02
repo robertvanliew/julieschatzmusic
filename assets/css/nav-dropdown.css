@@ -126,6 +126,82 @@
   .finder-nav__links .nav-dropdown { margin-top: 6px; max-width: calc(100vw - 32px); }
 }
 
+/* ── Desktop nav, refined ─────────────────────────────────────────────
+   The brand's text face set large (Cormorant at 18px, normal case) in place of
+   12px tracked capitals; a gold hairline that draws out from the centre on
+   hover and stays under the current page; no white glow. The dropdown uses the
+   same voice. Selectors start with nav.site-nav so they outrank each page's own
+   inline nav rules; the hamburger layouts at 900px and below are untouched.
+   The gold "Check your date" button is added by global-inquire-cta.js. */
+@media (min-width: 901px) {
+  nav.site-nav:not(.finder-nav) .nav-links { gap: clamp(22px, 2.6vw, 40px); align-items: center; }
+  nav.site-nav:not(.finder-nav) .nav-links > li > a {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: rgba(244, 239, 230, 0.82);
+    text-shadow: none;
+    padding: 6px 0 8px;
+    background: linear-gradient(#d4b872, #d4b872) no-repeat 50% 100% / 0% 1px;
+    transition: color 0.3s ease, background-size 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  nav.site-nav:not(.finder-nav) .nav-links > li > a:hover,
+  nav.site-nav:not(.finder-nav) .nav-links > li:focus-within > a {
+    color: #F4EFE6;
+    text-shadow: none;
+    background-size: 100% 1px;
+  }
+  nav.site-nav:not(.finder-nav) .nav-links > li > a.is-current,
+  nav.site-nav:not(.finder-nav) .nav-links > li > a[aria-current="page"] {
+    color: #d4b872;
+    background-size: 100% 1px;
+  }
+  nav.site-nav .nav-links a:focus-visible { outline: 2px solid #d4b872; outline-offset: 4px; }
+
+  nav.site-nav .nav-dropdown { border-top: 1px solid rgba(212, 184, 114, 0.5); padding: 10px 0; min-width: 250px; }
+  nav.site-nav .nav-dropdown a {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    padding: 9px 24px;
+    color: rgba(244, 239, 230, 0.85);
+  }
+  nav.site-nav .nav-dropdown a:hover,
+  nav.site-nav .nav-dropdown a:focus-visible { background: rgba(212, 184, 114, 0.08); color: #d4b872; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  nav.site-nav:not(.finder-nav) .nav-links { gap: 16px; }
+  nav.site-nav:not(.finder-nav) .nav-links > li > a { font-size: 16px; letter-spacing: 0.01em; }
+}
+
+/* Gold hairline "Check your date" button at the right end of the bar. */
+.nav-cta { display: none; }
+@media (min-width: 1280px) {
+  nav.site-nav .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    padding: 10px 22px;
+    border: 1px solid rgba(212, 184, 114, 0.65);
+    border-radius: 999px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #d4b872;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  nav.site-nav .nav-cta:hover { background: #d4b872; border-color: #d4b872; color: #0F0A1A; }
+  nav.site-nav .nav-cta:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+}
+
 /* Form fields: stop browser autofill (most often the phone field) from
    painting a white/blue box on the dark site. The long transition keeps the
    field's own background; text-fill keeps the ivory text. */

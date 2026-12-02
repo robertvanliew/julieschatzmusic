@@ -20,6 +20,20 @@
     document.head.appendChild(modalScript);
   }
 
+  // Gold "Check your date" button at the right end of the desktop nav (styled
+  // in nav-dropdown.css, shown at 1280px+). The homepage skips it: its hero
+  // already carries the same button. The inquiry pop-up opens it in place.
+  (function addNavCta() {
+    var nav = document.querySelector('nav.site-nav:not(.finder-nav)');
+    if (!nav || nav.querySelector('.nav-cta') || document.getElementById('lowerInquiryBtn')) return;
+    var a = document.createElement('a');
+    a.className = 'nav-cta';
+    a.href = '/#inquire';
+    a.textContent = 'Check your date';
+    var ham = nav.querySelector('.nav-hamburger');
+    if (ham) nav.insertBefore(a, ham); else nav.appendChild(a);
+  })();
+
   // Skip if page already has an inline sticky CTA — prevents visual collision.
   if (document.querySelector('.nj-sticky-cta, .corp-cta-btn[data-corp-cta]')) return;
   // Skip if body opts out.
