@@ -28,10 +28,10 @@
   display: block;
   margin: 0 0 4px;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(244, 239, 230, 0.45);
+  color: rgba(244, 239, 230, 0.6);
 }
 .trust-strip__names {
   margin: 0;
