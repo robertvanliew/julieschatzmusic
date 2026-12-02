@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="Julie Schatz Music">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/julie-schatz-logo.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <script type="application/ld+json">
 {
@@ -124,26 +124,28 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 main { max-width:900px; margin:0 auto; padding:200px 40px 100px; }
 @media (max-width:768px) { main { padding:90px 20px 60px; } }
 h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(36px,5.4vw,68px); line-height:1.05; letter-spacing:-0.015em; color:#fff; margin-bottom:24px; text-wrap:balance; }
-.lede { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(19px,1.8vw,23px); line-height:1.55; color:var(--ivory-dim); max-width:64ch; margin-bottom:50px; }
-.section-h { font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.36em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
+.lede { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(19px,1.8vw,23px); line-height:1.55; color:var(--ivory-dim); max-width:64ch; margin-bottom:16px; }
+.lede--more { font-size:clamp(17px,1.5vw,20px); }
+.cta-row.hero-actions { justify-content:flex-start; margin:28px 0 56px; }
+.section-h { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(26px,3vw,34px); line-height:1.15; color:var(--ivory); margin-bottom:18px; }
 
 /* Formats pill list */
 .formats-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px 14px; margin:0 0 50px; }
 .formats-list li { padding:10px 18px; background:rgba(244,239,230,0.04); border:1px solid var(--hairline); border-radius:999px; font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--ivory); }
 
 /* Venues strip */
-.venues-strip { padding:22px 24px; margin:0 0 50px; background:rgba(15,10,26,0.5); border:1px solid var(--hairline-strong); border-radius:6px; }
+.venues-strip { margin:0 0 50px; }
 .venues-strip__label { display:block; font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
-.venues-strip__list { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(15px,1.4vw,18px); color:var(--ivory); line-height:1.6; }
-.venues-strip__list a { color:inherit; text-decoration:underline; text-decoration-color:rgba(212,184,114,0.4); text-underline-offset:3px; }
-.venues-strip__list a:hover { text-decoration-color:var(--gold); color:#fff; }
+.venues-strip__list { display:flex; flex-wrap:wrap; gap:8px 14px; font-family:'Cormorant Garamond',serif; font-size:16px; line-height:1.4; }
+.venues-strip__list a { padding:10px 18px; background:rgba(244,239,230,0.04); border:1px solid var(--hairline); border-radius:999px; color:var(--ivory); text-decoration:none; transition:border-color 0.2s ease, color 0.2s ease; }
+.venues-strip__list a:hover { border-color:var(--gold); color:var(--gold); }
 .venues-strip__list .sep { color:rgba(212,184,114,0.5); margin:0 8px; }
 
 /* Investment note */
 .floor {
   padding:26px 30px; margin:0 0 44px;
   background:linear-gradient(160deg,rgba(212,184,114,0.06) 0%,rgba(15,10,26,0.5) 100%);
-  border:1px solid rgba(212,184,114,0.25); border-left:3px solid rgba(212,184,114,0.7);
+  border:1px solid rgba(212,184,114,0.3);
   border-radius:4px;
 }
 .floor p { font-family:'Cormorant Garamond',serif; font-size:18px; line-height:1.55; color:var(--ivory-dim); margin:0; max-width:62ch; }
@@ -151,12 +153,12 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .floor .gold { color:var(--gold); }
 
 /* Closing CTA cluster */
-.cta-block { padding:40px 32px; background:linear-gradient(160deg,rgba(168,85,247,0.09) 0%,rgba(15,10,26,0.6) 100%); border:1px solid rgba(168,85,247,0.28); border-left:3px solid rgba(168,85,247,0.7); border-radius:6px; text-align:center; margin:0 0 60px; }
+.cta-block { padding:40px 32px; background:linear-gradient(160deg,rgba(168,85,247,0.09) 0%,rgba(15,10,26,0.6) 100%); border:1px solid rgba(168,85,247,0.28);  border-radius:6px; text-align:center; margin:0 0 60px; }
 .cta-block h2 { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(24px,3vw,32px); color:#fff; margin-bottom:12px; }
 .cta-block p { font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--ivory-dim); margin-bottom:22px; max-width:56ch; margin-left:auto; margin-right:auto; }
 .cta-row { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
-.cta-primary { display:inline-block; padding:15px 28px; background:linear-gradient(90deg,var(--violet),#9333ea); color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; border-radius:6px; box-shadow:0 10px 26px rgba(123,44,191,0.35); border:0; cursor:pointer; transition:filter 0.2s var(--ease-out-strong), transform 0.2s var(--ease-out-strong); }
-.cta-primary:hover { filter:brightness(1.12); transform:translateY(-1px); }
+.cta-primary { display:inline-block; padding:15px 28px; background:linear-gradient(90deg,var(--violet),#9333ea); color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; border-radius:6px; box-shadow:0 10px 22px -12px rgba(0,0,0,0.75); border:0; cursor:pointer; transition:filter 0.2s var(--ease-out-strong), transform 0.2s var(--ease-out-strong); }
+.cta-primary:hover { background:linear-gradient(90deg,#6a24a8,#8b2fe0); }
 .cta-primary:active { transform:scale(0.97); }
 .cta-secondary { display:inline-block; padding:15px 28px; background:transparent; color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; border-radius:6px; border:1px solid rgba(212,184,114,0.55); cursor:pointer; transition:background 0.2s var(--ease-out-strong), border-color 0.2s var(--ease-out-strong), color 0.2s; }
 .cta-secondary:hover { background:rgba(212,184,114,0.1); border-color:var(--gold); color:var(--gold); }
@@ -165,7 +167,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .direct-strip { display:flex; flex-wrap:wrap; justify-content:center; gap:24px 40px; margin-top:24px; padding-top:20px; border-top:1px solid rgba(244,239,230,0.08); font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--ivory-soft); }
 .direct-strip a { color:var(--gold); text-decoration:none; }
 .direct-strip a:hover { text-decoration:underline; }
-.direct-strip__label { display:block; font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.28em; text-transform:uppercase; color:rgba(244,239,230,0.5); margin-bottom:4px; }
+.direct-strip__label { display:block; font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:rgba(244,239,230,0.62); margin-bottom:4px; }
 
 /* Video hero — YouTube facade (click-to-play) */
 .video-hero { max-width: 380px; margin: 30px auto 48px; }
@@ -216,7 +218,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .video-facade.is-playing:hover .video-toggle,
 .video-facade.is-playing:focus-within .video-toggle { opacity: 1; }
 .video-caption { margin-top: 16px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--ivory-soft); line-height: 1.5; }
-.video-caption .video-caption-label { display: inline-block; font-family: 'Inter', sans-serif; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-right: 6px; }
+.video-caption .video-caption-label { display: none; font-family: 'Inter', sans-serif; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-right: 6px; }
 @media (prefers-reduced-motion: reduce) {
   .video-facade, .video-facade img, .video-play { transition-duration: 120ms !important; }
   .video-facade:hover img { transform: none; }
@@ -229,7 +231,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .corp-form { display: flex; flex-direction: column; gap: 16px; }
 .corp-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 640px) { .corp-form-row { grid-template-columns: 1fr; } .corp-form-wrap { padding: 30px 22px; } }
-.corp-form label { display: block; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 239, 230, 0.6); margin-bottom: 5px; }
+.corp-form label { display: block; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--gold); margin-bottom: 6px; }
 .corp-form input, .corp-form select, .corp-form textarea { width: 100%; padding: 12px 14px; background: rgba(244, 239, 230, 0.04); border: 1px solid var(--hairline-strong); color: var(--ivory); border-radius: 5px; font-family: 'Cormorant Garamond', serif; font-size: 16px; }
 .corp-form select { font-family: 'Inter', sans-serif; font-size: 14px; }
 .corp-form textarea { resize: vertical; min-height: 100px; }
@@ -239,8 +241,8 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .corp-form-radios label:has(input:checked) { border-color: var(--gold); color: var(--ivory); background: rgba(212,184,114,0.08); }
 .corp-form-radios input { width: 14px; height: 14px; accent-color: var(--violet-2); }
 .corp-honey { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.corp-form-submit { padding: 15px 28px; background: linear-gradient(90deg, var(--violet), var(--violet-2)); color: var(--ivory); border: 0; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 6px; margin-top: 8px; box-shadow: 0 10px 26px rgba(123, 44, 191, 0.35); transition: filter 0.2s, transform 0.2s; }
-.corp-form-submit:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.corp-form-submit { padding: 15px 28px; background: linear-gradient(90deg, var(--violet), #9333ea); color: var(--ivory); border: 0; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 6px; margin-top: 8px; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75); transition: background 0.2s ease; }
+.corp-form-submit:hover:not(:disabled) { background: linear-gradient(90deg, #6a24a8, #8b2fe0); }
 .corp-form-submit:disabled { opacity: 0.6; cursor: wait; }
 .corp-form-success { text-align: center; padding: 30px 20px; }
 .corp-form-success h3 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; color: var(--gold); margin-bottom: 10px; }
@@ -270,7 +272,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .call-modal .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 520px) { .call-modal .row { grid-template-columns: 1fr; } }
 .call-field { position: relative; display: flex; flex-direction: column; gap: 6px; }
-.call-modal label { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244, 239, 230, 0.55); transition: color 200ms var(--ease-out-strong); margin: 0; }
+.call-modal label { display: block; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--gold); transition: color 200ms var(--ease-out-strong); margin: 0; }
 .call-field:focus-within > label { color: var(--gold); }
 .call-modal input, .call-modal textarea, .call-modal select { width: 100%; padding: 13px 14px; background: rgba(244, 239, 230, 0.035); border: 1px solid rgba(244, 239, 230, 0.1); color: var(--ivory); border-radius: 8px; font-family: 'Cormorant Garamond', serif; font-size: 16px; transition: background 200ms var(--ease-out-strong), border-color 200ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong); }
 .call-modal input::placeholder, .call-modal textarea::placeholder { color: rgba(244, 239, 230, 0.32); font-style: italic; }
@@ -356,7 +358,12 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
 <main>
   <h1>Live music built around your brand moment.</h1>
-  <p class="lede">I'm a producer and composer who performs live on violin, piano and vocals. I build the performance around what your event is actually for. That might be an original score written to your product video and performed live in sync with it, a set that rebuilds the records your room already knows into something they haven't heard live before, or something quiet and instrumental for a client dinner where the conversation is the point. I work with in-house AV and production teams and I'm comfortable on a large stage with full production behind me.</p>
+  <p class="lede">I'm a producer and composer who performs live on violin, piano and vocals, and I build the performance around what your event is for.</p>
+  <p class="lede lede--more">That might be an original score written to your product video and performed live in sync with it, a set that rebuilds the records your room already knows into something they haven't heard live before, or something quiet and instrumental for a client dinner where the conversation is the point. I work with in-house AV and production teams and I'm comfortable on a large stage with full production behind me.</p>
+  <div class="cta-row hero-actions">
+    <a href="#corp-inquire" class="cta-primary" data-scroll-inquire>Start an inquiry</a>
+    <button type="button" class="cta-secondary" data-open-call-modal>Request a 15-minute call</button>
+  </div>
 
   <section class="trust-strip" aria-label="Clients, venues and recognition">
   <span class="trust-strip__kicker">Trusted by</span>
@@ -379,18 +386,18 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
       <img src="https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg" alt="Julie Schatz performing live — violinist, pianist, vocalist, producer and composer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/S7doFgCwpS8/hqdefault.jpg';">
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
-    <p class="video-caption"><span class="video-caption-label">Corporate</span>Violinist, pianist, vocalist — producer and composer.</p>
+    <p class="video-caption">Violinist, pianist and vocalist, producer and composer.</p>
   </section>
 
   <h2 class="section-h">Formats</h2>
   <ul class="formats-list">
-    <li>Original score to brand video · live in sync</li>
-    <li>Reinterpretation set · records your room knows</li>
-    <li>Solo violin · cocktail arrivals</li>
-    <li>Solo piano · seated dinner</li>
-    <li>DJ + live violin · after-dinner</li>
+    <li>Original score to brand video, live in sync</li>
+    <li>Reinterpretation set, records your room knows</li>
+    <li>Solo violin, cocktail arrivals</li>
+    <li>Solo piano, seated dinner</li>
+    <li>DJ + live violin, after-dinner</li>
     <li>Walk-on themes for honorees</li>
-    <li>Client dinner · conversation-level</li>
+    <li>Client dinner, conversation-level</li>
   </ul>
 
   <h2 class="section-h" id="by-event-type">By event type</h2>
@@ -405,23 +412,22 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
   <h2 class="section-h">Selected venues</h2>
   <div class="venues-strip">
-    <span class="venues-strip__label">Where I've performed</span>
     <div class="venues-strip__list">
-      <a href="/moma-nyc/">The Museum of Modern Art</a><span class="sep">·</span><a href="/metropolitan-club-nyc/">The Metropolitan Club</a><span class="sep">·</span><a href="/mandarin-oriental-nyc/">Mandarin Oriental</a><span class="sep">·</span><a href="/webster-hall-nyc/">Webster Hall</a><span class="sep">·</span><a href="/sony-hall-nyc/">Sony Hall</a><span class="sep">·</span><a href="/620-loft-and-garden-nyc/">620 Loft &amp; Garden</a><span class="sep">·</span><a href="/moxy-hotel-nyc/">Moxy Hotel</a>
+      <a href="/moma-nyc/">The Museum of Modern Art</a> <a href="/metropolitan-club-nyc/">The Metropolitan Club</a> <a href="/mandarin-oriental-nyc/">Mandarin Oriental</a> <a href="/webster-hall-nyc/">Webster Hall</a> <a href="/sony-hall-nyc/">Sony Hall</a> <a href="/620-loft-and-garden-nyc/">620 Loft &amp; Garden</a> <a href="/moxy-hotel-nyc/">Moxy Hotel</a>
     </div>
   </div>
 
   <p data-brief-link style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);max-width:66ch;margin:0 0 40px;">Planning a December event? See <a href="/corporate-events/holiday-parties/" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">corporate holiday party music</a>. For a reception or client dinner, see <a href="/jazz-violinist-nyc-long-island/" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">jazz violinist for hire</a>.</p>
 
   <aside class="floor">
-    <p><strong>Investment.</strong> Corporate engagements begin at <span class="gold"><strong>$1,200</strong></span> for solo violin and are quoted individually based on format, duration, guest count, and production requirements. NDAs signed same-day. COI within 48 hours. W-9 on file, net 30 available.</p>
+    <p>Corporate engagements begin at <span class="gold"><strong>$1,200</strong></span> for solo violin and are quoted individually based on format, duration, guest count, and production requirements. NDAs signed same-day. COI within 48 hours. W-9 on file, net 30 available.</p>
   </aside>
 
   <div class="cta-block">
     <h2>Send me your run of show and I'll map where the music lands.</h2>
     <p>No cost and no commitment. Tell me the shape of your event and I'll come back with where music would land hardest and what it would take to build it.</p>
     <div class="cta-row">
-      <a href="#corp-inquire" class="cta-primary" data-scroll-inquire>Start an inquiry →</a>
+      <a href="#corp-inquire" class="cta-primary" data-scroll-inquire>Start an inquiry</a>
       <button type="button" class="cta-secondary" data-open-call-modal>Request a 15-minute call</button>
     </div>
     <div class="direct-strip">
@@ -431,7 +437,7 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
       </div>
       <div>
         <span class="direct-strip__label">Direct phone</span>
-        <a href="tel:+16313659554">631 · 365 · 9554</a>
+        <a href="tel:+16313659554">(631) 365-9554</a>
       </div>
       <div>
         <span class="direct-strip__label">Typical response</span>
@@ -452,11 +458,11 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
       <div class="corp-form-row">
         <div>
-          <label for="corpNameFull">Your Name</label>
+          <label for="corpNameFull">Your name</label>
           <input type="text" id="corpNameFull" name="name" autocomplete="name" placeholder="Full name" required minlength="2">
         </div>
         <div>
-          <label for="corpCompanyFull">Company or Organization</label>
+          <label for="corpCompanyFull">Company or organization</label>
           <input type="text" id="corpCompanyFull" name="company" placeholder="Company / agency / venue" required minlength="2">
         </div>
       </div>
@@ -473,7 +479,7 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
       <div class="corp-form-row">
         <div>
-          <label for="corpEmailFull">Work Email</label>
+          <label for="corpEmailFull">Work email</label>
           <input type="email" id="corpEmailFull" name="email" autocomplete="email" placeholder="you@company.com" required>
         </div>
         <div>
@@ -483,7 +489,7 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
       </div>
 
       <div>
-        <label for="corpEventType">Event Type</label>
+        <label for="corpEventType">Event type</label>
         <select id="corpEventType" name="event_type" required>
           <option value="" disabled selected>Choose…</option>
           <option value="holiday-party">Holiday party</option>
@@ -501,11 +507,11 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
       <div class="corp-form-row">
         <div>
-          <label for="corpDate">Event Date</label>
+          <label for="corpDate">Event date</label>
           <input type="date" id="corpDate" name="event_date" required>
         </div>
         <div>
-          <label for="corpTimes">Start &amp; End Time</label>
+          <label for="corpTimes">Start and end time</label>
           <input type="text" id="corpTimes" name="event_times" placeholder="e.g. 7:00 PM – 10:30 PM" required>
         </div>
       </div>
@@ -517,11 +523,11 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
       <div class="corp-form-row">
         <div>
-          <label for="corpGuests">Guest Count</label>
+          <label for="corpGuests">Guest count</label>
           <input type="text" id="corpGuests" name="guest_count" placeholder="e.g. 120" required>
         </div>
         <div>
-          <label for="corpBudget">Approximate Entertainment Budget</label>
+          <label for="corpBudget">Approximate entertainment budget</label>
           <select id="corpBudget" name="budget" required>
             <option value="" disabled selected>Choose…</option>
             <option value="tbd-low">Under $5K</option>
@@ -563,10 +569,10 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 </main>
 
 <footer class="site-footer">
-  <p>Julie Schatz Music · Corporate Events</p>
-  <p><a href="tel:+16313659554">631 · 365 · 9554</a> &nbsp;·&nbsp; <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a></p>
-  <p><a href="/">Home</a> · <a href="/private-events/">Private Events</a> · <a href="/weddings/">Weddings</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a></p>
-  <p class="footer-legal">&copy; Julie Schatz Music LLC · All rights reserved</p>
+  <p>Julie Schatz Music, corporate events</p>
+  <p class="footer-row"><a href="tel:+16313659554">(631) 365-9554</a> <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a></p>
+  <p class="footer-row"><a href="/">Home</a> <a href="/private-events/">Private Events</a> <a href="/weddings/">Weddings</a> <a href="/blog/">Blog</a> <a href="/privacy/">Privacy</a></p>
+  <p class="footer-legal">&copy; Julie Schatz Music LLC. All rights reserved.</p>
 </footer>
 
 <!-- 15-minute call request modal (preserved from prior build) -->
@@ -586,11 +592,11 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
         <div class="row">
           <div class="call-field">
-            <label for="callName">Your Name + Company</label>
-            <input type="text" id="callName" name="name" autocomplete="name" placeholder="e.g. Jane Smith · Company" required minlength="2">
+            <label for="callName">Your name and company</label>
+            <input type="text" id="callName" name="name" autocomplete="name" placeholder="e.g. Jane Smith, Company" required minlength="2">
           </div>
           <div class="call-field">
-            <label for="callEmail">Work Email</label>
+            <label for="callEmail">Work email</label>
             <input type="email" id="callEmail" name="email" autocomplete="email" placeholder="you@company.com" required>
           </div>
         </div>
