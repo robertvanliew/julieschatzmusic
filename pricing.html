@@ -896,6 +896,107 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<style>
+/* ── Pricing page refinement ───────────────────────────────────────────
+   Same brand (Playfair italic heads, Cormorant text, gold, violet). Changes:
+   one left edge for the hero and every section (the hero used to centre);
+   no tracked-capital labels (section eyebrows removed in the markup; table
+   heads, quote-tool labels and card heads set in sentence case); service
+   names aligned left with the prices on lining, even-width figures; callouts
+   as full hairline boxes instead of a stripe down one side; the travel zones
+   as one wide card with the four zones side by side. */
+main.pricing-main header { text-align: left; }
+main.pricing-main h1 { max-width: 20ch; text-wrap: balance; }
+main.pricing-main .lede { margin: 0; }
+
+.rate-section-head { padding-bottom: 22px; }
+.rate-section-title { text-wrap: balance; }
+
+.rate-row.is-header .rate-cell {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #d4b872;
+}
+.rate-cell-package { text-align: left; }
+.rate-cell-price {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+.rate-cell-price .price-label { font-size: 12px; letter-spacing: 0; text-transform: none; }
+@media (max-width: 720px) {
+  .rate-cell-price::before { font-size: 13px; letter-spacing: 0; text-transform: none; color: #d4b872; min-width: 76px; }
+}
+
+.qt-field label,
+.qt-result__label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.qt-form button {
+  background: linear-gradient(90deg, #7B2CBF, #9333ea);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75);
+  letter-spacing: 0.14em;
+}
+.qt-form button:hover { background: linear-gradient(90deg, #6a24a8, #8b2fe0); }
+.qt-form button:focus-visible, .qt-field select:focus-visible { outline: 2px solid #d4b872; outline-offset: 2px; }
+
+.rate-callout {
+  margin-top: 28px;
+  padding: 26px 30px;
+  background: rgba(15, 10, 26, 0.55);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  border-radius: 6px;
+}
+.rate-callout--gold { border-color: rgba(212, 184, 114, 0.35); }
+
+.detail-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #F4EFE6;
+}
+/* Zones band first, then the five cards as a row of three and a row of two. */
+.details-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.details-grid > .detail-card { grid-column: span 2; }
+.details-grid > .detail-card:nth-child(5),
+.details-grid > .detail-card:nth-child(6) { grid-column: span 3; }
+.detail-card--zones { grid-column: 1 / -1 !important; order: -1; }
+@media (max-width: 760px) {
+  .details-grid { grid-template-columns: minmax(0, 1fr); }
+  .details-grid > .detail-card { grid-column: 1 / -1 !important; }
+}
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px 32px;
+}
+.zone-grid p { margin: 0; }
+.zone-grid strong { display: block; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #d4b872; margin-bottom: 4px; }
+.zone-grid em { display: block; font-style: normal; color: #F4EFE6; margin-bottom: 4px; }
+
+.addon-name { text-wrap: balance; }
+
+.pricing-cta a {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #F4EFE6;
+  background: linear-gradient(90deg, #7B2CBF, #9333ea);
+  border-color: transparent;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75);
+}
+.pricing-cta a:hover { background: linear-gradient(90deg, #6a24a8, #8b2fe0); border-color: transparent; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.8); }
+.pricing-cta a:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+/* Footer smallprint readable (was 40% ivory). */
+.site-footer .footer-copy, .site-footer .footer-credit { color: rgba(244, 239, 230, 0.66); }
+</style>
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -958,9 +1059,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
   <main class="pricing-main">
     <header>
-      <span class="kicker">2027 Pricing · Measured by Miles from Brooklyn</span>
       <h1>How Much Does a Wedding Violinist Cost?</h1>
-      <p class="lede">A wedding violinist for the ceremony costs <strong>$725 to $925</strong> with Julie Schatz, depending on how far your venue is from Brooklyn. Ceremony plus cocktail hour runs <strong>$1,250 to $1,450</strong>. Every booking includes the sound system, prelude music and up to three song requests from the repertoire.</p>
+      <p class="lede">In 2027, a wedding violinist for the ceremony costs <strong>$725 to $925</strong> with Julie Schatz, depending on how far your venue is from Brooklyn. Ceremony plus cocktail hour runs <strong>$1,250 to $1,450</strong>. Every booking includes the sound system, prelude music and up to three song requests from the repertoire.</p>
       <p class="lede">Four things change the price: your travel zone, the number of hours, whether you add piano or the Soul Shades duo, and any custom song arrangements. The full table for every zone is below. You can also <a href="/wedding-ceremony-songs/">see the full 255-song repertoire</a> or go straight to <a href="/bookings/">booking options</a>.</p>
     </header>
 
@@ -968,7 +1068,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Instant estimate (quote tool) ───────── -->
     <section class="rate-section quote-tool" id="quote-tool" aria-labelledby="quoteHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Instant estimate</span>
         <h2 class="rate-section-title" id="quoteHeading">See your starting price</h2>
         <p class="rate-section-note">Same numbers as the tables below. Pick what you need and the starting price updates. Add your date and Julie checks it against her calendar right away.</p>
       </div>
@@ -1048,18 +1147,17 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Weddings ───────── -->
     <section class="rate-section" aria-labelledby="weddingHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Weddings</span>
         <h2 class="rate-section-title" id="weddingHeading">Wedding pricing</h2>
-        <p class="rate-section-note">Every wedding booking includes up to 3 song requests from the existing repertoire, a low-profile high-fidelity sound system, and prelude coverage. Piano is priced as its own service — different setup, different footprint.</p>
+        <p class="rate-section-note">Every wedding booking includes up to 3 song requests from the existing repertoire, a low-profile high-fidelity sound system, and prelude coverage. Piano is priced as its own service: different setup, different footprint.</p>
       </div>
 
       <table class="rate-matrix" aria-label="Wedding pricing by zone">
         <thead>
           <tr class="rate-row is-header">
             <th class="rate-cell" scope="col">Service</th>
-            <th class="rate-cell" scope="col">Zone 1 · Under 20 mi</th>
-            <th class="rate-cell" scope="col">Zone 2 · 20–40 mi</th>
-            <th class="rate-cell" scope="col">Zone 3 · 40–60 mi</th>
+            <th class="rate-cell" scope="col">Zone 1, under 20 mi</th>
+            <th class="rate-cell" scope="col">Zone 2, 20–40 mi</th>
+            <th class="rate-cell" scope="col">Zone 3, 40–60 mi</th>
           </tr>
         </thead>
         <tbody>
@@ -1095,13 +1193,12 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           </tr>
         </tbody>
       </table>
-      <p class="rate-section-note" style="margin-top: 18px;">Additional hour <strong>$300</strong>, any zone. Zone 4 (60+ miles from Brooklyn — Hamptons, North Fork, deep Hudson Valley, inland CT such as Candlewood Inn): custom-quoted, includes overnight when required.</p>
+      <p class="rate-section-note" style="margin-top: 18px;">Additional hour <strong>$300</strong>, any zone. Zone 4 (60+ miles from Brooklyn: Hamptons, North Fork, deep Hudson Valley, inland CT such as Candlewood Inn) is custom-quoted, includes overnight when required.</p>
     </section>
 
     <!-- ───────── Reception: DJ + live violin ───────── -->
     <section class="rate-section" aria-labelledby="djReceptionHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Reception</span>
         <h2 class="rate-section-title" id="djReceptionHeading">DJ and live violin</h2>
         <p class="rate-section-note">Full DJ setup with live violin performed over the set, sound and lighting included. One vendor for the whole night.</p>
       </div>
@@ -1110,9 +1207,9 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         <thead>
           <tr class="rate-row is-header">
             <th class="rate-cell" scope="col">Booking</th>
-            <th class="rate-cell" scope="col">Zone 1 · Under 20 mi</th>
-            <th class="rate-cell" scope="col">Zone 2 · 20–40 mi</th>
-            <th class="rate-cell" scope="col">Zone 3 · 40–60 mi</th>
+            <th class="rate-cell" scope="col">Zone 1, under 20 mi</th>
+            <th class="rate-cell" scope="col">Zone 2, 20–40 mi</th>
+            <th class="rate-cell" scope="col">Zone 3, 40–60 mi</th>
           </tr>
         </thead>
         <tbody>
@@ -1132,7 +1229,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       </table>
       <p class="rate-section-note" style="margin-top: 18px;">Additional hour <strong>$500</strong>.</p>
 
-      <aside class="rate-section-note" style="margin-top: 26px; padding: 22px 26px; background: linear-gradient(160deg, rgba(168, 85, 247, 0.06) 0%, rgba(15, 10, 26, 0.4) 100%); border-left: 3px solid rgba(168, 85, 247, 0.7); border-radius: 3px;">
+      <aside class="rate-section-note rate-callout">
         <strong style="color: #fff;">Why one vendor for the whole night.</strong> Your DJ knows exactly how the ceremony ended, because he was there. One contract, one load-in, one point of contact, and no gap where two vendors are working out each other's equipment in your reception space. The music runs as one arc instead of three separate bookings hoping to line up.
       </aside>
     </section>
@@ -1140,18 +1237,17 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Private Events ───────── -->
     <section class="rate-section" aria-labelledby="privateHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Private Events</span>
         <h2 class="rate-section-title" id="privateHeading">Private event pricing</h2>
-        <p class="rate-section-note">Milestone birthdays, mitzvahs, sweet sixteens, anniversaries, engagement parties, baby showers, estate and yacht parties. Base rates match the wedding page — same instrument, same preparation, same travel.</p>
+        <p class="rate-section-note">Milestone birthdays, mitzvahs, sweet sixteens, anniversaries, engagement parties, baby showers, estate and yacht parties. Base rates match the wedding page: same instrument, same preparation, same travel.</p>
       </div>
 
       <table class="rate-matrix" aria-label="Private event pricing by zone">
         <thead>
           <tr class="rate-row is-header">
             <th class="rate-cell" scope="col">Service</th>
-            <th class="rate-cell" scope="col">Zone 1 · Under 20 mi</th>
-            <th class="rate-cell" scope="col">Zone 2 · 20–40 mi</th>
-            <th class="rate-cell" scope="col">Zone 3 · 40–60 mi</th>
+            <th class="rate-cell" scope="col">Zone 1, under 20 mi</th>
+            <th class="rate-cell" scope="col">Zone 2, 20–40 mi</th>
+            <th class="rate-cell" scope="col">Zone 3, 40–60 mi</th>
           </tr>
         </thead>
         <tbody>
@@ -1183,7 +1279,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       </table>
       <p class="rate-section-note" style="margin-top: 18px;">Additional hour <strong>$300</strong>, any zone.</p>
 
-      <h3 style="font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(20px, 2vw, 26px); color: #fff; margin-top: 40px; margin-bottom: 14px;">DJ and live violin · 4 hours</h3>
+      <h3 style="font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(20px, 2vw, 26px); color: #fff; margin-top: 40px; margin-bottom: 14px;">DJ and live violin, 4 hours</h3>
       <table class="rate-matrix" aria-label="DJ and live violin private event pricing by zone">
         <thead>
           <tr class="rate-row is-header">
@@ -1212,19 +1308,18 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Corporate: floor statement, no rate sheet ───────── -->
     <section class="rate-section" aria-labelledby="corporateHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Corporate Events</span>
-        <h2 class="rate-section-title" id="corporateHeading">Investment</h2>
+        <h2 class="rate-section-title" id="corporateHeading">Corporate pricing</h2>
       </div>
 
-      <aside style="padding: 32px 34px; background: linear-gradient(160deg, rgba(212, 184, 114, 0.06) 0%, rgba(15, 10, 26, 0.5) 100%); border: 1px solid rgba(212, 184, 114, 0.25); border-left: 3px solid rgba(212, 184, 114, 0.7); border-radius: 4px; margin-top: 12px;">
+      <aside class="rate-callout rate-callout--gold" style=" margin-top: 12px;">
         <p style="font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--ivory-dim); margin: 0;">
-          <strong style="color: #fff; font-weight: 500;">Investment.</strong> Corporate engagements begin at <strong style="color: var(--gold);">$1,200</strong> for solo violin and are quoted individually based on format, duration, guest count and production requirements. Tell me the shape of your event and I'll come back with a real number within 24 hours.
+          Corporate engagements begin at <strong style="color: var(--gold);">$1,200</strong> for solo violin and are quoted individually based on format, duration, guest count and production requirements. Tell me the shape of your event and I'll come back with a real number within 24 hours.
         </p>
         <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.55; color: var(--ivory-soft); margin: 18px 0 0;">
           <strong style="color: #fff; font-weight: 500;">DJ and live violin</strong> is available for holiday parties, receptions and after-parties as part of any engagement, and is quoted with the rest of the event.
         </p>
         <p style="margin: 22px 0 0;">
-          <a href="/corporate-events/" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; background: linear-gradient(90deg, var(--violet-2, #7B2CBF), #a855f7); color: #F4EFE6; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 6px; box-shadow: 0 10px 26px rgba(123, 44, 191, 0.35);">See corporate events →</a>
+          <a href="/corporate-events/" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; background: linear-gradient(90deg, #7B2CBF, #9333ea); color: #F4EFE6; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 6px; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75);">See corporate events →</a>
         </p>
       </aside>
     </section>
@@ -1232,7 +1327,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Add-Ons ───────── -->
     <section class="rate-section" aria-labelledby="addonsHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Add-Ons</span>
         <h2 class="rate-section-title" id="addonsHeading">Custom Songs &amp; Special Requests</h2>
         <p class="rate-section-note">Custom arrangements outside the existing repertoire, instrumental versions of repertoire songs, and short-lead-time bookings. Send the song reference as early as possible. 4–6 weeks of lead time is typical for a brand-new arrangement.</p>
       </div>
@@ -1256,7 +1350,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
         <div class="addon-item">
           <div class="addon-name">
-            Both · Instrumental + Custom
+            Both Instrumental and Custom
             <small>Combined add-on rate when both apply to the same song.</small>
           </div>
           <div class="addon-price">+ $300</div>
@@ -1275,7 +1369,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Booking Details ───────── -->
     <section class="rate-section" aria-labelledby="detailsHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Booking &amp; Details</span>
         <h2 class="rate-section-title" id="detailsHeading">How It Works</h2>
       </div>
 
@@ -1284,12 +1377,14 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <h3>Retainer &amp; Contract</h3>
           <p>50% non-refundable retainer + signed performance agreement secures the date. Remaining balance due before the event.</p>
         </div>
-        <div class="detail-card">
-          <h3>Travel Zones · Measured from Brooklyn (11216)</h3>
-          <p><strong>Zone 1 (under 20 mi) — Included.</strong> All of NYC (Manhattan, Brooklyn, Queens, Bronx, Staten Island), Hoboken, Jersey City, and closer parts of Northern NJ / Westchester / Nassau.</p>
-          <p><strong>Zone 2 (20–40 mi) — Flat +$100.</strong> Most of Long Island (Oheka Castle, Garden City Hotel), most of Westchester (Tappan Hill, Blue Hill at Stone Barns), most of Northern NJ (Montclair, Pendry Natirar, Park Chateau), and Greenwich CT.</p>
-          <p><strong>Zone 3 (40–60 mi) — Flat +$200.</strong> Fairfield County CT (Stamford, Norwalk, Westport), Falkirk Estate, deeper Suffolk, southern Hudson Valley, Central NJ, Princeton.</p>
-          <p><strong>Zone 4 (60+ mi) — Custom quote.</strong> Hamptons, North Fork, deep Hudson Valley, inland CT (Candlewood Inn, Litchfield), and destination gigs. Julie vets these on inquiry; overnight may be required.</p>
+        <div class="detail-card detail-card--zones">
+          <h3>Travel zones, measured from Brooklyn (11216)</h3>
+          <div class="zone-grid">
+          <p><strong>Zone 1, under 20 mi</strong><em>Included.</em> All of NYC (Manhattan, Brooklyn, Queens, Bronx, Staten Island), Hoboken, Jersey City, and closer parts of Northern NJ / Westchester / Nassau.</p>
+          <p><strong>Zone 2, 20–40 mi</strong><em>Flat +$100.</em> Most of Long Island (Oheka Castle, Garden City Hotel), most of Westchester (Tappan Hill, Blue Hill at Stone Barns), most of Northern NJ (Montclair, Pendry Natirar, Park Chateau), and Greenwich CT.</p>
+          <p><strong>Zone 3, 40–60 mi</strong><em>Flat +$200.</em> Fairfield County CT (Stamford, Norwalk, Westport), Falkirk Estate, deeper Suffolk, southern Hudson Valley, Central NJ, Princeton.</p>
+          <p><strong>Zone 4, 60+ mi</strong><em>Custom quote.</em> Hamptons, North Fork, deep Hudson Valley, inland CT (Candlewood Inn, Litchfield), and destination gigs. Julie vets these on inquiry; overnight may be required.</p>
+          </div>
         </div>
         <div class="detail-card">
           <h3>Song Requests</h3>
@@ -1313,7 +1408,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- ───────── Pricing FAQ ───────── -->
     <section class="rate-section" aria-labelledby="pricingFaqHeading">
       <div class="rate-section-head">
-        <span class="rate-section-kicker">Pricing FAQ</span>
         <h2 class="rate-section-title" id="pricingFaqHeading">Wedding Violinist Pricing: Common Questions</h2>
       </div>
       <div class="pricing-faq">
@@ -1369,7 +1463,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <div class="pricing-cta">
       <h2>Ready to inquire?</h2>
       <p>Send a few details about your event (date, venue, guest count, and the vibe you want) and Julie will respond within 24 hours with a tailored quote.</p>
-      <a href="/#inquire">Submit an Inquiry</a>
+      <a href="/#inquire">Start an inquiry</a>
     </div>
   </main>
 
