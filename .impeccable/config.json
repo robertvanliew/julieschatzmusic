@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-02T20:30:06.276Z",
+        "reason": "PRODUCT.md: Inter is part of the shipped brand type stack (Playfair Display + Cormorant Garamond + Inter); changing fonts is listed as out of scope for polish"
+      }
+    ]
+  }
+}
