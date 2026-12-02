@@ -8,6 +8,24 @@
         "value": "inter",
         "createdAt": "2026-12-02T20:30:06.276Z",
         "reason": "PRODUCT.md: Inter is part of the shipped brand type stack (Playfair Display + Cormorant Garamond + Inter); changing fonts is listed as out of scope for polish"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "venues.html"
+        ],
+        "createdAt": "2026-12-02T22:37:43.522Z",
+        "reason": "Brand: Playfair Display italic is the site's pinned display face on every page"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "venues.html"
+        ],
+        "createdAt": "2026-12-02T22:37:43.668Z",
+        "reason": "Brand: dark violet + #7B2CBF/#9333ea violet is Julie Schatz's established palette, kept by request"
       }
     ]
   }
