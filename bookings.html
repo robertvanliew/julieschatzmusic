@@ -86,7 +86,7 @@ html, body {
   cursor: default;
   font-family: 'Cormorant Garamond', serif;
   color: var(--ivory);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Same WebGL shader bg as home */
@@ -152,7 +152,7 @@ nav {
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.95);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
 }
 .nav-links a:hover {
   color: #ffffff;
@@ -356,7 +356,7 @@ nav {
   border: 1px solid rgba(212, 184, 114, 0.45);
   border-radius: 999px;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
 }
 .soul-shades-cta:hover {
   color: #fff;
@@ -1092,6 +1092,75 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<style>
+/* Bookings refinement: sentence-case labels instead of tracked capitals,
+   one primary button style, no glows or lifts, footer matched to the homepage. */
+.bookings-hero { padding: 176px 48px 48px; }
+.bookings-hero p a { color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(212, 184, 114, 0.5); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease; }
+.bookings-hero p a:hover { text-decoration-color: #d4b872; }
+.bookings-hero p a:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+.bookings-chooser { padding-top: 40px; }
+
+/* Cards */
+.choice-card:hover { transform: none; }
+.choice-card::before { display: none; }
+.choice-card:focus-visible { outline: 2px solid #d4b872; outline-offset: 4px; }
+.choice-eyebrow { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #d4b872; }
+.choice-card.duo .choice-eyebrow { color: var(--ss-sand); }
+.choice-bullets { gap: 10px; }
+.choice-bullets li { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ivory-dim); }
+.choice-pricing { font-size: 20px; font-variant-numeric: lining-nums; }
+.choice-cta { font-size: 15px; letter-spacing: 0; text-transform: none; gap: 0; transition: border-color 0.3s ease, color 0.3s ease; }
+.choice-cta::after { content: none; }
+.choice-card:hover .choice-cta { gap: 0; border-color: #d4b872; color: #fff; }
+
+/* Soul Shades and custom ensemble callouts */
+.soul-shades-note { border-radius: 8px; background: rgba(15, 10, 26, 0.55); }
+.soul-shades-cta { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; min-height: 48px; }
+.soul-shades-cta:hover { gap: 12px; }
+.soul-shades-cta:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+.custom-ensemble-note { border-radius: 8px; border-color: var(--hairline-strong); background: rgba(15, 10, 26, 0.55); }
+.custom-ensemble-note .ensemble-list { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #d4b872; gap: 6px 32px; margin: 24px auto 20px; }
+.custom-ensemble-note .ensemble-list span { margin: 0; }
+.custom-ensemble-note .ensemble-list span + span::before { content: none; }
+
+/* Form */
+.field-label { font-size: 13px; letter-spacing: 0; text-transform: none; color: #d4b872; margin-bottom: 8px; }
+.field-hint { font-size: 12px; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, 0.55); }
+.field-hint.is-met { color: #d4b872; }
+.submit-btn { min-height: 52px; font-size: 15px; letter-spacing: 0; text-transform: none; color: #fff; background: linear-gradient(90deg, #7B2CBF, #9333ea); border: 0; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75); transition: background 0.2s ease; }
+.submit-btn::after { content: none; }
+.submit-btn:hover { background: linear-gradient(90deg, #6a24a8, #8b2fe0); border: 0; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75); transform: none; }
+.submit-btn:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+.form-note { font-size: 13px; letter-spacing: 0; }
+
+/* Footer, as on the homepage */
+.footer-container { align-items: stretch; text-align: left; gap: 40px; }
+.footer-logo { align-self: flex-start; }
+.footer-sitemap { grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 36px 40px; max-width: none; text-align: left; justify-items: start; }
+.footer-sitemap .footer-col h3 { font-size: 14px; letter-spacing: 0; text-transform: none; color: #d4b872; opacity: 1; margin-bottom: 14px; }
+.footer-sitemap .footer-col ul { gap: 9px; }
+.footer-sitemap .footer-col a { font-size: 17px; line-height: 1.3; }
+.footer-sitemap .footer-col a:focus-visible, .footer-contact-strip a:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+.footer-contact-strip { justify-content: flex-start; gap: 10px 40px; padding: 0; font-size: 15px; letter-spacing: 0; text-transform: none; }
+.footer-contact-strip .fc-label { font-size: 13px; letter-spacing: 0; margin-right: 10px; }
+.footer-divider { width: 100%; background: rgba(244, 239, 230, 0.1); }
+.site-footer .footer-copy, .site-footer .footer-credit { text-align: left; text-transform: none; letter-spacing: 0; font-size: 13px; color: rgba(244, 239, 230, 0.55); }
+.site-footer .footer-credit { margin-top: -28px; }
+.site-footer .footer-credit a { color: rgba(244, 239, 230, 0.8); }
+@media (min-width: 1025px) { .site-footer .footer-sitemap { grid-template-columns: repeat(5, max-content); justify-content: space-between; } }
+@media (min-width: 769px) and (max-width: 1024px) { .site-footer .footer-sitemap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+  .bookings-hero { padding: 132px 24px 32px; }
+  .footer-sitemap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+}
+@media (max-width: 600px) {
+  .footer-contact-strip { gap: 4px 0; font-size: 15px; letter-spacing: 0; align-items: flex-start; }
+  .footer-contact-strip .fc-label { font-size: 13px; letter-spacing: 0; }
+  .footer-contact-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 420px) { .footer-sitemap { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -1100,7 +1169,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <div class="page">
 
   <!-- NAV -->
-  <nav>
+  <nav class="site-nav">
     <a href="/" class="nav-logo" aria-label="Julie Schatz home">
       <img src="/assets/julie-schatz-logo.png" width="4000" height="4000" alt="Julie Schatz">
     </a>
@@ -1156,7 +1225,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
   <!-- HERO -->
   <header class="bookings-hero">
-    <span class="editorial-kicker">Bookings &amp; Inquiries</span>
     <h1>Two ways to score your day.</h1>
     <p>Solo violin and piano for ceremonies, cocktail hours, and intimate evenings, or <a href="https://djdxmusic.com/">DJ DX</a> × Julie, the DJ and live musician duo, for the full reception. Choose the experience that fits your event.</p>
   </header>
@@ -1166,53 +1234,51 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
     <!-- SOLO CARD -->
     <a href="/solo-violin-piano/" class="choice-card solo">
-      <span class="choice-eyebrow">01 · Solo Musician</span>
+      <span class="choice-eyebrow">Solo musician</span>
       <h2 class="choice-title">Violin &amp; Piano</h2>
       <p class="choice-tagline">An elegant solo performance with a low-profile, high-fidelity sound system. Zone-based pricing; travel included for NYC.</p>
       <div class="choice-rule"></div>
       <ul class="choice-bullets">
-        <li>Wedding Ceremonies</li>
-        <li>Cocktail Hours</li>
-        <li>Private Events &amp; Galas</li>
-        <li>Up to 3 Repertoire Song Requests Included</li>
+        <li>Wedding ceremonies</li>
+        <li>Cocktail hours</li>
+        <li>Private events and galas</li>
+        <li>Up to 3 song requests from the repertoire, included</li>
       </ul>
-      <div class="choice-pricing">From <strong>$725</strong> · NYC Ceremony</div>
-      <span class="choice-cta">View Solo Packages</span>
+      <div class="choice-pricing">From <strong>$725</strong>, NYC ceremony</div>
+      <span class="choice-cta">View solo packages</span>
     </a>
 
     <!-- DUO CARD -->
     <a href="/dj-violin-duo-nyc/" class="choice-card duo">
-      <span class="choice-eyebrow">02 · DJ DX × Julie</span>
+      <span class="choice-eyebrow">DJ DX × Julie</span>
       <h2 class="choice-title">DJ + Live Musician</h2>
       <p class="choice-tagline">A music-forward duo experience: a DJ set woven through live violin and keyboard. Refined for private events, celebrations, and select weddings.</p>
       <div class="choice-rule"></div>
       <ul class="choice-bullets">
-        <li>Wedding Receptions</li>
-        <li>Corporate &amp; Brand Events</li>
-        <li>Destination Events</li>
-        <li>Up to 6 Hours of Live Production</li>
+        <li>Wedding receptions</li>
+        <li>Corporate and brand events</li>
+        <li>Destination events</li>
+        <li>Up to 6 hours of live production</li>
       </ul>
-      <div class="choice-pricing">From <strong>$3,500</strong> · Extended Experience</div>
-      <span class="choice-cta">View Duo Packages</span>
+      <div class="choice-pricing">From <strong>$3,500</strong>, Extended Experience</div>
+      <span class="choice-cta">View duo packages</span>
     </a>
 
   </main>
 
   <!-- SOUL SHADES CALLOUT — clarifies that the violin+piano duo is a distinct product -->
   <section class="soul-shades-note" aria-label="Soul Shades violin and piano duo">
-    <span class="editorial-kicker">Also Available</span>
     <h2>Soul Shades, the violin &amp; piano duo.</h2>
     <p>A separate offering from <em>DJ DX × Julie</em> above. Soul Shades is Julie on violin paired with a jazz pianist, a refined live duo for ceremony, cocktail hour, and dinner. Ceremony from <strong>$2,875</strong> in NYC, ceremony + cocktail from <strong>$3,825</strong>.</p>
-    <a href="/wedding-violinist-pricing/" class="soul-shades-cta">View Soul Shades Pricing →</a>
+    <a href="/wedding-violinist-pricing/" class="soul-shades-cta">View Soul Shades pricing</a>
   </section>
 
   <!-- CUSTOM ENSEMBLE NOTE — informational; the form below handles the inquiry action -->
   <section class="custom-ensemble-note" aria-label="Custom ensemble packages">
-    <span class="editorial-kicker">Looking for something else?</span>
     <h2>Custom ensemble packages, on request.</h2>
     <p>Jazz piano with upright bass, violin + piano pairings, piano + cello, or hybrid groupings. Julie regularly assembles custom ensembles for ceremonies, cocktail hours, corporate galas, and brand events that need a specific sound. Each ensemble is curated from her trusted roster of NYC-based players.</p>
     <p class="ensemble-list">
-      <span>Piano + Bass</span><span>Violin + Piano</span><span>Piano + Cello</span><span>Custom Hybrids</span>
+      <span>Piano and bass</span><span>Violin and piano</span><span>Piano and cello</span><span>Custom hybrids</span>
     </p>
     <p>Pricing is built per booking based on instrumentation and event length. Use the form below; select <em>Custom Ensemble</em> in the package dropdown.</p>
   </section>
@@ -1221,7 +1287,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   <section class="form-section" id="inquire">
     <div class="form-container">
       <div class="form-heading">
-        <span class="editorial-kicker">Send a quick inquiry</span>
         <h2>Not sure which fits?</h2>
         <p>Solo violin and piano, the DJ DX × Julie duo, the Soul Shades violin-and-piano duo, or a custom ensemble: piano + bass, violin + piano, piano + cello, or hybrid groupings on request. Share a few details and Julie will respond within 24 hours with the right package, availability, and a tailored quote.</p>
       </div>
@@ -1234,7 +1299,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
         <div class="field-row">
           <div class="field-group">
-            <label class="field-label" for="bk-name">Your Name</label>
+            <label class="field-label" for="bk-name">Your name</label>
             <input id="bk-name" type="text" name="name" autocomplete="name" placeholder="Full name" required minlength="2">
           </div>
           <div class="field-group">
@@ -1245,7 +1310,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
         <div class="field-row">
           <div class="field-group">
-            <label class="field-label" for="bk-date">Event Date</label>
+            <label class="field-label" for="bk-date">Event date</label>
             <input id="bk-date" type="date" name="event_date" required>
           </div>
           <div class="field-group">
@@ -1271,7 +1336,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
         <div class="field-row">
           <div class="field-group">
-            <label class="field-label" for="bk-guests">Guest Count</label>
+            <label class="field-label" for="bk-guests">Guest count</label>
             <select id="bk-guests" name="guest_count" required>
               <option value="" disabled selected>Choose…</option>
               <option value="under-50">Under 50</option>
@@ -1283,13 +1348,13 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
             </select>
           </div>
         <div class="field-group">
-          <label class="field-label" for="bk-referral">How Did You Hear About Julie?</label>
+          <label class="field-label" for="bk-referral">How did you hear about Julie?</label>
           <input id="bk-referral" type="text" name="referral" placeholder="Instagram, planner, friend…">
         </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="bk-package">Package / Service</label>
+          <label class="field-label" for="bk-package">Package or service</label>
           <select id="bk-package" name="service" required>
             <option value="" disabled selected>Choose a package…</option>
             <optgroup label="Solo Wedding · NYC (Travel Included)">
@@ -1340,8 +1405,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <span>I agree to be contacted about this inquiry. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span>
         </label>
 
-        <button type="submit" class="submit-btn">Send Inquiry</button>
-        <p class="form-note">Typically responds within 24 hours · All inquiries confidential</p>
+        <button type="submit" class="submit-btn">Send inquiry</button>
+        <p class="form-note">Typically responds within 24 hours. All inquiries are confidential.</p>
         <p class="form-error" data-form-error hidden></p>
       </form>
 
@@ -1358,7 +1423,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       <a href="/" class="footer-logo" aria-label="Julie Schatz home">
         <img src="/assets/julie-schatz-logo.png" width="4000" height="4000" alt="Julie Schatz">
       </a>
-      <span class="footer-tagline">Stay in the Music</span>
     <nav class="footer-sitemap" aria-label="Site map">
       <div class="footer-col">
         <h3>Bookings</h3>
@@ -1417,7 +1481,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       </div>
     </nav>
       <div class="footer-contact-strip" aria-label="Contact information">
-        <span><span class="fc-label">Tel</span><a href="tel:+16313659554">631 · 365 · 9554</a></span>
+        <span><span class="fc-label">Phone</span><a href="tel:+16313659554">(631) 365-9554</a></span>
         <span><span class="fc-label">Inquiries</span><a href="#inquire">bookings@julieschatzmusic.com</a></span>
       </div>
 

@@ -28,7 +28,8 @@
     if (!nav || nav.querySelector('.nav-cta') || document.getElementById('lowerInquiryBtn')) return;
     var a = document.createElement('a');
     a.className = 'nav-cta';
-    a.href = '/#inquire';
+    // Pages with their own inquiry form (bookings, venues) scroll to it.
+    a.href = document.querySelector('#inquire form') ? '#inquire' : '/#inquire';
     a.textContent = 'Check your date';
     var ham = nav.querySelector('.nav-hamburger');
     if (ham) nav.insertBefore(a, ham); else nav.appendChild(a);
