@@ -20,8 +20,11 @@
   if (window.__jsmInquiryModal) return;
   window.__jsmInquiryModal = true;
 
+  // The homepage and /bookings/ have their own inline form, so their inquiry
+  // links keep scrolling to it; only Julie's email links open the pop-up there.
   var path = location.pathname.replace(/index\.html$/, '');
-  if (path === '/' || /^\/bookings(\/|\.html)?$/.test(path)) return;
+  var hasInlineForm = path === '/' || /^\/bookings(\/|\.html)?$/.test(path);
+  var BOOKINGS_EMAIL = 'bookings@julieschatzmusic.com';
 
   var MIN_MESSAGE = 30;
   var DISPOSABLE = ['mailinator.com', 'tempmail.com', 'temp-mail.io', 'temp-mail.org', 'guerrillamail.com', 'guerrillamail.net',
@@ -272,6 +275,19 @@
   function inquiryParams(a) {
     var href = a.getAttribute('href');
     if (!href || a.target === '_blank' || a.hasAttribute('download')) return null;
+    // Julie's email address: the form instead of the visitor's mail app.
+    // A mailto subject (e.g. "Corporate Inquiry") becomes the note.
+    var mail = /^mailto:([^?]*)(\?(.*))?$/i.exec(href);
+    if (mail) {
+      if (decodeURIComponent(mail[1]).trim().toLowerCase() !== BOOKINGS_EMAIL) return null;
+      var q = new URLSearchParams(mail[3] || '');
+      var out = new URLSearchParams();
+      var subject = (q.get('subject') || '').trim();
+      if (/corporate/i.test(subject)) out.set('package', 'corporate');
+      if (subject) out.set('note', subject);
+      return out;
+    }
+    if (hasInlineForm) return null;
     var u;
     try { u = new URL(href, location.href); } catch (e) { return null; }
     if (!/(^|\.)julieschatzmusic\.com$/.test(u.hostname) && u.origin !== location.origin) return null;
@@ -292,7 +308,7 @@
   });
 
   // A visitor who arrives on a page with #inquire in the address bar gets the form too.
-  if (/^#inquir(e|y)$/.test(location.hash)) {
+  if (!hasInlineForm && /^#inquir(e|y)$/.test(location.hash)) {
     var openFromHash = function () { open(new URLSearchParams(location.search), null); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash); else openFromHash();
   }
