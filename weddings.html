@@ -102,7 +102,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
 .cta-block { padding:40px 32px; background:linear-gradient(160deg,rgba(168,85,247,0.09) 0%,rgba(15,10,26,0.6) 100%); border:1px solid rgba(168,85,247,0.28); border-left:3px solid rgba(168,85,247,0.7); border-radius:6px; text-align:center; margin:40px 0; }
 .cta-block h2 { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(24px,3vw,32px); color:#fff; margin-bottom:12px; }
 .cta-block p { font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--ivory-dim); margin-bottom:22px; max-width:56ch; margin-left:auto; margin-right:auto; }
-.cta-primary { display:inline-block; padding:15px 28px; background:linear-gradient(90deg,var(--violet),#9333ea); color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; border-radius:6px; box-shadow:0 10px 26px rgba(123,44,191,0.35); }
+.cta-primary { display:inline-block; padding:15px 28px; background:linear-gradient(90deg,var(--violet),#9333ea); color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; border-radius:6px; box-shadow:0 10px 22px -12px rgba(0,0,0,0.75); }
 .cta-primary:hover { filter:brightness(1.12); }
 
 .site-footer { border-top:1px solid var(--hairline); margin-top:60px; padding:40px 20px 20px; text-align:center; font-family:'Inter',sans-serif; font-size:13px; color:var(--ivory-faint); }
@@ -124,7 +124,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
   cursor: pointer; padding: 0;
   transition: transform 240ms var(--ease-out-strong), box-shadow 320ms var(--ease-out-strong), border-color 240ms var(--ease-out-strong);
 }
-.video-facade:hover { transform: translateY(-3px); border-color: rgba(212, 184, 114, 0.4); box-shadow: 0 32px 70px rgba(0,0,0,0.6), 0 0 40px rgba(212, 184, 114, 0.12); }
+.video-facade:hover { transform: translateY(-3px); border-color: rgba(212, 184, 114, 0.4); box-shadow: 0 32px 70px rgba(0,0,0,0.6); }
 .video-facade:active { transform: scale(0.99); transition-duration: 120ms; }
 .video-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 480ms var(--ease-out-strong), filter 320ms; }
 .video-facade:hover img { transform: scale(1.03); filter: brightness(1.05); }
@@ -137,7 +137,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(212, 184, 114, 0.5);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.6), 0 0 24px rgba(212, 184, 114, 0.2);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6);
   transition: transform 320ms var(--ease-out-strong), background 220ms var(--ease-out-strong), border-color 220ms;
 }
 .video-facade:hover .video-play { background: rgba(212, 184, 114, 0.92); border-color: rgba(212, 184, 114, 0.9); transform: translate(-50%, -50%) scale(1.06); }
@@ -202,7 +202,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
 <main>
   <h1 data-brief-hub>Wedding Violinist and Live Wedding Music</h1>
   <p class="lede">Julie Schatz plays wedding ceremonies, cocktail hours and receptions across New York City, New Jersey, Long Island, Westchester, the Hudson Valley and Connecticut. She plays violin and piano and sings, so one musician can cover the whole day. A ceremony with solo violin starts at $725, and every price is published below.</p>
-  <p class="hero-actions"><a href="/#inquire" class="cta-primary">Start an inquiry →</a></p>
+  <p class="hero-actions"><a href="/#inquire" class="cta-primary">Start an inquiry</a></p>
 
   <!-- Wedding reel — YouTube facade, click-to-play, no autoplay, no third-party JS on load -->
   <section class="video-hero" aria-label="Julie Schatz wedding performance reel">
@@ -210,7 +210,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
       <img src="https://i.ytimg.com/vi/hjiZY-sVj0g/maxresdefault.jpg" alt="Julie Schatz performing at a wedding — violinist, pianist and singer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hjiZY-sVj0g/hqdefault.jpg';">
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
-    <p class="video-caption"><span class="video-caption-label">Wedding</span>Violinist, pianist and singer — in one.</p>
+    <p class="video-caption">Violinist, pianist and singer, in one.</p>
     <!--
       JULIE / ROBERT: caption placeholder. Per site-updates.md Phase 2, replace with
       real "Venue, City. Event type, guest count." once confirmed. Do not invent.
@@ -226,62 +226,58 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
 
   <div class="hub-grid">
     <a href="/wedding-violinist-pricing/" class="hub-card">
-      <span class="hub-card__kicker">Pricing</span>
       <span class="hub-card__title">Zone-based rates from $725.</span>
       <span class="hub-card__body">Transparent mile-band pricing from Brooklyn. Ceremony + cocktail (most-booked) from $1,250.</span>
-      <span class="hub-card__arrow">See rate sheet →</span>
+      <span class="hub-card__arrow">See rate sheet</span>
     </a>
     <a href="/wedding-ceremony-songs/" class="hub-card">
-      <span class="hub-card__kicker">Repertoire</span>
       <span class="hub-card__title">255 songs, 13 styles.</span>
       <span class="hub-card__body">Interactive ceremony builder. Pick songs for prelude, processional, entrance, unity, recessional, cocktail, and reception moments.</span>
-      <span class="hub-card__arrow">Build your ceremony →</span>
+      <span class="hub-card__arrow">Build your ceremony</span>
     </a>
     <a href="/first-dance-song-finder/" class="hub-card">
-      <span class="hub-card__kicker">Song Finder</span>
       <span class="hub-card__title">First-dance quiz in 60 seconds.</span>
       <span class="hub-card__body">Five questions on vibe, era, and lyric. Three personalized picks with a reason for each.</span>
-      <span class="hub-card__arrow">Take the quiz →</span>
+      <span class="hub-card__arrow">Take the quiz</span>
     </a>
     <a href="/wedding-song-finder/" class="hub-card">
-      <span class="hub-card__kicker">All Finders</span>
       <span class="hub-card__title">Also for the aisle and parent dances.</span>
       <span class="hub-card__body">Same 60-second format for walking down the aisle and father-daughter / mother-son dances. Care taken with tribute branches.</span>
-      <span class="hub-card__arrow">See all quizzes →</span>
+      <span class="hub-card__arrow">See all quizzes</span>
     </a>
   </div>
 
   <h2 class="editorial">Four ways to book</h2>
   <div class="hub-grid">
     <a href="/wedding-violinist-pricing/" class="hub-card">
-      <span class="hub-card__kicker">From $725</span>
       <span class="hub-card__title">Solo violin</span>
+      <span class="hub-card__price">From $725</span>
       <span class="hub-card__body">The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin. Ceremony and cocktail hour together from $1,250.</span>
-      <span class="hub-card__arrow">See violin prices →</span>
+      <span class="hub-card__arrow">See violin prices</span>
     </a>
     <a href="/wedding-pianist-nj-nyc/" class="hub-card">
-      <span class="hub-card__kicker">From $875</span>
       <span class="hub-card__title">Jazz piano</span>
+      <span class="hub-card__price">From $875</span>
       <span class="hub-card__body">Standards, soul and modern covers for cocktail hour and dinner. Julie brings a keyboard if the venue has no piano.</span>
-      <span class="hub-card__arrow">Wedding pianist →</span>
+      <span class="hub-card__arrow">Wedding pianist</span>
     </a>
     <a href="/dj-violin-duo-nyc/" class="hub-card">
-      <span class="hub-card__kicker">From $1,550</span>
       <span class="hub-card__title">Violin and piano duo</span>
+      <span class="hub-card__price">From $1,550</span>
       <span class="hub-card__body">Julie on both instruments across the event from $1,550, or the two-musician Soul Shades duo from $2,875.</span>
-      <span class="hub-card__arrow">See the duo →</span>
+      <span class="hub-card__arrow">See the duo</span>
     </a>
     <a href="/wedding-dj-nyc/" class="hub-card">
-      <span class="hub-card__kicker">From $3,800</span>
       <span class="hub-card__title">DJ and live violin</span>
+      <span class="hub-card__price">From $3,800</span>
       <span class="hub-card__body">A full DJ set for the reception with violin played live over it. $3,800 added to a ceremony booking, or $4,500 on its own.</span>
-      <span class="hub-card__arrow">Reception DJ →</span>
+      <span class="hub-card__arrow">Reception DJ</span>
     </a>
   </div>
 
   <!-- Wedding pricing (per site-updates.md Section 17) -->
   <h2 class="editorial">Wedding pricing</h2>
-  <p style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.55;color:var(--ivory-dim);margin-bottom:22px;max-width:66ch;">Priced by miles from Brooklyn. Piano is its own service — different setup, different footprint. Additional hour <strong style="color:#fff;">$300</strong>, any zone.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.55;color:var(--ivory-dim);margin-bottom:22px;max-width:66ch;">Priced by miles from Brooklyn. Piano is its own service: different setup, different footprint. Additional hour <strong style="color:#fff;">$300</strong>, any zone.</p>
   <div class="wed-pricing-wrap">
     <table class="wed-pricing" aria-label="Wedding pricing by zone">
       <thead>
@@ -297,7 +293,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
     </table>
   </div>
 
-  <h2 class="editorial" style="font-size:clamp(20px,2.4vw,28px);margin-top:36px;">Reception · DJ and live violin</h2>
+  <h2 class="editorial" style="font-size:clamp(20px,2.4vw,28px);margin-top:36px;">Reception: DJ and live violin</h2>
   <p style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.55;color:var(--ivory-dim);margin-bottom:22px;max-width:66ch;">Full DJ setup with live violin performed over the set, sound and lighting included. Additional hour <strong style="color:#fff;">$500</strong>.</p>
   <div class="wed-pricing-wrap">
     <table class="wed-pricing" aria-label="DJ and live violin reception pricing by zone">
@@ -311,11 +307,11 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
     </table>
   </div>
 
-  <aside style="margin:26px 0 40px;padding:22px 26px;background:linear-gradient(160deg,rgba(168,85,247,0.06) 0%,rgba(15,10,26,0.4) 100%);border-left:3px solid rgba(168,85,247,0.7);border-radius:3px;font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.55;color:var(--ivory-dim);">
+  <aside class="wed-callout" style="margin:26px 0 40px;padding:24px 28px;font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.55;color:var(--ivory-dim);">
     <strong style="color:#fff;">Why one vendor for the whole night.</strong> Your DJ knows exactly how the ceremony ended, because he was there. One contract, one load-in, one point of contact, and no gap where two vendors are working out each other's equipment in your reception space. The music runs as one arc instead of three separate bookings hoping to line up.
   </aside>
 
-  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--ivory-soft);margin-bottom:40px;">Zone 4 (60+ miles — Hamptons, deep Hudson Valley, inland CT): custom-quoted. See the full rate sheet at <a href="/wedding-violinist-pricing/">wedding pricing</a>.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--ivory-soft);margin-bottom:40px;">Zone 4 (60+ miles: Hamptons, deep Hudson Valley, inland CT) is custom-quoted. See the full rate sheet at <a href="/wedding-violinist-pricing/">wedding pricing</a>.</p>
 
   <style>
     .wed-pricing-wrap { overflow-x: auto; margin-bottom: 24px; }
@@ -361,7 +357,7 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
     <a href="/wedding-violinist-falkirk-estate/">Falkirk Estate</a>
     <a href="/crescent-beach-club-bayville-ny/">The Crescent Beach Club</a>
     <a href="/il-villaggio-nj/">Il Villaggio</a>
-    <a href="/venues/">All 46 venues →</a>
+    <a href="/venues/">All 46 venues</a>
   </div>
 
   <h2 class="editorial">Plan the music</h2>
@@ -379,29 +375,92 @@ h2.editorial { font-family:'Playfair Display',serif; font-style:italic; font-wei
   <div class="cta-block">
     <h2>Tell Julie about your date.</h2>
     <p>A few details and Julie replies within 24 hours with availability and a tailored quote.</p>
-    <a href="/#inquire" class="cta-primary">Start an inquiry →</a>
+    <a href="/#inquire" class="cta-primary">Start an inquiry</a>
   </div>
 
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
+  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.3); border-radius:8px;">
     <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">Julie also plays corporate and private events.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">If you're planning a company event, private client dinner, milestone birthday, or brand activation alongside a wedding — or your firm handles both — Julie holds the same solo violin, jazz piano, and DJ + live violin formats across all three verticals with one contact and one contract.</p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">If you're planning a company event, private client dinner, milestone birthday, or brand activation alongside a wedding (or your firm handles both), Julie holds the same solo violin, jazz piano, and DJ + live violin formats across all three verticals with one contact and one contract.</p>
     <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
+      <a href="/corporate-events/" class="cross-link">Corporate events</a>
+      <a href="/private-events/" class="cross-link">Private events</a>
+      <a href="/hamptons-yacht-events/" class="cross-link">Hamptons and yacht</a>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <p>Julie Schatz Music · Weddings</p>
-  <p><a href="tel:+16313659554">631 · 365 · 9554</a> &nbsp;·&nbsp; <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a></p>
-  <p><a href="/">Home</a> · <a href="/corporate-events/">Corporate</a> · <a href="/private-events/">Private</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a></p>
-  <p class="footer-legal">&copy; Julie Schatz Music LLC · All rights reserved</p>
+  <p>Julie Schatz Music, weddings</p>
+  <p class="footer-row"><a href="tel:+16313659554">(631) 365-9554</a> <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a></p>
+  <p class="footer-row"><a href="/">Home</a> <a href="/corporate-events/">Corporate</a> <a href="/private-events/">Private</a> <a href="/blog/">Blog</a> <a href="/privacy/">Privacy</a></p>
+  <p class="footer-legal">&copy; Julie Schatz Music LLC. All rights reserved.</p>
 </footer>
 
+<style>
+/* ── Weddings page refinement ──────────────────────────────────────────
+   Same brand. No tracked-capital eyebrows or glued arrows; the booking
+   cards carry their starting price as a gold figure under the title; card
+   links are sentence-case gold underlines; table heads sentence case with
+   lining figures; callouts as full hairline boxes instead of side stripes;
+   footer rows spaced instead of dot-joined. */
+.hub-card { gap: 8px; }
+.hub-card__price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+  margin-top: -2px;
+}
+.hub-card__arrow {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 184, 114, 0.4);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.25s ease, color 0.25s ease;
+}
+.hub-card:hover .hub-card__arrow { color: var(--ivory); text-decoration-color: currentColor; }
+.hub-card:hover { transform: none; }
+.hub-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+table.wed-pricing thead th { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+table.wed-pricing tbody td { font-variant-numeric: lining-nums tabular-nums; }
+@media (max-width: 600px) { table.wed-pricing thead th { font-size: 12px; } }
+
+.wed-callout { background: rgba(15, 10, 26, 0.55); border: 1px solid rgba(244, 239, 230, 0.14); border-radius: 8px; }
+.cta-block { border-left: 1px solid rgba(168, 85, 247, 0.28); border-radius: 8px; background: rgba(15, 10, 26, 0.55); }
+.cta-primary { box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75); }
+.cta-primary:hover { filter: none; background: linear-gradient(90deg, #6a24a8, #8b2fe0); }
+.cta-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.cross-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid rgba(212, 184, 114, 0.45);
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ivory);
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.cross-link:hover { background: var(--gold); border-color: var(--gold); color: #0F0A1A; }
+.cross-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.site-footer p { margin: 6px 0; }
+.site-footer .footer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+.site-footer { color: rgba(244, 239, 230, 0.66); }
+.site-footer .footer-legal { color: rgba(244, 239, 230, 0.6); }
+</style>
 <script src="/assets/js/video-stage.js" defer></script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
