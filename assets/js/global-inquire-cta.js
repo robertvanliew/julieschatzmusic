@@ -10,6 +10,16 @@
 (function () {
   'use strict';
 
+  // Every inquiry link opens the form as a pop-up on the current page
+  // (assets/js/inquiry-modal.js). Loaded before the skips below so pages
+  // without the floating pill still get it.
+  if (!document.querySelector('script[src*="inquiry-modal.js"]')) {
+    var modalScript = document.createElement('script');
+    modalScript.src = '/assets/js/inquiry-modal.js';
+    modalScript.defer = true;
+    document.head.appendChild(modalScript);
+  }
+
   // Skip if page already has an inline sticky CTA — prevents visual collision.
   if (document.querySelector('.nj-sticky-cta, .corp-cta-btn[data-corp-cta]')) return;
   // Skip if body opts out.
@@ -24,7 +34,7 @@
     '.jsm-global-cta{',
       'position:fixed;right:24px;bottom:24px;z-index:900;',
       'padding:12px 22px;',
-      'background:linear-gradient(90deg,#7B2CBF,#a855f7);',
+      'background:linear-gradient(90deg,#7B2CBF,#9333ea);',
       'color:#F4EFE6;text-decoration:none;',
       'font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;',
       'font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;',
