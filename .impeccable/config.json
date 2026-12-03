@@ -26,6 +26,15 @@
         ],
         "createdAt": "2026-12-02T22:37:43.668Z",
         "reason": "Brand: dark violet + #7B2CBF/#9333ea violet is Julie Schatz's established palette, kept by request"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "bookings.html"
+        ],
+        "createdAt": "2026-12-02T22:47:21.581Z",
+        "reason": "Brand: dark violet + #7B2CBF/#9333ea violet is Julie Schatz's established palette, kept by request"
       }
     ]
   }
