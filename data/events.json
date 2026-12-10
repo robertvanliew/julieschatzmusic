@@ -85,9 +85,27 @@
     "date": "2026-12-10",
     "title": "Corporate Holiday Party",
     "city": "Somerset, NJ",
-    "time": "7:00 – 10:00 PM",
+    "time": "6:00 – 10:00 PM",
     "venue": "The Palace at Somerset Park",
+    "format": "Solo Violin and Violin with DJ"
+  },
+  {
+    "id": "2026-12-11-corporate-holiday-party-11",
+    "date": "2026-12-11",
+    "title": "Corporate Holiday Party",
+    "city": "Clifton, NJ",
+    "time": "6:00 – 7:00 PM",
+    "venue": "Valley Regency",
     "format": "Solo Violin"
+  },
+  {
+    "id": "2026-12-12-wedding-reception-12",
+    "date": "2026-12-12",
+    "title": "Wedding Reception",
+    "city": "New York, NY",
+    "time": "7:00 – 11:00 PM",
+    "venue": "Lavan Midtown",
+    "format": "Violin with DJ"
   },
   {
     "id": "2026-12-13-wedding-ceremony-10",
@@ -97,5 +115,23 @@
     "time": "2:00 – 3:00 PM",
     "venue": "St. Mark's Syriac Orthodox Cathedral",
     "format": "Solo Violin"
+  },
+  {
+    "id": "2026-12-16-corporate-holiday-party-13",
+    "date": "2026-12-16",
+    "title": "Corporate Holiday Party",
+    "city": "New York, NY",
+    "time": "6:30 - 10:30 PM",
+    "venue": "The Metropolitan Museum of Art",
+    "format": "Violin with DJ DX (Soul Shades)"
+  },
+  {
+    "id": "2026-12-19-holiday-party-14",
+    "date": "2026-12-19",
+    "title": "Holiday Party",
+    "city": "Darien, CT",
+    "time": "7:00 – 9:00 PM",
+    "venue": "Private Residence",
+    "format": "Solo Piano"
   }
 ]
