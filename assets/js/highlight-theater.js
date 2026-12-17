@@ -2,16 +2,40 @@
 // full-window player sized to the visitor's screen and starts it playing.
 // Arrows, swipe and the keyboard move between clips; a finished clip rolls on to
 // the next. Styles: assets/css/highlight-theater.css.
+//
+// Every clip also carries its own rights record, like the photo viewer: a
+// "Video info" panel with a description of what the clip shows, the event,
+// place and date, the credit, the copyright notice and the license terms, plus
+// "Request a license" and "Copy credit line". Each card supplies them through
+// data-v-title, data-v-desc, data-v-type, data-v-place, data-v-date and,
+// when someone other than Julie owns the clip, data-v-credit / data-v-rights /
+// data-v-license / data-v-acquire.
 (function () {
   'use strict';
 
   var cards = Array.prototype.slice.call(document.querySelectorAll('#carouselTrack .video-card[data-mp4], #carouselTrack .video-card[data-vimeo]'));
   if (!cards.length) return;
 
+  var RIGHTS = {
+    credit: 'Julie Schatz',
+    rights: '\u00a9 Julie Schatz. All rights reserved.',
+    license: '/photo-licensing/',
+    acquire: '/photo-licensing/#request'
+  };
   var clips = cards.map(function (card) {
     var img = card.querySelector('img');
     var cap = card.querySelector('.video-caption');
+    var d = card.dataset;
     return {
+      title: d.vTitle || (cap ? cap.textContent.trim() : '') || 'Performance highlight',
+      desc: d.vDesc || (img && img.getAttribute('alt')) || '',
+      type: d.vType || '',
+      place: d.vPlace || '',
+      date: d.vDate || '',
+      credit: d.vCredit || RIGHTS.credit,
+      rights: d.vRights || RIGHTS.rights,
+      license: d.vLicense || RIGHTS.license,
+      acquire: d.vAcquire || RIGHTS.acquire,
       mp4: card.getAttribute('data-mp4'),
       vimeo: card.getAttribute('data-vimeo'),
       poster: card.getAttribute('data-poster') || (img && img.getAttribute('src')) || '',
@@ -23,8 +47,17 @@
   var ICON = {
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
-    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>'
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>',
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
   };
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmtDate(t) {
+    if (!t) return '';
+    var p = t.split('-'), months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    if (p.length === 1) return p[0];
+    if (p.length === 2) return months[+p[1] - 1] + ' ' + p[0];
+    return months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+  }
   function el(tag, cls, html) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -58,14 +91,62 @@
   var bottom = el('div', 'ht-bottom');
   var caption = el('div', 'ht-caption');
   var venue = el('span', 'ht-venue');
+  var actions = el('div', 'ht-actions');
+  var infoBtn = el('button', 'ht-btn ht-info-btn', ICON.info);
+  infoBtn.type = 'button';
+  infoBtn.setAttribute('aria-label', 'Video info');
+  infoBtn.setAttribute('aria-controls', 'htInfo');
+  infoBtn.setAttribute('aria-pressed', 'false');
+  var panel = el('aside', 'ht-info');
+  panel.id = 'htInfo';
+  panel.setAttribute('aria-label', 'About this video');
+  panel.innerHTML = '<h2 class="pv-title ht-info-title"></h2><p class="pv-desc" id="htDesc"></p><dl class="pv-facts"></dl>' +
+    '<div class="pv-actions"><a class="pv-license" href="/photo-licensing/#request">Request a license</a>' +
+    '<button type="button" class="pv-btn ht-copy">Copy credit line</button></div>' +
+    '<p class="pv-note">Press and editorial use needs written permission and this credit line.</p>';
+  var pTitle = panel.querySelector('.ht-info-title'), pDesc = panel.querySelector('#htDesc'),
+    pFacts = panel.querySelector('.pv-facts'), pLicense = panel.querySelector('.pv-license'), pCopy = panel.querySelector('.ht-copy');
+  var toast = el('div', 'ht-toast');
+  toast.setAttribute('role', 'status');
   var hint = el('span', 'ht-hint');
   var navs = [[navBtn(-1), navBtn(1)], [navBtn(-1), navBtn(1)]]; // beside the frame, and in the bottom bar
 
-  top.appendChild(count); top.appendChild(close);
+  actions.appendChild(infoBtn); actions.appendChild(close);
+  top.appendChild(count); top.appendChild(actions);
   stage.appendChild(navs[0][0]); stage.appendChild(frame); stage.appendChild(navs[0][1]);
   caption.appendChild(venue); caption.appendChild(hint);
   bottom.appendChild(navs[1][0]); bottom.appendChild(caption); bottom.appendChild(navs[1][1]);
-  root.appendChild(glow); root.appendChild(top); root.appendChild(stage); root.appendChild(bottom);
+  root.appendChild(glow); root.appendChild(top); root.appendChild(stage); root.appendChild(bottom); root.appendChild(panel); root.appendChild(toast);
+
+  // The info panel starts open where there is room beside the clip, closed on phones.
+  function setInfo(on) { root.classList.toggle('has-info', on); infoBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  infoBtn.addEventListener('click', function () { setInfo(!root.classList.contains('has-info')); });
+  function row(k, v, href) {
+    if (!v) return '';
+    return '<dt>' + k + '</dt><dd>' + (href ? '<a href="' + esc(href) + '">' + esc(v) + '</a>' : esc(v)) + '</dd>';
+  }
+  function paintInfo(c) {
+    pTitle.textContent = c.title;
+    pDesc.textContent = c.desc;
+    pFacts.innerHTML = row('Event', c.type) + row('Place', c.place) + row('Date', fmtDate(c.date)) +
+      row('Credit', c.credit) + row('Copyright', c.rights) + row('License', 'Rights managed, permission required', c.license);
+    pLicense.href = c.acquire;
+  }
+  pCopy.addEventListener('click', function () {
+    var c = clips[index];
+    var line = '"' + c.title + '". Video: ' + c.credit + '. ' + c.rights + ' https://julieschatzmusic.com/#highlights';
+    var done = function () { pCopy.textContent = 'Credit line copied'; pCopy.classList.add('pv-copied'); setTimeout(function () { pCopy.textContent = 'Copy credit line'; pCopy.classList.remove('pv-copied'); }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(done, function () {});
+  });
+  // Right-click or long-press on a clip: the rights notice instead of "Save video as".
+  var toastTimer = 0;
+  function notice() {
+    toast.innerHTML = 'Videos on this site are copyrighted. To use one, see <a href="/photo-licensing/">licensing</a>.';
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 4200);
+  }
+  frame.addEventListener('contextmenu', function (e) { e.preventDefault(); notice(); });
 
   var index = 0, open = false, opener = null, pushed = false, swapTimer = 0;
 
@@ -189,21 +270,23 @@
       media.setAttribute('controlslist', 'nodownload noremoteplayback');
       media.setAttribute('disablepictureinpicture', '');
       media.preload = 'auto';
-      media.oncontextmenu = function () { return false; };
+      media.setAttribute('aria-label', c.title);
+      media.setAttribute('aria-describedby', 'htDesc');
       media.addEventListener('ended', function () { if (open && index < clips.length - 1) go(index + 1); });
     } else {
       media = document.createElement('iframe');
       media.src = 'https://player.vimeo.com/video/' + c.vimeo + '?title=0&byline=0&portrait=0&badge=0&autopause=0&dnt=1&autoplay=1&playsinline=1';
       media.allow = 'autoplay; fullscreen; picture-in-picture';
       media.allowFullscreen = true;
-      media.title = c.label || 'Performance highlight';
+      media.title = c.title;
     }
     frame.appendChild(media);
     if (c.mp4) { shell(media); var p = media.play(); if (p && p.catch) p.catch(function () {}); }
 
     glow.src = c.poster;
     count.innerHTML = pad(i + 1) + '<small>/ ' + pad(clips.length) + '</small>';
-    venue.textContent = c.venue || 'Live performance';
+    venue.textContent = c.venue || c.title;
+    paintInfo(c);
     var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     hint.textContent = i < clips.length - 1 ? (touch ? 'Swipe for the next clip' : 'Arrow keys for the next clip') : 'Last clip';
     navs.forEach(function (pair) { pair[0].disabled = i === 0; pair[1].disabled = i === clips.length - 1; });
@@ -226,6 +309,7 @@
     if (!root.parentNode) document.body.appendChild(root);
     document.documentElement.classList.add('ht-lock');
     root.classList.add('is-open');
+    setInfo(window.matchMedia('(min-width: 1000px)').matches);
     mount(i); // inside the click, so the clip is allowed to start with sound
     requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
     close.focus({ preventScroll: true });
@@ -255,10 +339,11 @@
   document.addEventListener('keydown', function (e) {
     if (!open) return;
     if (e.key === 'Escape') { hide(false); return; }
+    if ((e.key === 'i' || e.key === 'I') && !e.metaKey && !e.ctrlKey && !e.altKey) { setInfo(!root.classList.contains('has-info')); return; }
     if (e.key === 'ArrowRight' && e.target.tagName !== 'VIDEO') go(index + 1);
     if (e.key === 'ArrowLeft' && e.target.tagName !== 'VIDEO') go(index - 1);
     if (e.key === 'Tab') { // keep focus inside the player
-      var f = Array.prototype.filter.call(root.querySelectorAll('button, video, iframe'), function (n) { return !n.disabled && n.offsetParent !== null; });
+      var f = Array.prototype.filter.call(root.querySelectorAll('button, a[href], video, iframe'), function (n) { return !n.disabled && n.offsetParent !== null && getComputedStyle(n).visibility !== 'hidden'; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -269,7 +354,7 @@
   // Swipe sideways for the next or previous clip, down to close.
   var sx = 0, sy = 0, st = 0, tracking = false;
   root.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) { tracking = false; return; }
+    if (e.touches.length !== 1 || panel.contains(e.target)) { tracking = false; return; }
     tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
   }, { passive: true });
   root.addEventListener('touchend', function (e) {

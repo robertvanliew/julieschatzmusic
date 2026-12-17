@@ -168,14 +168,20 @@
   var toast;
   function notice() {
     if (!toast) {
-      toast = el('div', { 'class': 'pv-toast', role: 'status' }, 'Photos on this site are copyrighted. To use one, see <a href="' + LICENSE_PAGE + '">photo licensing</a>.');
+      toast = el('div', { 'class': 'pv-toast', role: 'status' }, 'Photos and videos on this site are copyrighted. To use one, see <a href="' + LICENSE_PAGE + '">licensing</a>.');
       document.body.appendChild(toast);
     }
     toast.classList.add('is-on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3600);
   }
-  function isProtected(t) { return t && t.tagName === 'IMG' && (t.closest('.pv-figure, .pv-dialog') || t.hasAttribute('data-protect')); }
+  // Site-hosted video clips (<video>) get the same notice as photos. The
+  // homepage highlight player has its own copy of this notice.
+  function isProtected(t) {
+    if (!t) return false;
+    if (t.tagName === 'VIDEO') return !t.closest('.ht');
+    return t.tagName === 'IMG' && (t.closest('.pv-figure, .pv-dialog') || t.hasAttribute('data-protect'));
+  }
   document.addEventListener('contextmenu', function (e) { if (isProtected(e.target)) { e.preventDefault(); notice(); } });
   document.addEventListener('dragstart', function (e) { if (isProtected(e.target)) e.preventDefault(); });
 
