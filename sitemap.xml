@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://julieschatzmusic.com/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/bookings/</loc>
@@ -218,9 +220,15 @@
   </url>
   <url>
     <loc>https://julieschatzmusic.com/weddings/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/wedding-violinist-long-island/</loc>
@@ -348,11 +356,19 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/get-up/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://julieschatzmusic.com/photo-licensing/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

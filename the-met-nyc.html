@@ -307,6 +307,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
 <style>
 /* Shared by the release and event pages: plain labels, no tracked capitals. */
 main.region-main h3 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:22px; letter-spacing:0; text-transform:none; color:var(--ivory); margin:28px 0 8px; }
@@ -338,6 +339,87 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
 @media (max-width:1000px) { .region-main .gu-card { margin:0; } }
 @media (max-width:680px) { .facts { grid-template-columns:1fr; } .media-grid { grid-template-columns:1fr 1fr; } .split { grid-template-columns:1fr; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImageObject",
+      "@id": "https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp#image",
+      "contentUrl": "https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp",
+      "thumbnailUrl": "https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-1200.webp",
+      "url": "https://julieschatzmusic.com/the-met-nyc/",
+      "name": "Julie at the edge of the reflecting pool in the Engelhard Court",
+      "caption": "Julie at the edge of the reflecting pool in the Engelhard Court",
+      "description": "Julie Schatz, seen from behind in a burgundy top, playing violin at the edge of the reflecting pool as guests move between marble and bronze sculptures in the glass-roofed court",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "creditText": "DJ DX",
+      "copyrightNotice": "© 2026 DJ DX. All rights reserved.",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "DJ DX",
+        "url": "https://djdxmusic.com/"
+      },
+      "license": "https://julieschatzmusic.com/photo-licensing/#the-met",
+      "acquireLicensePage": "https://julieschatzmusic.com/photo-licensing/#the-met",
+      "about": {
+        "@type": "Person",
+        "name": "Julie Schatz",
+        "url": "https://julieschatzmusic.com/"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "DJ DX",
+        "url": "https://djdxmusic.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Charles Engelhard Court, The Metropolitan Museum of Art, New York"
+      },
+      "dateCreated": "2026-12-16"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp#image",
+      "contentUrl": "https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp",
+      "thumbnailUrl": "https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-1200.webp",
+      "url": "https://julieschatzmusic.com/the-met-nyc/",
+      "name": "The party under Saint-Gaudens’ gilded Diana",
+      "caption": "The party under Saint-Gaudens’ gilded Diana",
+      "description": "Guests gathered beneath the gilded Diana on her column, with the lit classical facade of the American Wing behind them and the fountain pool in front",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "creditText": "DJ DX",
+      "copyrightNotice": "© 2026 DJ DX. All rights reserved.",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "DJ DX",
+        "url": "https://djdxmusic.com/"
+      },
+      "license": "https://julieschatzmusic.com/photo-licensing/#the-met",
+      "acquireLicensePage": "https://julieschatzmusic.com/photo-licensing/#the-met",
+      "about": {
+        "@type": "Person",
+        "name": "Julie Schatz",
+        "url": "https://julieschatzmusic.com/"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "DJ DX",
+        "url": "https://djdxmusic.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Charles Engelhard Court, The Metropolitan Museum of Art, New York"
+      },
+      "dateCreated": "2026-12-16"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -401,13 +483,13 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
     <p><a href="/#inquire" class="cta-primary" style="text-decoration:none">Check your date</a></p>
 
     <div class="split">
-      <figure class="hero-figure">
-        <picture><source srcset="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp" type="image/webp"><img src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.jpg" alt="Julie Schatz, seen from behind in a burgundy top, playing violin at the edge of the reflecting pool as guests move between marble and bronze sculptures in the glass-roofed court" width="1200" height="1500" decoding="async" fetchpriority="high"></picture>
-        <figcaption>Julie at the edge of the reflecting pool in the Engelhard Court.</figcaption>
+      <figure class="pv-figure" data-pv-group="met" data-pv-full="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="Julie at the edge of the reflecting pool in the Engelhard Court" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Julie at the edge of the reflecting pool in the Engelhard Court"><img src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-1200.webp" alt="Julie Schatz, seen from behind in a burgundy top, playing violin at the edge of the reflecting pool as guests move between marble and bronze sculptures in the glass-roofed court" width="1200" height="1500" fetchpriority="high" decoding="async"></button>
+        <figcaption>Julie at the edge of the reflecting pool in the Engelhard Court. Photo: DJ DX</figcaption>
       </figure>
-      <figure class="hero-figure">
-        <picture><source srcset="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp" type="image/webp"><img src="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.jpg" alt="Guests gathered beneath the gilded Diana on her column, with the lit classical facade of the American Wing behind them and the fountain pool in front" width="1200" height="1500" loading="lazy" decoding="async"></picture>
-        <figcaption>The party under Saint-Gaudens' gilded Diana.</figcaption>
+      <figure class="pv-figure" data-pv-group="met" data-pv-full="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="The party under Saint-Gaudens’ gilded Diana" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: The party under Saint-Gaudens’ gilded Diana"><img src="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-1200.webp" alt="Guests gathered beneath the gilded Diana on her column, with the lit classical facade of the American Wing behind them and the fountain pool in front" width="1200" height="1500" loading="lazy" decoding="async"></button>
+        <figcaption>The party under Saint-Gaudens’ gilded Diana. Photo: DJ DX</figcaption>
       </figure>
     </div>
 
@@ -540,6 +622,7 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
 })();
 </script>
 
+<script src="/assets/js/photo-viewer.js" defer></script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
 </body>

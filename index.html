@@ -4060,36 +4060,17 @@ nav {
   }
 }
 
-/* Two portraits under the heading, matching the bio: piano first, violin set in
-   below it. Hairline frame, deep soft shadow, caption in the label face. */
-.bio-photos { display: flex; flex-direction: column; gap: 40px; margin-top: 16px; }
+/* Two portraits under the heading in one frame size (4:5); the frame, caption and
+   viewer come from /assets/css/photo-viewer.css. */
+.bio-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 16px; }
 .bio-portrait { margin: 0; min-width: 0; }
-.bio-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--hairline-strong);
-  background: var(--bg);
-  box-shadow: var(--photo-shadow), 0 0 0 6px var(--photo-mat);
-}
-.bio-portrait--lead img { aspect-ratio: 4 / 5; }
-.bio-portrait--second { width: 79%; align-self: flex-end; }
-.bio-portrait--second img { aspect-ratio: 3 / 4; }
-.bio-portrait figcaption {
-  margin-top: 16px;
-  font-family: var(--font-label);
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--ivory-soft);
-}
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .bio-section .bio-heading .bio-portrait {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity 800ms cubic-bezier(0.23, 1, 0.32, 1) 160ms, transform 800ms cubic-bezier(0.23, 1, 0.32, 1) 160ms;
   }
-  .bio-section .bio-heading .bio-portrait--second { transition-delay: 320ms; }
+  .bio-section .bio-heading .bio-portrait + .bio-portrait { transition-delay: 320ms; }
   .bio-section.is-visible .bio-heading .bio-portrait { opacity: 1; transform: none; }
 }
 
@@ -4098,15 +4079,11 @@ nav {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 56px;
   }
-  /* Tablets and phones: the two portraits side by side under the heading. */
-  .bio-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; max-width: 660px; align-items: start; }
-  .bio-portrait--second { width: auto; margin-top: 48px; }
-  .bio-portrait--second img { aspect-ratio: 4 / 5; }
+  /* Tablets and phones: the two portraits side by side, same size. */
+  .bio-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 660px; }
 }
 @media (max-width: 600px) {
   .bio-photos { gap: 12px; }
-  .bio-portrait--second { margin-top: 32px; }
-  .bio-portrait figcaption { font-size: 12px; margin-top: 12px; }
 }
 @media (max-width: 600px) {
   .bio-section { padding: 96px 24px 80px; }
@@ -4644,7 +4621,73 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 <link rel="stylesheet" href="/assets/css/trust-strip.css">
 <link rel="stylesheet" href="/assets/css/get-up.css">
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
 <link rel="stylesheet" href="/assets/css/highlight-theater.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImageObject",
+      "@id": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp#image",
+      "contentUrl": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp",
+      "thumbnailUrl": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-640.webp",
+      "url": "https://julieschatzmusic.com/",
+      "name": "At the Steinway, Midtown at dusk",
+      "caption": "At the Steinway, Midtown at dusk",
+      "description": "Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1490,
+      "creditText": "Julie Schatz Music",
+      "copyrightNotice": "© Julie Schatz Music. All rights reserved.",
+      "copyrightHolder": {
+        "@id": "https://julieschatzmusic.com/#business"
+      },
+      "license": "https://julieschatzmusic.com/photo-licensing/",
+      "acquireLicensePage": "https://julieschatzmusic.com/photo-licensing/#request",
+      "about": {
+        "@type": "Person",
+        "name": "Julie Schatz",
+        "url": "https://julieschatzmusic.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "New York City"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp#image",
+      "contentUrl": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp",
+      "thumbnailUrl": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp",
+      "url": "https://julieschatzmusic.com/",
+      "name": "Electric violin in a New York loft",
+      "caption": "Electric violin in a New York loft",
+      "description": "Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft",
+      "encodingFormat": "image/webp",
+      "width": 1023,
+      "height": 1537,
+      "creditText": "Julie Schatz Music",
+      "copyrightNotice": "© Julie Schatz Music. All rights reserved.",
+      "copyrightHolder": {
+        "@id": "https://julieschatzmusic.com/#business"
+      },
+      "license": "https://julieschatzmusic.com/photo-licensing/",
+      "acquireLicensePage": "https://julieschatzmusic.com/photo-licensing/#request",
+      "about": {
+        "@type": "Person",
+        "name": "Julie Schatz",
+        "url": "https://julieschatzmusic.com/"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "New York City"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -5536,12 +5579,12 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <div class="bio-heading">
       <h2 id="aboutHeading">NYC Violinist, Jazz Pianist &amp; Producer</h2>
       <div class="bio-photos">
-        <figure class="bio-portrait bio-portrait--lead">
-          <img src="/assets/photos/about-julie-schatz-steinway-skyline-960.webp" srcset="/assets/photos/about-julie-schatz-steinway-skyline-640.webp 640w, /assets/photos/about-julie-schatz-steinway-skyline-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1024px) 320px, 380px" alt="Julie Schatz in a black gown at a Steinway grand piano, with the Empire State and Chrysler buildings in the window behind her" width="960" height="1200" loading="lazy" decoding="async">
+        <figure class="pv-figure bio-portrait" data-pv-group="about" data-pv-full="/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp" data-pv-w="1200" data-pv-h="1490" data-pv-title="At the Steinway, Midtown at dusk" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz Music" data-pv-rights="© Julie Schatz Music. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: At the Steinway, Midtown at dusk"><img src="/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-640.webp" srcset="/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-480.webp 480w, /assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-640.webp 640w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 320px, 380px" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="640" height="800" loading="lazy" decoding="async"></button>
           <figcaption>At the Steinway, Midtown at dusk</figcaption>
         </figure>
-        <figure class="bio-portrait bio-portrait--second">
-          <img src="/assets/photos/about-julie-schatz-electric-violin-loft-720.webp" srcset="/assets/photos/about-julie-schatz-electric-violin-loft-480.webp 480w, /assets/photos/about-julie-schatz-electric-violin-loft-720.webp 720w" sizes="(max-width: 600px) 50vw, (max-width: 1024px) 320px, 300px" alt="Julie Schatz playing electric violin by the arched windows of a New York loft" width="720" height="960" loading="lazy" decoding="async">
+        <figure class="pv-figure bio-portrait" data-pv-group="about" data-pv-full="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Electric violin in a New York loft" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz Music" data-pv-rights="© Julie Schatz Music. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Electric violin in a New York loft"><img src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 320px, 380px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" loading="lazy" decoding="async"></button>
           <figcaption>Electric violin in a New York loft</figcaption>
         </figure>
       </div>
@@ -7618,6 +7661,7 @@ if (testimonialsTrack) {
   }
 })();
 </script>
+<script src="/assets/js/photo-viewer.js" defer></script>
 <script src="/assets/js/get-up.js" defer></script>
 <script src="/assets/js/events-expire.js" defer></script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
