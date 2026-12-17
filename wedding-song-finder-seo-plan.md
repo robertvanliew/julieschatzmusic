@@ -34,7 +34,7 @@ If it is renamed to "Wedding Song Finder" and moved to a new URL, three things h
 
 Every spoke URL keeps the `-song-finder` suffix. This is deliberate: it builds a recognizable page-type pattern that helps both users and crawlers understand the cluster, and each URL still contains its own head term. `/parent-dance-song-finder/` beats `/finder/parent-dance/` — flat, keyword-bearing URLs outperform nested abstractions at this site size.
 
-**Do not split parent dances into two URLs.** `/father-daughter-dance-songs/` and `/mother-son-dance-songs/` would cannibalize each other and split link equity across two thin pages. One page, both queries served by an H2 each, with question 1 of the quiz branching. Same logic kills separate bridesmaids and groomsmen pages.
+**Update, Dec 17 2026: parent dances are now split into list pages.** The original rule here was "do not split parent dances into two URLs" to avoid cannibalization. The search data overruled it: "father daughter dance songs" (22,200/mo) and "mother son dance songs" (14,800/mo) are separate searches, and every top result for each is a dedicated single-topic list page, not a quiz. So `/father-daughter-dance-songs/` and `/mother-son-dance-songs/` are list-first pages (built by `scripts/build-parent-dance-lists.js`), and `/parent-dance-song-finder/` stays as the quiz. They target different intent (browse a list vs. get three picks) and link to each other.
 
 ---
 
