@@ -5,7 +5,7 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /*.json$
 
-# AI search bots — explicitly allowed for AI citation eligibility
+# AI search bots - explicitly allowed for AI citation eligibility
 User-agent: GPTBot
 Allow: /
 
@@ -33,7 +33,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# Common Crawl — used for LLM training; allow if you want training inclusion
+# Common Crawl - used for LLM training; allow if you want training inclusion
 User-agent: CCBot
 Allow: /
 

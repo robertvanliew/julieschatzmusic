@@ -1,5 +1,5 @@
 /**
- * Global persistent inquiry CTA — floating bottom-right pill on every page.
+ * Global persistent inquiry CTA - floating bottom-right pill on every page.
  * Skips pages that already have their own inline sticky/floating CTA
  * (NJ landing modal, corporate call/inquiry modals) to avoid double-CTA collision.
  * Adds a small "Inquire" pill that appears after the user scrolls past the fold
@@ -35,7 +35,7 @@
     if (ham) nav.insertBefore(a, ham); else nav.appendChild(a);
   })();
 
-  // Skip if page already has an inline sticky CTA — prevents visual collision.
+  // Skip if page already has an inline sticky CTA - prevents visual collision.
   if (document.querySelector('.nj-sticky-cta, .corp-cta-btn[data-corp-cta]')) return;
   // Skip if body opts out.
   if (document.body && document.body.hasAttribute('data-no-inquire-cta')) return;

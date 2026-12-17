@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const files = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT }).toString().trim().split('\n')
   .filter(f => !/^_temp|original|^admin\//.test(f));
 const labels = {};
-const decode = s => s.replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&ndash;/g, '-').replace(/&mdash;/g, '-').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const decode = s => s.replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&[mn]dash;/g, '-').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 for (const f of files) {
   const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
   for (const form of h.match(/<form[\s\S]*?<\/form>/g) || []) {

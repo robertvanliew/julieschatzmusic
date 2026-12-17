@@ -39,7 +39,7 @@
   `;
 
   // Cinematic-cut rework: darkness dominates, violet emerges only as pools of
-  // light — like spotlights glancing across a stage. Wave field math kept;
+  // light, like spotlights glancing across a stage. Wave field math kept;
   // color mixing inverted so the surface reads ~70% deep near-black, ~30%
   // violet glow. Corner vignette pulls focus toward the center.
   const fsSrc = `
@@ -48,8 +48,8 @@
     uniform vec2  u_res;
 
     // Brand palette: warm-leaning premium purple, no blue-shifted violet.
-    vec3 C1 = vec3(0.659, 0.333, 0.969); // #a855f7 brand lavender — peak shimmer
-    vec3 C2 = vec3(0.482, 0.173, 0.749); // #7B2CBF brand royal violet — main glow
+    vec3 C1 = vec3(0.659, 0.333, 0.969); // #a855f7 brand lavender - peak shimmer
+    vec3 C2 = vec3(0.482, 0.173, 0.749); // #7B2CBF brand royal violet - main glow
     vec3 BASE = vec3(0.005, 0.002, 0.010); // near-pure black with whisper of violet
 
     void main() {
@@ -89,7 +89,7 @@
       float vignette = 1.0 - smoothstep(0.50, 1.05, dist) * 0.50;
       col *= vignette;
 
-      // Faint lavender glint at peaks — barely-there motion accent.
+      // Faint lavender glint at peaks: barely-there motion accent.
       col += vec3(smoothstep(0.75, 1.0, warped) * 0.012);
       col = clamp(col, 0.0, 1.0);
 

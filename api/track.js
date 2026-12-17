@@ -102,7 +102,7 @@ module.exports = async (req, res) => {
     external_id: user_data.external_id ? [sha256(user_data.external_id)] : undefined,
     client_ip_address: clientIp,
     client_user_agent: clientUa,
-    fbc: user_data.fbc,   // Meta click ID (from _fbc cookie) — improves match rate
+    fbc: user_data.fbc,   // Meta click ID (from _fbc cookie) - improves match rate
     fbp: user_data.fbp,   // Meta browser ID (from _fbp cookie)
   };
   Object.keys(hashedUserData).forEach(k => {

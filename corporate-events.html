@@ -72,7 +72,7 @@
     "name": "Corporate Performance Formats",
     "itemListElement": [
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Original Score to Brand Video", "description": "Original music composed to your video content and performed live, synced to the screen behind me."}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reinterpretation Set", "description": "A set that rebuilds records your room already knows into something they haven't heard live before — live violin, piano, vocals, and the DJ + live violin format."}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reinterpretation Set", "description": "A set that rebuilds records your room already knows into something they haven't heard live before: live violin, piano, vocals, and the DJ + live violin format."}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Client Dinner Set", "description": "Quiet instrumental violin or piano for client dinners where the conversation is the point."}}
     ]
   }
@@ -83,7 +83,7 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "name": "Corporate Event Violinist, Pianist, Producer AND Composer in One · Julie Schatz",
-  "description": "Julie Schatz — corporate event violinist, pianist, vocalist, producer and composer. Original score for brand video, reinterpretations of familiar records, and instrumental sets for client dinners across NYC, New Jersey and Connecticut.",
+  "description": "Julie Schatz is a corporate event violinist, pianist, vocalist, producer and composer. Original score for brand video, reinterpretations of familiar records, and instrumental sets for client dinners across NYC, New Jersey and Connecticut.",
   "thumbnailUrl": [
     "https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg",
     "https://i.ytimg.com/vi/S7doFgCwpS8/hqdefault.jpg"
@@ -126,7 +126,7 @@
 html, body { width:100%; min-height:100vh; background:var(--bg); font-family:'Cormorant Garamond',serif; color:var(--ivory); overflow-x:hidden; }
 a { color: var(--violet-2); }
 
-/* Nav — same shape as private-events */
+/* Nav: same shape as private-events */
 nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:flex-end; padding:32px 48px; }
 .nav-logo { position:absolute; left:48px; top:50%; transform:translateY(-50%); }
 .nav-logo img { height:110px; width:auto; filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,0.35)); }
@@ -184,7 +184,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .direct-strip a:hover { text-decoration:underline; }
 .direct-strip__label { display:block; font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:rgba(244,239,230,0.62); margin-bottom:4px; }
 
-/* Video hero — YouTube facade (click-to-play) */
+/* Video hero: YouTube facade (click-to-play) */
 .video-hero { max-width: 380px; margin: 30px auto 48px; }
 .video-facade {
   position: relative; display: block; width: 100%;
@@ -239,7 +239,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
   .video-facade:hover img { transform: none; }
 }
 
-/* Corporate inquiry form — preserved */
+/* Corporate inquiry form: preserved */
 .corp-form-wrap { padding: 44px 40px; margin: 0 0 60px; background: rgba(15, 10, 26, 0.6); border: 1px solid var(--hairline-strong); border-radius: 6px; }
 .corp-form-h { font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; color: #fff; margin-bottom: 8px; }
 .corp-form-note { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--ivory-dim); margin-bottom: 26px; max-width: 60ch; }
@@ -264,7 +264,7 @@ h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; f
 .corp-form-success p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ivory-dim); }
 .corp-form-error { font-family: 'Inter', sans-serif; font-size: 13px; color: #ff8a80; margin-top: 12px; text-align: center; }
 
-/* ─── 15-min call modal — preserved from previous build ─── */
+/* ─── 15-min call modal: preserved from previous build ─── */
 .call-modal { position: fixed; inset: 0; z-index: 1100; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; background: radial-gradient(120% 80% at 50% 0%, rgba(15, 8, 32, 0.35), rgba(0, 0, 0, 0.85) 90%), rgba(6, 3, 14, 0.72); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); opacity: 0; transition: opacity 260ms var(--ease-out-strong); }
 .call-modal.is-open { display: flex; opacity: 1; }
 .call-modal.is-open .call-modal-card { opacity: 1; transform: translateY(0) scale(1); }
@@ -610,10 +610,10 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
     <p class="trust-strip__names"><span class="n">Featured by Ninja Tune</span> <span class="sep" aria-hidden="true">·</span> <span class="n">Roland Artist</span> <span class="sep" aria-hidden="true">·</span> <span class="n">Splice contributor</span> <span class="sep" aria-hidden="true">·</span> <span class="n">The Bash Best of 2025</span></p>
   </div>
 </section>
-<!-- Corporate reel — YouTube facade, click-to-play, no autoplay, no third-party JS on load -->
+<!-- Corporate reel: YouTube facade, click-to-play, no autoplay, no third-party JS on load -->
   <section class="video-hero" aria-label="Julie Schatz corporate event performance reel">
     <button type="button" class="video-facade" data-yt="S7doFgCwpS8" aria-label="Play video · Corporate Event Violinist, Pianist, Producer and Composer in One">
-      <img src="https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg" alt="Julie Schatz performing live — violinist, pianist, vocalist, producer and composer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/S7doFgCwpS8/hqdefault.jpg';">
+      <img src="https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg" alt="Julie Schatz, violinist, pianist, vocalist, producer and composer, performing live" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/S7doFgCwpS8/hqdefault.jpg';">
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
     <p class="video-caption">Violinist, pianist and vocalist, producer and composer.</p>
@@ -707,7 +707,7 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
     </div>
   </div>
 
-  <!-- Corporate inquiry form (Formspree — preserved from prior build) -->
+  <!-- Corporate inquiry form (Formspree, preserved from prior build) -->
   <section class="corp-form-wrap" id="corp-inquire">
     <h2 class="corp-form-h">Corporate inquiry</h2>
     <p class="corp-form-note">Every event is quoted individually. The more you can tell me, the faster I can come back with something real. I reply within 24 hours.</p>
@@ -843,7 +843,7 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
     <div id="callModalBody">
       <span class="call-modal-kicker" style="--i:0;">15-Minute Call</span>
       <h2 class="call-modal-title" id="callModalTitle" style="--i:1;">Pick three times that work.</h2>
-      <p class="call-modal-sub" style="--i:2;">Send Julie three windows and she'll confirm one within 24 hours — or reply with an alternative if none of them fit her calendar.</p>
+      <p class="call-modal-sub" style="--i:2;">Send Julie three windows and she'll confirm one within 24 hours, or reply with an alternative if none of them fit her calendar.</p>
       <form id="callRequestForm" action="/api/inquiry/" method="POST" novalidate style="--i:3;">
         <input type="text" name="_gotcha" class="call-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="15-Min Call Request · Corporate Events">
@@ -890,14 +890,14 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 
         <div class="call-field">
           <label for="callContext">Brief context <span style="color:rgba(244,239,230,0.35);font-weight:400;text-transform:none;letter-spacing:0.02em;">(optional)</span></label>
-          <textarea id="callContext" name="context" rows="3" placeholder="One or two sentences on what you're planning — event type, rough date, format if you know it."></textarea>
+          <textarea id="callContext" name="context" rows="3" placeholder="One or two sentences on what you're planning: event type, rough date, format if you know it."></textarea>
         </div>
 
         <button type="submit" class="call-submit" id="callSubmit">
           <span>Send call request</span>
           <span class="arrow" aria-hidden="true">→</span>
         </button>
-        <p class="call-modal-note">Julie confirms one time — or suggests an alternative — within 24 hours.</p>
+        <p class="call-modal-note">Julie confirms one time, or suggests an alternative, within 24 hours.</p>
         <p class="call-modal-error" id="callModalError" hidden></p>
       </form>
     </div>
@@ -1006,7 +1006,7 @@ select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
           if (modalBody) modalBody.innerHTML =
             '<div class="call-modal-success">' +
               '<h3>Sent.</h3>' +
-              '<p>Julie will confirm one of your three times — or suggest an alternative — within 24 hours.</p>' +
+              '<p>Julie will confirm one of your three times, or suggest an alternative, within 24 hours.</p>' +
               '<p style="margin-top:18px;font-family:\'Inter\',sans-serif;font-size:12px;color:rgba(244,239,230,0.5);letter-spacing:0.08em;">For anything urgent, call direct: <a href="tel:+16313659554" style="color:#d4b872;text-decoration:none;">631·365·9554</a></p>' +
             '</div>';
           if (window.jsmLead) window.jsmLead(form);

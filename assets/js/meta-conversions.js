@@ -1,5 +1,5 @@
 /*
- * Meta Conversions helper — dual-fires events to browser Pixel AND server CAPI
+ * Meta Conversions helper - dual-fires events to browser Pixel AND server CAPI
  * with a shared event_id so Meta deduplicates them.
  *
  * Loaded on every page. On page load:
@@ -29,7 +29,7 @@
     });
   }
 
-  // Read the Meta browser cookies (fbc, fbp) — used for stronger CAPI match
+  // Read the Meta browser cookies (fbc, fbp) - used for stronger CAPI match
   function readMetaCookies() {
     var out = {};
     var cookies = (document.cookie || '').split(';');

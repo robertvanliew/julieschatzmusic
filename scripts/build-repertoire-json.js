@@ -12,7 +12,7 @@ const songs = [];
 let style = '';
 for (const line of h.slice(i, j).split('\n')) {
   const c = line.match(/^\s*\/\/\s*(.+?)\s*(\(\d+\))?\s*$/);
-  if (c && !line.includes('{')) { style = c[1].replace(/\s+—\s+/g, ': ').replace(/ & /g, ' and '); continue; }
+  if (c && !line.includes('{')) { style = c[1].replace(/\s*:\s*/g, ': ').replace(/ & /g, ' and '); continue; }
   const t = line.match(/title:\s*(['"])((?:\.|(?!\1).)*)\1/), a = line.match(/artist:\s*(['"])((?:\.|(?!\1).)*)\1/), s = line.match(/section:\s*'([^']*)'/);
   if (!t) continue;
   songs.push({ title: t[2].replace(/\'/g, "'"), artist: a ? a[2].replace(/\'/g, "'") : '', moment: s ? s[1] : '', style: style.toLowerCase() });

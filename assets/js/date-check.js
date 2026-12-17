@@ -1,4 +1,4 @@
-/* "Is my date open?" — instant answer from Julie's public calendar.
+/* "Is my date open?" - instant answer from Julie's public calendar.
  *
  * Reads /assets/data/booked-dates.json, which the admin regenerates every
  * time Julie saves her event dates. It lists dates only.

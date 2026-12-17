@@ -29,7 +29,7 @@ const PAGES = {
     h1: 'Father-daughter dance songs.',
     sub: 'The classics, the country tearjerkers, the upbeat ones that turn into a party, and the songs for a dad who is not there. Grouped so you can find your lane fast.',
     desc: 'The best father-daughter dance songs, grouped by style: classic, country, soul, upbeat and modern, plus tribute songs. Every song a NYC wedding violinist can play live.',
-    ogTitle: 'Father-Daughter Dance Songs — Classic, Country, Upbeat & Modern',
+    ogTitle: 'Father-Daughter Dance Songs: Classic, Country, Upbeat & Modern',
     crumb: 'Father-Daughter Dance Songs',
     other: { href: '/mother-son-dance-songs/', label: 'Mother-son dance songs' },
     sections: [
@@ -103,7 +103,7 @@ const PAGES = {
     h1: 'Mother-son dance songs.',
     sub: 'The songs that say thank you, the ones that make her cry, and the upbeat ones that turn the dance into a show. Grouped so you can find your lane fast.',
     desc: 'The best mother-son dance songs, grouped by style: classic, country, soul, upbeat and modern, plus tribute songs. Every song a NYC wedding violinist can play live.',
-    ogTitle: 'Mother-Son Dance Songs — Classic, Country, Upbeat & Modern',
+    ogTitle: 'Mother-Son Dance Songs: Classic, Country, Upbeat & Modern',
     crumb: 'Mother-Son Dance Songs',
     other: { href: '/father-daughter-dance-songs/', label: 'Father-daughter dance songs' },
     sections: [

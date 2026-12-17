@@ -1,5 +1,5 @@
 /**
- * Music Plan — cross-finder localStorage state + sticky progress bar.
+ * Music Plan - cross-finder localStorage state + sticky progress bar.
  * Shared across the wedding song finder hub and each spoke.
  * See wedding-song-finder-build-spec.md §4.
  */

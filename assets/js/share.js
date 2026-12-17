@@ -1,6 +1,6 @@
-/* Julie Schatz — blog post sharing.
+/* Julie Schatz - blog post sharing.
  * "Share to Story" fetches the branded share card image and hands it to
- *   navigator.share({ files: [...] }) — on mobile, this opens the native share
+ *   navigator.share({ files: [...] }) - on mobile, this opens the native share
  *   sheet where the user picks Instagram Stories (or WhatsApp Status, etc.)
  *   and the image drops straight in. On desktop or unsupported browsers,
  *   the card is downloaded so the user can post it manually.
@@ -71,7 +71,7 @@
       e.preventDefault();
       var b = btn('story');
       if (!card) {
-        // No card defined — fall back to native share
+        // No card defined - fall back to native share
         if (navigator.share) {
           navigator.share({ title: title, text: name + ' · julieschatzmusic.com', url: url })
             .then(function () { trackShare('story_share_url_only', title); })
