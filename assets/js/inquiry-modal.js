@@ -189,6 +189,12 @@
       }
       var msg = form.querySelector('[name="message"]');
       if (note && !msg.value.trim()) { msg.value = note + ': '; form._jimUpdate(); }
+      // Song finder "Ask for it live" links: /#inquire?song=Moon%20River
+      var song = (params.get('song') || '').trim();
+      if (song && msg.value.indexOf(song) === -1) {
+        msg.value = ('Song request: ' + song + '. ' + msg.value).trim() + ' ';
+        form._jimUpdate();
+      }
     }
     document.body.classList.add('jim-open');
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
@@ -271,6 +277,17 @@
     body.innerHTML = '<div class="jim__done"><h2 id="jimTitle">Thank you.</h2><p>Your inquiry is in. Julie will be in touch within 24 hours.</p></div>';
   }
 
+  // "#inquire" or "#inquiry", optionally with its own query after the hash
+  // ("#inquire?song=Moon%20River"), merged with any query before it.
+  // Returns null for any other hash.
+  function inquiryHash(hash, search) {
+    var m = /^#inquir(?:e|y)(?:\?(.*))?$/.exec(hash || '');
+    if (!m) return null;
+    var out = new URLSearchParams(search || '');
+    new URLSearchParams(m[1] || '').forEach(function (v, k) { out.set(k, v); });
+    return out;
+  }
+
   // Which links open the pop-up.
   function inquiryParams(a) {
     var href = a.getAttribute('href');
@@ -292,7 +309,7 @@
     try { u = new URL(href, location.href); } catch (e) { return null; }
     if (!/(^|\.)julieschatzmusic\.com$/.test(u.hostname) && u.origin !== location.origin) return null;
     var p = u.pathname.replace(/index\.html$/, '');
-    if (p === '/' && /^#inquir(e|y)$/.test(u.hash)) return u.searchParams;
+    if (p === '/') return inquiryHash(u.hash, u.search);
     if (/^\/bookings(\/|\.html)?$/.test(p) && !u.hash) return u.searchParams;
     return null;
   }
@@ -308,8 +325,9 @@
   });
 
   // A visitor who arrives on a page with #inquire in the address bar gets the form too.
-  if (!hasInlineForm && /^#inquir(e|y)$/.test(location.hash)) {
-    var openFromHash = function () { open(new URLSearchParams(location.search), null); };
+  var arrival = hasInlineForm ? null : inquiryHash(location.hash, location.search);
+  if (arrival) {
+    var openFromHash = function () { open(arrival, null); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash); else openFromHash();
   }
 })();
