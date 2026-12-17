@@ -15,7 +15,8 @@
         "files": [
           "venues.html",
           "get-up.html",
-          "the-met-nyc.html"
+          "the-met-nyc.html",
+          "photo-licensing.html"
         ],
         "createdAt": "2026-12-02T22:37:43.522Z",
         "reason": "Brand: Playfair Display italic is the site's pinned display face on every page"
@@ -35,7 +36,8 @@
         "files": [
           "bookings.html",
           "get-up.html",
-          "the-met-nyc.html"
+          "the-met-nyc.html",
+          "photo-licensing.html"
         ],
         "createdAt": "2026-12-02T22:47:21.581Z",
         "reason": "Brand: dark violet + #7B2CBF/#9333ea violet is Julie Schatz's established palette, kept by request"
