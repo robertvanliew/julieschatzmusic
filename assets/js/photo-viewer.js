@@ -87,8 +87,8 @@
       title: d.pvTitle || (fig.querySelector('figcaption') || {}).textContent || '',
       desc: img.getAttribute('alt') || '',
       place: d.pvPlace, date: d.pvDate, type: d.pvType,
-      credit: d.pvCredit || 'Julie Schatz Music',
-      rights: d.pvRights || '\u00a9 Julie Schatz Music. All rights reserved.',
+      credit: d.pvCredit || 'Julie Schatz',
+      rights: d.pvRights || '\u00a9 Julie Schatz. All rights reserved.',
       license: d.pvLicense || LICENSE_PAGE,
       acquire: d.pvAcquire || (LICENSE_PAGE + '#request'),
       page: d.pvPage || (location.origin + location.pathname)
