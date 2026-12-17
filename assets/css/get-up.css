@@ -1,0 +1,152 @@
+/* Get Up release card (Soul Shades, December 18, 2026). Same layout as the
+   release card on soulshadesmusic.com: cover on the left with the artwork
+   blurred behind the card, then the countdown and the listening buttons.
+   Set in this site's type and colours. Used on the homepage and /get-up/. */
+.gu-card {
+  --gu-ivory: #F4EFE6;
+  --gu-dim: rgba(244, 239, 230, 0.78);
+  --gu-soft: rgba(244, 239, 230, 0.6);
+  --gu-line: rgba(244, 239, 230, 0.16);
+  --gu-gold: #d4b872;
+  --gu-violet: #7B2CBF;
+  --gu-violet-2: #9333ea;
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px;
+  overflow: hidden;
+  border: 1px solid var(--gu-line);
+  border-radius: 24px;
+  background: rgba(15, 10, 26, 0.72);
+}
+.gu-ambient {
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  width: 160%;
+  height: 160%;
+  object-fit: cover;
+  filter: blur(90px) saturate(1.2);
+  opacity: 0.28;
+  pointer-events: none;
+}
+.gu-art { position: relative; min-width: 0; }
+.gu-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.gu-video { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
+.gu-video.is-playing { opacity: 1; }
+.gu-body { min-width: 0; }
+.gu-card .gu-label {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gu-gold);
+}
+.gu-card .gu-title {
+  margin: 10px 0 18px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(72px, 9vw, 132px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--gu-ivory);
+  overflow-wrap: break-word;
+}
+.gu-card .gu-sub {
+  max-width: 46ch;
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--gu-dim);
+}
+.gu-count {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 104px));
+  gap: 10px;
+  margin: 28px 0 0;
+}
+.gu-count > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--gu-line);
+  border-radius: 12px;
+  background: rgba(10, 6, 18, 0.45);
+}
+.gu-count dd {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gu-ivory);
+}
+.gu-count dt { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--gu-soft); }
+.gu-card .gu-count-note { margin: 12px 0 0; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--gu-soft); }
+.gu-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.gu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--gu-violet), var(--gu-violet-2));
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.gu-btn:hover { background: linear-gradient(90deg, #6a24a8, #8b2fe0); }
+.gu-btn--ghost { background: rgba(244, 239, 230, 0.04); border-color: rgba(244, 239, 230, 0.28); box-shadow: none; }
+.gu-btn--ghost:hover { background: rgba(244, 239, 230, 0.08); border-color: var(--gu-gold); }
+.gu-btn:focus-visible, .gu-more:focus-visible { outline: 2px solid var(--gu-gold); outline-offset: 3px; }
+.gu-btn svg { width: 18px; height: 18px; flex: none; }
+.gu-more {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--gu-ivory);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 184, 114, 0.5);
+  text-underline-offset: 4px;
+}
+.gu-more:hover { text-decoration-color: var(--gu-gold); }
+.gu-card [hidden] { display: none !important; }
+
+/* Homepage wrapper */
+.gu-home { position: relative; z-index: 10; padding: 24px 32px 72px; }
+
+@media (max-width: 900px) {
+  .gu-card { grid-template-columns: 1fr; gap: 28px; padding: 20px 20px 28px; border-radius: 20px; }
+  .gu-art { max-width: 420px; }
+  .gu-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gu-actions .gu-btn { flex: 1 1 auto; }
+  .gu-home { padding: 12px 16px 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gu-video { display: none; }
+}

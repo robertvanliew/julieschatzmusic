@@ -343,4 +343,16 @@
     <priority>0.7</priority>
   </url>
 <!-- ADMIN:POSTS:END -->
+  <url>
+    <loc>https://julieschatzmusic.com/the-met-nyc/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://julieschatzmusic.com/get-up/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

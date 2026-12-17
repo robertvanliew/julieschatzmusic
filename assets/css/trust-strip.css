@@ -65,3 +65,8 @@
 }
 /* Corporate page sits inside a narrower column. */
 main .trust-strip { margin: 8px 0 34px; padding-left: 0; padding-right: 0; }
+
+/* Linked credits (The Met) read as names, with a quiet gold underline. */
+.trust-strip__names a { color: inherit; text-decoration: underline; text-decoration-color: rgba(212, 184, 114, 0.45); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease; }
+.trust-strip__names a:hover { text-decoration-color: #d4b872; }
+.trust-strip__names a:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
