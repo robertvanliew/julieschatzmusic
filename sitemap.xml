@@ -7,6 +7,12 @@
     <priority>1.0</priority>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-event-719.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-blacksteinway-nyc.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-steinway-2026.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-wedding-cocktail-hour-event.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-dj-party-event.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-bday-party-event.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/bookings/</loc>
@@ -94,9 +100,15 @@
   </url>
   <url>
     <loc>https://julieschatzmusic.com/corporate-events/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-among-sculptures-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-between-tables-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-dj-party-event.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/hamptons-yacht-events/</loc>

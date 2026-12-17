@@ -266,3 +266,16 @@ html.pv-lock, html.pv-lock body { overflow: clip; }
 @media (prefers-reduced-motion: reduce) {
   .pv-open, .pv-open::after, .pv-stage img, .pv-toast, .pv-btn, .pv-license { transition: none; }
 }
+
+/* Bare variant: full-bleed photos that keep their own frame (the homepage hero gallery). */
+.pv-open.pv-bare {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+@media (hover: hover) { .pv-open.pv-bare:hover { border-color: transparent; box-shadow: none; } }
+@media (hover: none) { .pv-open.pv-bare::after { display: none; } }
