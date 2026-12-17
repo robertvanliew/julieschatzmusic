@@ -133,5 +133,32 @@
     "time": "7:00 – 9:00 PM",
     "venue": "Private Residence",
     "format": "Solo Piano"
+  },
+  {
+    "id": "2027-04-15-corporate-event-15",
+    "date": "2027-04-15",
+    "title": "Corporate Event",
+    "city": "New York, NY",
+    "time": "6:00 – 7:00 PM",
+    "venue": "American Museum of Natural History",
+    "format": "Solo Violin"
+  },
+  {
+    "id": "2027-07-17-wedding-ceremony-and-cocktail-hour-16",
+    "date": "2027-07-17",
+    "title": "Wedding Ceremony & Cocktail Hour",
+    "city": "Greenwich, CT",
+    "time": "3:30-6pm",
+    "venue": "Townhouse",
+    "format": "Solo Violin"
+  },
+  {
+    "id": "2027-09-26-wedding-ceremony-17",
+    "date": "2027-09-26",
+    "title": "Wedding Ceremony",
+    "city": "Brookfield, CT",
+    "time": "5-6pm",
+    "venue": "Candlewood Inn",
+    "format": "Solo Violin"
   }
 ]
