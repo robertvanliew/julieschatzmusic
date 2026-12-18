@@ -11,6 +11,8 @@ const path = require('path');
 const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://julieschatzmusic.com';
+const MODIFIED = '2026-12-17';   // change only with a real content update
+const MODIFIED_TEXT = 'December 17, 2026';
 
 const rep = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/repertoire.json'), 'utf8'));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -59,6 +61,7 @@ const CSS = `
 .song-list { max-width: 720px; margin: 80px auto 0; scroll-margin-top: 20px; }
 .song-list > h2 { font-family: var(--serif-display); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.01em; }
 .song-list .list-lede { font-family: var(--serif-body); font-size: 19px; color: var(--ivory-soft); line-height: 1.5; margin: 10px 0 0; }
+.song-list .list-updated { font-family: var(--sans); font-size: 13px; color: var(--ivory-faint); margin: 10px 0 0; }
 .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 22px 0 0; }
 .list-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .list-chip { padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 999px; font-family: var(--sans); font-size: 13px; color: var(--ivory-soft); text-decoration: none; transition: border-color .15s, color .15s; }
@@ -163,6 +166,7 @@ function build(key) {
   <section class="song-list" id="songs" aria-labelledby="songs-h">
     <h2 id="songs-h">${esc(fill(p.h2))}</h2>
     <p class="list-lede">${esc(p.lede)} ${liveCount === N ? 'She plays every one of them live.' : 'Julie plays ' + liveCount + ' of the ' + N + ' live today.'}</p>
+    <p class="list-updated">Updated ${MODIFIED_TEXT}.</p>
     <div class="list-tools">
       <nav class="list-chips" aria-label="Jump to a style">${chips}</nav>
 ${liveCount === N ? '' : '      <label class="live-toggle"><input type="checkbox" id="onlyLive"> Only songs Julie plays live</label>\n'}    </div>
@@ -228,6 +232,9 @@ ${groupsHtml}
     if (qa.length) ld += '<script type="application/ld+json">\n' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa }) + '\n</script>\n';
   }
   html = between(html, '<!-- SONG-LIST:LD -->', '<!-- /SONG-LIST:LD -->\n', '<!-- SONG-LIST:LD -->\n' + ld + '<!-- /SONG-LIST:LD -->\n', '<link rel="preconnect"');
+
+  // dateModified on the WebApplication block.
+  html = html.replace(/("@type": "WebApplication",[\s\S]*?"inLanguage": "en")(,\n  "dateModified": "[^"]*")?/, '$1,\n  "dateModified": "' + MODIFIED + '"');
 
   // Title and description now describe the list as well as the quiz.
   const title = fill(p.title), desc = fill(p.desc);

@@ -29,7 +29,8 @@
   "description": "Interactive quiz that recommends three songs for walking down the aisle based on ceremony style, instrumental vs. vocals, room feel, and aisle length.",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
   "author": {"@type": "Person", "name": "Julie Schatz", "url": "https://julieschatzmusic.com/"},
-  "inLanguage": "en"
+  "inLanguage": "en",
+  "dateModified": "2026-12-17"
 }
 </script>
 <script type="application/ld+json">
@@ -208,6 +209,7 @@ a { color: var(--violet-2); }
 .song-list { max-width: 720px; margin: 80px auto 0; scroll-margin-top: 20px; }
 .song-list > h2 { font-family: var(--serif-display); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.01em; }
 .song-list .list-lede { font-family: var(--serif-body); font-size: 19px; color: var(--ivory-soft); line-height: 1.5; margin: 10px 0 0; }
+.song-list .list-updated { font-family: var(--sans); font-size: 13px; color: var(--ivory-faint); margin: 10px 0 0; }
 .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 22px 0 0; }
 .list-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .list-chip { padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 999px; font-family: var(--sans); font-size: 13px; color: var(--ivory-soft); text-decoration: none; transition: border-color .15s, color .15s; }
@@ -238,6 +240,7 @@ a { color: var(--violet-2); }
   .song-row .side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 6px; }
 }
 /* /SONG-LIST:CSS */
+
 
 
 
@@ -301,6 +304,7 @@ a { color: var(--violet-2); }
   <section class="song-list" id="songs" aria-labelledby="songs-h">
     <h2 id="songs-h">All 35 walking down the aisle songs.</h2>
     <p class="list-lede">Every song the quiz can pick, grouped by style. Each one works for the walk, and Julie can shorten or extend any of them to fit your aisle. She plays every one of them live.</p>
+    <p class="list-updated">Updated December 17, 2026.</p>
     <div class="list-tools">
       <nav class="list-chips" aria-label="Jump to a style"><a class="list-chip" href="#sacred">Hymns and sacred music</a><a class="list-chip" href="#classical">Classical processionals</a><a class="list-chip" href="#cinematic">Film scores and cinematic picks</a><a class="list-chip" href="#pop">Pop songs arranged for strings</a></nav>
     </div>
