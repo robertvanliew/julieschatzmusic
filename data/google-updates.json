@@ -1,0 +1,16 @@
+{
+  "note": "State file for the Google update watcher (cloud scheduled task trig_01PKpCSo8E12LMbhryScPcUf). Maps each Google Search Status update to the last state already handled.",
+  "seen": {
+    "May 2026 core update": "complete",
+    "June 2026 spam update": "complete",
+    "August 2026 spam update": "complete",
+    "September 2026 spam update": "complete",
+    "November 2026 core update": "complete",
+    "December 2026 spam update": "complete",
+    "December 2026 core update": "rolling",
+    "January 2027 core update": "announced"
+  },
+  "log": {
+    "2026-12-17": "Nov 19 slip traced to the November 2026 core update (no revert of 3c6979e). Prepared for the December and January core updates: full song lists on the aisle and recessional finders, 11 multi-part price FAQs on pricing, NJ and NYC, visible Updated dates and dateModified."
+  }
+}
