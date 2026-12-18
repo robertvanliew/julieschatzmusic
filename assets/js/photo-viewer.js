@@ -91,7 +91,9 @@
       rights: d.pvRights || '\u00a9 Julie Schatz. All rights reserved.',
       license: d.pvLicense || LICENSE_PAGE,
       acquire: d.pvAcquire || (LICENSE_PAGE + '#request'),
-      page: d.pvPage || (location.origin + location.pathname)
+      page: d.pvPage || (location.origin + location.pathname),
+      // The photo's own archive page, unless the viewer is already on it.
+      record: d.pvPage && d.pvPage.replace(/^https?:\/\/[^/]+/, '') !== location.pathname ? d.pvPage.replace(/^https?:\/\/[^/]+/, '') : ''
     };
   }
 
@@ -128,7 +130,8 @@
       row('Date', escapeHtml(fmtDate(p.date))) +
       row('Credit', escapeHtml(p.credit)) +
       row('Copyright', escapeHtml(p.rights)) +
-      row('License', 'Rights managed, permission required', p.license);
+      row('License', 'Rights managed, permission required', p.license) +
+      row('Record', p.record ? 'This photo\u2019s page in the archive' : '', p.record);
     licenseLink.href = p.acquire;
     copyNote.textContent = 'Press and editorial use needs written permission and this credit line.';
     countEl.textContent = group.length > 1 ? (index + 1) + ' of ' + group.length : '';
