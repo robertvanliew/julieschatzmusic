@@ -20,6 +20,15 @@
     document.head.appendChild(modalScript);
   }
 
+  // Right-click, drag and long-press protection for photos, videos and
+  // video cards on every page (assets/js/media-protect.js).
+  if (!document.querySelector('script[src*="media-protect.js"]')) {
+    var protectScript = document.createElement('script');
+    protectScript.src = '/assets/js/media-protect.js';
+    protectScript.defer = true;
+    document.head.appendChild(protectScript);
+  }
+
   // Gold "Check your date" button at the right end of the desktop nav (styled
   // in nav-dropdown.css, shown at 1280px+). The homepage skips it: its hero
   // already carries the same button. The inquiry pop-up opens it in place.

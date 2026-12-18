@@ -165,25 +165,9 @@
   }
 
   // ── Rights protection ──
-  var toast;
-  function notice() {
-    if (!toast) {
-      toast = el('div', { 'class': 'pv-toast', role: 'status' }, 'Photos and videos on this site are copyrighted. To use one, see <a href="' + LICENSE_PAGE + '">licensing</a>.');
-      document.body.appendChild(toast);
-    }
-    toast.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3600);
-  }
-  // Site-hosted video clips (<video>) get the same notice as photos. The
-  // homepage highlight player has its own copy of this notice.
-  function isProtected(t) {
-    if (!t) return false;
-    if (t.tagName === 'VIDEO') return !t.closest('.ht');
-    return t.tagName === 'IMG' && (t.closest('.pv-figure, .pv-dialog') || t.hasAttribute('data-protect'));
-  }
-  document.addEventListener('contextmenu', function (e) { if (isProtected(e.target)) { e.preventDefault(); notice(); } });
-  document.addEventListener('dragstart', function (e) { if (isProtected(e.target)) e.preventDefault(); });
+  // Right-click, drag and long-press protection (and its copyright notice)
+  // lives in assets/js/media-protect.js, which loads on every page through
+  // global-inquire-cta.js.
 
   function init() {
     figures = Array.prototype.slice.call(document.querySelectorAll('.pv-figure'));
