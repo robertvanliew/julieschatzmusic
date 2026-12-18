@@ -41,6 +41,24 @@
         ],
         "createdAt": "2026-12-02T22:47:21.581Z",
         "reason": "Brand: dark violet + #7B2CBF/#9333ea violet is Julie Schatz's established palette, kept by request"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "photos/**/*.html"
+        ],
+        "createdAt": "2026-12-18T10:02:58.558Z",
+        "reason": "Playfair Display italic is Julie Schatz's established brand display face, used site-wide; photo pages share the licensing page shell"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "photos/**/*.html"
+        ],
+        "createdAt": "2026-12-18T10:02:58.632Z",
+        "reason": "Dark violet ground with violet CTA is the site's established brand palette (PRODUCT.md); photo pages reuse it"
       }
     ]
   }
