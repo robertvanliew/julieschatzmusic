@@ -2,7 +2,7 @@
   "name": "Julie Schatz photo archive",
   "url": "https://julieschatzmusic.com/photos/",
   "license": "https://julieschatzmusic.com/photo-licensing/",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-21",
   "note": "Every photo is protected by copyright. Linking is welcome; any other use needs written permission. See the license URL.",
   "photos": [
     {
@@ -58,8 +58,9 @@
       "photographer": "DJ DX",
       "copyright": "© 2026 DJ DX. All rights reserved.",
       "license": "https://julieschatzmusic.com/photo-licensing/#the-met",
-      "image": "https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp",
+      "image": "https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp",
       "files": [
+        "/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp",
         "/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp"
       ],
       "width": 1200,
@@ -127,8 +128,9 @@
       "photographer": "DJ DX",
       "copyright": "© 2026 DJ DX. All rights reserved.",
       "license": "https://julieschatzmusic.com/photo-licensing/#the-met",
-      "image": "https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp",
+      "image": "https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp",
       "files": [
+        "/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp",
         "/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp"
       ],
       "width": 1200,

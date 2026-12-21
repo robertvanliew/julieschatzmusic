@@ -33,6 +33,9 @@ const SITE = 'https://julieschatzmusic.com';
 const ARCHIVE = `${SITE}/photos/`;
 const JULIE_ID = `${SITE}/#julie`;
 const MODIFIED = '2026-12-18';
+// A record whose files were re-cut later carries its own `modified` date; the archive
+// page takes the latest of them, since it shows every record.
+const LATEST = (recs) => recs.reduce((m, r) => (r.modified > m ? r.modified : m), MODIFIED);
 const LICENSE = `${SITE}/photo-licensing/`;
 
 const JULIE = { '@type': 'Person', '@id': JULIE_ID, name: 'Julie Schatz', url: `${SITE}/` };
@@ -90,9 +93,9 @@ const GROUPS = [
 // the site uses for it (two pictures are stored twice).
 const PHOTOS = [
   { slug: 'met-violin-among-the-sculptures', group: 'met', files: ['/assets/met/met-engelhard-court-violin-among-sculptures-full.webp'] },
-  { slug: 'met-violin-at-the-reflecting-pool', group: 'met', files: ['/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp'] },
+  { slug: 'met-violin-at-the-reflecting-pool', group: 'met', files: ['/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp', '/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp'], modified: '2026-12-21' },
   { slug: 'met-violin-between-the-tables', group: 'met', files: ['/assets/met/met-engelhard-court-violin-between-tables-full.webp'] },
-  { slug: 'met-party-under-diana', group: 'met', files: ['/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp'], people: [] },
+  { slug: 'met-party-under-diana', group: 'met', files: ['/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp', '/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp'], modified: '2026-12-21', people: [] },
   { slug: 'the-grand-before-the-ceremony', group: 'the-grand', date: '2026-11-08', files: ['/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp'] },
   { slug: 'the-grand-ceremony-from-the-violin', group: 'the-grand', date: '2026-11-08', files: ['/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp'] },
   { slug: 'il-villaggio-reception-dance-floor', group: 'il-villaggio', files: ['/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp'] },
@@ -170,7 +173,7 @@ const records = PHOTOS.map((p) => {
   const v = variants(p.files[0]);
   const people = p.people ?? (/Julie Schatz/.test(f.alt) ? ['julie'] : []);
   return {
-    slug: p.slug, url: `${ARCHIVE}${p.slug}/`, group: g.id,
+    slug: p.slug, url: `${ARCHIVE}${p.slug}/`, group: g.id, modified: p.modified || MODIFIED,
     title: unent(f.title), alt: f.alt, type: unent(f.type), place: unent(f.place), date,
     credit, rights, license: unent(f.license) || '/photo-licensing/', acquire: unent(f.acquire) || '/photo-licensing/#request',
     w: +f.w, h: +f.h, full: p.files[0], files: p.files, thumb: v.thumb, large: v.large, jpg: v.jpg,
@@ -350,7 +353,7 @@ const archiveLd = [
   {
     '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${ARCHIVE}#collection`, url: ARCHIVE,
     name: 'Julie Schatz photo archive', description: archiveDesc, inLanguage: 'en-US',
-    isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': JULIE_ID }, dateModified: MODIFIED,
+    isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': JULIE_ID }, dateModified: LATEST(records),
     license: LICENSE, copyrightHolder: { '@id': JULIE_ID },
     breadcrumb: { '@id': `${ARCHIVE}#breadcrumb` },
     mainEntity: {
@@ -434,7 +437,7 @@ ${others.map(o => `        <li><a href="/photos/${o.photos[0].slug}/"><img src="
       { '@context': 'https://schema.org', '@type': 'ItemPage', '@id': r.url, url: r.url, name: `${r.title}: ${g.title}`, description: r.alt, inLanguage: 'en-US',
         isPartOf: { '@type': 'CollectionPage', '@id': `${ARCHIVE}#collection`, name: 'Julie Schatz photo archive', url: ARCHIVE },
         primaryImageOfPage: { '@id': `${r.url}#image` }, breadcrumb: { '@id': `${r.url}#breadcrumb` },
-        ...(r.people.includes('julie') ? { about: { '@id': JULIE_ID } } : {}), dateModified: MODIFIED,
+        ...(r.people.includes('julie') ? { about: { '@id': JULIE_ID } } : {}), dateModified: r.modified,
         relatedLink: [`${SITE}${g.href.startsWith('/#') ? '/' : g.href}`, ...r.usedOn.filter(u => u !== g.href).map(u => `${SITE}${u}`)].filter((u, k, a) => a.indexOf(u) === k) },
       { '@context': 'https://schema.org', ...imageLd(r) },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${r.url}#breadcrumb`, itemListElement: [
@@ -451,7 +454,7 @@ ${others.map(o => `        <li><a href="/photos/${o.photos[0].slug}/"><img src="
 
 /* ── The register ─────────────────────────────────────────── */
 const register = {
-  name: 'Julie Schatz photo archive', url: ARCHIVE, license: LICENSE, dateModified: MODIFIED,
+  name: 'Julie Schatz photo archive', url: ARCHIVE, license: LICENSE, dateModified: LATEST(records),
   note: 'Every photo is protected by copyright. Linking is welcome; any other use needs written permission. See the license URL.',
   photos: records.map(r => ({
     url: r.url, title: r.title, description: r.alt, event: groups.find(g => g.id === r.group).title, type: r.type || undefined,
@@ -486,8 +489,8 @@ let sm = fs.readFileSync(smPath, 'utf8').replace(/\s*<!-- PHOTO-ARCHIVE:START --
 const imgXml = (r) => `<image:image><image:loc>${SITE}${r.full}</image:loc><image:title>${esc(r.title)}</image:title></image:image>`;
 const smBlock = `
   <!-- PHOTO-ARCHIVE:START -->
-  <url><loc>${ARCHIVE}</loc><lastmod>${MODIFIED}</lastmod>${records.map(imgXml).join('')}</url>
-${records.map(r => `  <url><loc>${r.url}</loc><lastmod>${MODIFIED}</lastmod>${imgXml(r)}</url>`).join('\n')}
+  <url><loc>${ARCHIVE}</loc><lastmod>${LATEST(records)}</lastmod>${records.map(imgXml).join('')}</url>
+${records.map(r => `  <url><loc>${r.url}</loc><lastmod>${r.modified}</lastmod>${imgXml(r)}</url>`).join('\n')}
   <!-- PHOTO-ARCHIVE:END -->`;
 sm = sm.replace('</urlset>', `${smBlock}\n</urlset>`);
 fs.writeFileSync(smPath, sm);
