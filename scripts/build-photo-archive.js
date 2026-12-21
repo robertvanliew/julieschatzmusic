@@ -132,6 +132,8 @@ for (const file of pages) {
   const h = fs.readFileSync(file, 'utf8');
   for (const m of h.matchAll(FIG_RE)) {
     const a = attrs(m[2]);
+    // Someone else's photo shown with permission: not ours to archive or license.
+    if (a.courtesy) continue;
     const p = byFile.get(a.full);
     if (!p) { unknown.add(`${a.full} (${path.relative(ROOT, file)})`); continue; }
     const img = m[3].match(/<img[^>]*>/)?.[0] || '';

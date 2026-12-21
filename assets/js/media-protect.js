@@ -27,14 +27,16 @@
   (document.head || document.documentElement).appendChild(css);
 
   var toast = null, timer = null;
-  function notice() {
+  function notice(owner) {
     if (!toast) {
       toast = document.createElement('div');
       toast.className = 'mp-toast';
       toast.setAttribute('role', 'status');
-      toast.innerHTML = 'Photos and videos on this site are copyrighted. To use one, see <a href="' + LICENSE_PAGE + '">licensing</a>.';
       document.body.appendChild(toast);
     }
+    // A courtesy photo belongs to someone else, so it gets no licensing offer.
+    if (owner) toast.textContent = 'This photo is shown courtesy of ' + owner + ' and is not available to download.';
+    else toast.innerHTML = 'Photos and videos on this site are copyrighted. To use one, see <a href="' + LICENSE_PAGE + '">licensing</a>.';
     toast.classList.add('is-on');
     clearTimeout(timer);
     timer = setTimeout(function () { toast.classList.remove('is-on'); }, 3600);
@@ -47,7 +49,11 @@
   }
 
   document.addEventListener('contextmenu', function (e) {
-    if (isProtected(e.target)) { e.preventDefault(); notice(); }
+    if (isProtected(e.target)) {
+      e.preventDefault();
+      var c = e.target.closest('[data-pv-courtesy]');
+      notice(c ? c.getAttribute('data-pv-courtesy') : '');
+    }
   });
   document.addEventListener('dragstart', function (e) {
     if (isProtected(e.target)) e.preventDefault();

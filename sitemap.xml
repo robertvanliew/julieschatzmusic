@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://julieschatzmusic.com/</loc>
     <lastmod>2026-12-17</lastmod>
@@ -13,6 +13,102 @@
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-wedding-cocktail-hour-event.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-bday-party-event.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/the-grand-1-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, before a wedding ceremony at The Grand, November 2026</video:title>
+      <video:description>Julie Schatz playing electric violin for a wedding ceremony at The Grand, November 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/the-grand-1.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/sag-harbor-yacht-club-1-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, on deck at sunset at a yacht party at Sag Harbor Yacht Club, Hamptons</video:title>
+      <video:description>Julie Schatz playing electric violin on deck at sunset at Sag Harbor Yacht Club in the Hamptons.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/sag-harbor-yacht-club-1.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/the-glasshouse-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing for guests at a corporate event at The Glasshouse, New York City</video:title>
+      <video:description>Julie Schatz playing live violin for guests at a corporate event at The Glasshouse in New York City.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/the-glasshouse.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/il-villaggio-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, on the dance floor at a wedding reception at Il Villaggio, Carlstadt NJ</video:title>
+      <video:description>Julie Schatz playing live violin beside a full dance floor at Il Villaggio in Carlstadt, New Jersey.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/il-villaggio.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/the-grand-2-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing the processional at a wedding ceremony at The Grand</video:title>
+      <video:description>Julie Schatz playing violin during a wedding ceremony at The Grand, November 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/the-grand-2.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/sag-harbor-yacht-club-2-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, at an evening yacht party at Sag Harbor Yacht Club in the Hamptons</video:title>
+      <video:description>Julie Schatz playing live violin for guests at an evening yacht party at Sag Harbor Yacht Club.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/sag-harbor-yacht-club-2.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4542-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing a lawn wedding ceremony at Candlewood Inn, Brookfield CT</video:title>
+      <video:description>Julie Schatz performing solo violin at a wedding ceremony at Candlewood Inn in Brookfield, Connecticut, July 2026. Fairfield County wedding violinist coverage.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4542.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-07-24T00:00:00-04:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/1075415415.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, for a bride&apos;s walk down a chapel aisle beside stained glass</video:title>
+      <video:description>Julie Schatz playing violin beside a wall of stained glass in a chapel as the bride walks down the aisle toward the wedding party.</video:description>
+      <video:player_loc>https://player.vimeo.com/video/1075415415</video:player_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2025-09-01T00:00:00-04:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/1057963862.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz playing violin over a DJ set in a packed, dark nightclub</video:title>
+      <video:description>Julie Schatz playing a black electric violin lined with LED light in a packed, dark nightclub, performing over a DJ&apos;s set.</video:description>
+      <video:player_loc>https://player.vimeo.com/video/1057963862</video:player_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2025-02-01T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/1057967144.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, among guests at a cocktail hour in Times Square, New York City</video:title>
+      <video:description>Julie Schatz in a blush dress playing electric violin among guests during a cocktail hour at a venue in Times Square, balloons and a lit bar behind her.</video:description>
+      <video:player_loc>https://player.vimeo.com/video/1057967144</video:player_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2025-02-01T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/1057964770.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz at the piano in a hotel lounge, joined by Tiffany Haddish</video:title>
+      <video:description>Julie Schatz playing piano in a hotel lounge while Tiffany Haddish leans in beside her for an impromptu feature.</video:description>
+      <video:player_loc>https://player.vimeo.com/video/1057964770</video:player_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2025-02-01T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/1057966752.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, at an outdoor wedding ceremony at an estate venue</video:title>
+      <video:description>Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue.</video:description>
+      <video:player_loc>https://player.vimeo.com/video/1057966752</video:player_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2025-02-01T00:00:00-05:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/bookings/</loc>
@@ -129,6 +225,14 @@
     <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-among-sculptures-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-between-tables-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-full.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, pianist, singer and DJ, performing at private events</video:title>
+      <video:description>Julie Schatz is a corporate event violinist, pianist, vocalist, producer and composer. Original score for brand video, reinterpretations of familiar records, and instrumental sets for client dinners across NYC, New Jersey and Connecticut.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/S7doFgCwpS8</video:player_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2026-08-13T00:00:00-04:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/hamptons-yacht-events/</loc>
@@ -273,6 +377,14 @@
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-evening-yacht-party-violin-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-steinway-2026.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-blacksteinway-nyc.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, pianist, singer and DJ, performing at private events</video:title>
+      <video:description>Julie Schatz is a private event violinist, pianist, singer, and DJ in one. Milestone birthdays, mitzvahs, anniversaries, and celebrations across NYC, New Jersey, Connecticut, Long Island, and the Hamptons.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/S7doFgCwpS8</video:player_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2026-08-13T00:00:00-04:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/weddings/</loc>
@@ -285,6 +397,14 @@
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/hjiZY-sVj0g/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, pianist and singer, performing at weddings</video:title>
+      <video:description>Julie Schatz is a wedding violinist, pianist, and singer performing across NYC, New Jersey, Connecticut, Long Island, Westchester, and the Hudson Valley. One artist, one contact, one load-in for ceremony, cocktail hour, and reception.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/hjiZY-sVj0g</video:player_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2026-08-13T00:00:00-04:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/wedding-violinist-long-island/</loc>
@@ -331,6 +451,14 @@
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/bride-aisle/bride-aisle-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, solo violinist, playing the bride&apos;s entrance along a garden aisle</video:title>
+      <video:description>Julie Schatz performing solo violin as the bride walks down the aisle. NYC-based wedding violinist serving New Jersey, including Hoboken, Jersey City, Northern NJ, Central NJ, Princeton, Morristown, and the Jersey Shore.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/blog/bride-aisle/bride-aisle.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-08-07T00:00:00-04:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/wedding-violinist-connecticut/</loc>
@@ -389,12 +517,44 @@
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4540-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, on the lawn before a summer wedding at Candlewood Inn, Brookfield CT</video:title>
+      <video:description>Short clip from a solo violin wedding ceremony at Candlewood Inn in Brookfield, Connecticut, July 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4540.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-07-24T00:00:00-04:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4541-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, by the stone path as guests gather for a wedding at Candlewood Inn, CT</video:title>
+      <video:description>Short clip from a solo violin wedding ceremony at Candlewood Inn in Brookfield, Connecticut, July 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4541.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-07-24T00:00:00-04:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4542-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing a lawn wedding ceremony at Candlewood Inn, Brookfield CT</video:title>
+      <video:description>Short clip from a solo violin wedding ceremony at Candlewood Inn in Brookfield, Connecticut, July 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4542.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-07-24T00:00:00-04:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/blog/orchestral-house-music-spitfire/</loc>
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UDCKM_l8sC0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz making a house track from only orchestral sounds, with Spitfire Audio</video:title>
+      <video:description>Building a deep house track using only Spitfire Audio orchestral plugins (strings, choir, and double bass) instead of drum machines and synth presets.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/UDCKM_l8sC0</video:player_loc>
+      <video:duration>173</video:duration>
+      <video:publication_date>2026-05-02T00:00:00-04:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/jazz-violinist-nyc-long-island/</loc>
@@ -423,17 +583,79 @@
 <!-- ADMIN:POSTS:END -->
   <url>
     <loc>https://julieschatzmusic.com/the-met-nyc/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-violin-beside-the-dj-booth-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-before-the-party-full.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, at the reflecting pool during Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz plays violin right beside the reflecting pool in the Charles Engelhard Court at The Metropolitan Museum of Art, with sculptures and the party&apos;s tables behind her, at Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-by-the-pool-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, between the lounge tables at Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz plays violin among the lounge tables and sculpture plinths of the Charles Engelhard Court at The Metropolitan Museum of Art, at Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-by-the-pool.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-party-under-diana-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing among the guests at Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz walks the Charles Engelhard Court at The Metropolitan Museum of Art with her violin, playing for guests at their tables during Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-party-under-diana.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://julieschatzmusic.com/videos/met-violin-at-the-reflecting-pool/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, at the reflecting pool during Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz plays violin right beside the reflecting pool in the Charles Engelhard Court at The Metropolitan Museum of Art, with sculptures and the party&apos;s tables behind her, at Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://julieschatzmusic.com/videos/met-violin-among-the-guests/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-party-under-diana-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing among the guests at Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz walks the Charles Engelhard Court at The Metropolitan Museum of Art with her violin, playing for guests at their tables during Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-party-under-diana.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/get-up/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Bu575Z1D1o8/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz and DJ DX&apos;s single Get Up, as Soul Shades: the official teaser</video:title>
+      <video:description>Official teaser: Julie Schatz and DJ DX wrote Get Up together and share the vocal. Released by Soul Shades on December 18, 2026.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Bu575Z1D1o8</video:player_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-11-20</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/photo-licensing/</loc>

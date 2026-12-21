@@ -3,6 +3,9 @@
    - Figures with the same data-pv-group page through together (arrows, keys, swipe).
    - The info panel reads like a museum label: title, description, place, date,
      credit, copyright, license, with "Request a license" and "Copy credit line".
+   - A figure with data-pv-courtesy="Owner" is someone else's photo shown with
+     permission: the panel shows "Courtesy of Owner" and no copyright, license or
+     licensing offer.
    - Right-click, drag-out and long-press save are blocked on protected photos and a
      short rights notice points to /photo-licensing/ instead.
    Without JavaScript the photos still show at full quality; only the viewer is missing. */
@@ -87,7 +90,8 @@
       title: d.pvTitle || (fig.querySelector('figcaption') || {}).textContent || '',
       desc: img.getAttribute('alt') || '',
       place: d.pvPlace, date: d.pvDate, type: d.pvType,
-      credit: d.pvCredit || 'Julie Schatz',
+      courtesy: d.pvCourtesy || '',
+      credit: d.pvCourtesy ? 'Courtesy of ' + d.pvCourtesy : (d.pvCredit || 'Julie Schatz'),
       rights: d.pvRights || '\u00a9 Julie Schatz. All rights reserved.',
       license: d.pvLicense || LICENSE_PAGE,
       acquire: d.pvAcquire || (LICENSE_PAGE + '#request'),
@@ -129,11 +133,16 @@
       row('Place', escapeHtml(p.place || '')) +
       row('Date', escapeHtml(fmtDate(p.date))) +
       row('Credit', escapeHtml(p.credit)) +
-      row('Copyright', escapeHtml(p.rights)) +
-      row('License', 'Rights managed, permission required', p.license) +
-      row('Record', p.record ? 'This photo\u2019s page in the archive' : '', p.record);
+      (p.courtesy ? '' :
+        row('Copyright', escapeHtml(p.rights)) +
+        row('License', 'Rights managed, permission required', p.license) +
+        row('Record', p.record ? 'This photo\u2019s page in the archive' : '', p.record));
     licenseLink.href = p.acquire;
-    copyNote.textContent = 'Press and editorial use needs written permission and this credit line.';
+    licenseLink.hidden = !!p.courtesy;
+    if (p.courtesy) dialog.setAttribute("data-pv-courtesy", p.courtesy); else dialog.removeAttribute("data-pv-courtesy");
+    copyNote.textContent = p.courtesy
+      ? 'Shown here with permission from ' + p.courtesy + '. This photo is not offered for licensing.'
+      : 'Press and editorial use needs written permission and this credit line.';
     countEl.textContent = group.length > 1 ? (index + 1) + ' of ' + group.length : '';
     prevBtn.hidden = nextBtn.hidden = group.length < 2;
     // Warm the next photo so paging feels instant.
@@ -162,7 +171,9 @@
 
   function copyCredit() {
     var p = data(group[index]);
-    var line = '"' + p.title + '". Photo: ' + p.credit + '. ' + p.rights + ' ' + p.page;
+    var line = p.courtesy
+      ? '"' + p.title + '". Photo courtesy of ' + p.courtesy + '.'
+      : '"' + p.title + '". Photo: ' + p.credit + '. ' + p.rights + ' ' + p.page;
     var done = function () { copyBtn.textContent = 'Credit line copied'; copyBtn.classList.add('pv-copied'); setTimeout(function () { copyBtn.textContent = 'Copy credit line'; copyBtn.classList.remove('pv-copied'); }, 2200); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(done, function () {});
   }

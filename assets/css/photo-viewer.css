@@ -221,6 +221,7 @@ html.pv-lock, html.pv-lock body { overflow: clip; }
   text-decoration: none;
   transition: filter 200ms var(--pv-ease);
 }
+.pv-license[hidden] { display: none; }
 .pv-license:hover { filter: brightness(1.12); }
 .pv-license:active { filter: brightness(0.95); }
 .pv-note { margin: 0; font-family: var(--pv-font-label); font-size: 12px; line-height: 1.55; color: var(--pv-ivory-soft); }
