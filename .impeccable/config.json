@@ -59,6 +59,24 @@
         ],
         "createdAt": "2026-12-18T10:02:58.632Z",
         "reason": "Dark violet ground with violet CTA is the site's established brand palette (PRODUCT.md); photo pages reuse it"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "videos/**/*.html"
+        ],
+        "createdAt": "2026-12-21T22:08:58.059Z",
+        "reason": "Playfair Display italic is Julie Schatz's established brand display face; clip pages are built from the-met-nyc.html, which already has this exception"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "videos/**/*.html"
+        ],
+        "createdAt": "2026-12-21T22:08:58.059Z",
+        "reason": "Brand: dark violet + #7B2CBF/#9333ea violet is Julie Schatz's established palette; clip pages share the-met-nyc.html shell"
       }
     ]
   }
