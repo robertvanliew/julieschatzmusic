@@ -18,7 +18,7 @@
   if (window.jsmGuard) return;
 
   // Cloudflare Turnstile site key (public, safe to publish). Empty = guard off.
-  var SITE_KEY = '';
+  var SITE_KEY = '0x4AAAAAAG-mbT248F0gl-yL';
 
   var API = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   var TARGET = /\/api\/(inquiry|picks)\/?$/;
@@ -98,8 +98,12 @@
   document.addEventListener('focusin', onTouch, true);
   document.addEventListener('pointerdown', onTouch, true);
 
+  // The visitor may already be typing by the time this script arrives.
+  if (document.activeElement) onTouch({ target: document.activeElement });
+
   // A token works once. After a send, get a new one so a retry still passes.
   document.addEventListener('submit', function (e) {
+    attach(e.target); // sent before any touch was seen (Enter key, autofill): marks it 'pending', not a bot
     var r = rec(e.target);
     if (!r) return;
     r.used = true;
