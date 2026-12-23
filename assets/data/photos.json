@@ -2,7 +2,7 @@
   "name": "Julie Schatz photo archive",
   "url": "https://julieschatzmusic.com/photos/",
   "license": "https://julieschatzmusic.com/photo-licensing/",
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-23",
   "note": "Every photo is protected by copyright. Linking is welcome; any other use needs written permission. See the license URL.",
   "photos": [
     {
@@ -149,11 +149,13 @@
     {
       "url": "https://julieschatzmusic.com/photos/the-grand-before-the-ceremony/",
       "title": "Before the ceremony at The Grand",
-      "description": "Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand before a wedding ceremony, with her speaker on a stand beside her",
+      "description": "Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her",
       "event": "Wedding at The Grand",
       "type": "Wedding ceremony",
-      "place": "The Grand",
-      "placeWikidata": [],
+      "place": "The Grand, Totowa, New Jersey",
+      "placeWikidata": [
+        "https://www.wikidata.org/wiki/Q1082888"
+      ],
       "date": "2026-11-08",
       "people": [
         "https://julieschatzmusic.com/#julie"
@@ -176,11 +178,13 @@
     {
       "url": "https://julieschatzmusic.com/photos/the-grand-ceremony-from-the-violin/",
       "title": "The ceremony at The Grand",
-      "description": "A wedding ceremony at The Grand seen from where Julie Schatz stands playing violin: guests seated in rows face the couple and officiant at an ivory altar under crystal chandeliers",
+      "description": "A wedding ceremony at The Grand in Totowa, New Jersey, seen from where Julie Schatz stands playing violin: guests seated in rows face the couple and officiant at an ivory altar under crystal chandeliers",
       "event": "Wedding at The Grand",
       "type": "Wedding ceremony",
-      "place": "The Grand",
-      "placeWikidata": [],
+      "place": "The Grand, Totowa, New Jersey",
+      "placeWikidata": [
+        "https://www.wikidata.org/wiki/Q1082888"
+      ],
       "date": "2026-11-08",
       "people": [
         "https://julieschatzmusic.com/#julie"
@@ -381,10 +385,13 @@
     {
       "url": "https://julieschatzmusic.com/photos/bride-entrance-solo-violin/",
       "title": "The bride’s entrance, solo violin",
-      "description": "Julie Schatz playing solo violin in the foreground as the bride, in a white gown, walks the garden aisle on her partner’s arm toward a white colonnaded terrace",
+      "description": "Julie Schatz playing solo violin in the foreground as the bride, in a white gown, walks the garden aisle on her partner’s arm toward a white colonnaded terrace at Candlewood Inn in Brookfield, Connecticut",
       "event": "Ceremonies and cocktail hours",
       "type": "Wedding ceremony, bride’s entrance",
-      "placeWikidata": [],
+      "place": "Candlewood Inn, Brookfield, Connecticut",
+      "placeWikidata": [
+        "https://www.wikidata.org/wiki/Q225389"
+      ],
       "people": [
         "https://julieschatzmusic.com/#julie"
       ],

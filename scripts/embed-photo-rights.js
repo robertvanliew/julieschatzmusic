@@ -31,7 +31,7 @@ const LOCATIONS = [
   [/Il Villaggio/, { sub: 'Il Villaggio', city: 'Carlstadt', state: 'New Jersey', wd: 'https://www.wikidata.org/wiki/Q1043422' }],
   [/Candlewood Inn/, { sub: 'Candlewood Inn', city: 'Brookfield', state: 'Connecticut', wd: 'https://www.wikidata.org/wiki/Q225389' }],
   [/The Glasshouse/, { sub: 'The Glasshouse', city: 'New York', state: 'New York', wd: 'https://www.wikidata.org/wiki/Q60' }],
-  [/^The Grand$/, { sub: 'The Grand' }],
+  [/^The Grand, Totowa/, { sub: 'The Grand', city: 'Totowa', state: 'New Jersey', wd: 'https://www.wikidata.org/wiki/Q1082888' }],
   [/^New York City$/, { city: 'New York', state: 'New York', wd: 'https://www.wikidata.org/wiki/Q60' }],
 ];
 const locationOf = (place) => { if (!place) return null; for (const [re, l] of LOCATIONS) if (re.test(place)) return l; return null; };

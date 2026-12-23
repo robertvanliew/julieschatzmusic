@@ -15,5 +15,7 @@ main.region-main .fact-panel h2 { margin:0 0 10px; font-size:28px; }
 .clip-grid figcaption { margin-top:10px; font-family:var(--fp-label); font-size:13px; line-height:1.45; color:var(--fp-soft); }
 .pv-strip { margin:64px 0; }
 .fact-panel dd a:focus-visible, .clip-grid video:focus-visible { outline:2px solid var(--fp-gold); outline-offset:4px; }
+.clip-grid--pair { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:640px; }
+.clip-grid--pair video { aspect-ratio:9/11; }
 @media (max-width:760px) { .fact-panel { grid-template-columns:minmax(0,1fr); padding:16px; } .fact-panel .pv-figure { max-width:320px; width:100%; margin:0 auto; } }
 @media (max-width:600px) { .clip-grid { grid-template-columns:minmax(0,1fr); max-width:320px; margin-left:auto; margin-right:auto; gap:28px; } }
