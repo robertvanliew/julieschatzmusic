@@ -21,6 +21,7 @@
 
 const pricing = require('../lib/pricing.js');
 const { deliverLead } = require('../lib/lead-delivery.js');
+const { spamScore } = require('../lib/spam-check.js');
 const REPERTOIRE = require('../assets/data/repertoire.json'); // bundled with the function
 
 const SITE = 'https://julieschatzmusic.com';
@@ -192,7 +193,10 @@ const TOOLS = [
         message: ((a.notes || '').trim() + '\n\n(Sent by an AI assistant through Julie\'s MCP server, at the user\'s request.)').trim(),
       };
       Object.keys(fields).forEach(k => { if (!fields[k]) delete fields[k]; });
-      await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant' });
+      // Same filter as the site forms: anyone can call this endpoint, not only real assistants.
+      const spam = spamScore({ name: a.name, phone: a.phone, venue: a.venue, event_date: a.event_date, guest_count: a.guests, message: a.notes });
+      if (spam.spam) console.warn('[mcp] spam blocked', spam.score, spam.reasons.join('; '));
+      else await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant' });
       return 'Sent. Julie will reply to ' + a.email + ' within 24 hours about ' + a.event_date + ', and a confirmation email is on its way. A signed agreement and a 50% retainer hold the date.';
     },
   },
