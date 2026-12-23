@@ -1481,7 +1481,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       <button type="button" class="summary-cta" id="summaryCta" disabled>
         Send selections to Julie →
       </button>
-      <form class="summary-email" id="summaryEmailForm" novalidate>
+      <form class="summary-email" id="summaryEmailForm" novalidate data-guard>
         <input type="email" id="summaryEmail" placeholder="Email me my picks" aria-label="Your email" autocomplete="email">
         <button type="submit" id="summaryEmailBtn" disabled>Send</button>
         <p class="summary-email-note" id="summaryEmailNote">Your picks in your inbox, and Julie gets a copy.</p>
@@ -2647,11 +2647,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     return out;
   }
   // copyOnly: the couple's copy after a full inquiry; Julie already has their details.
+  // The human check (assets/js/form-guard.js) comes from the form that was sent. After a
+  // full inquiry that form's check was already used, so fresh() fetches a new one.
   function emailPicksCopy(email, date, name, copyOnly) {
-    return fetch('/api/picks/', {
+    const fromForm = copyOnly ? inquiryForm : summaryEmailForm;
+    const guard = !window.jsmGuard ? Promise.resolve({}) : copyOnly ? window.jsmGuard.fresh(fromForm) : Promise.resolve(window.jsmGuard.fields(fromForm));
+    return guard.then(function (g) { return fetch('/api/picks/', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ source: HOLIDAY_MODE ? 'repertoire-builder-holiday' : 'repertoire-builder', email: email, date: date || '', name: name || '', picks: picksForEmail(), copyOnly: !!copyOnly })
-    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Please try again.'); return j; }); });
+      body: JSON.stringify(Object.assign({ source: HOLIDAY_MODE ? 'repertoire-builder-holiday' : 'repertoire-builder', email: email, date: date || '', name: name || '', picks: picksForEmail(), copyOnly: !!copyOnly }, g))
+    }); }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Please try again.'); return j; }); });
   }
   const summaryEmailForm = document.getElementById('summaryEmailForm');
   const summaryEmailBtn = document.getElementById('summaryEmailBtn');

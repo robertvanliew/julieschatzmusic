@@ -12,7 +12,8 @@
 'use strict';
 
 const { deliverLead } = require('../lib/lead-delivery.js');
-const { spamScore } = require('../lib/spam-check.js');
+const { spamScore, SPAM_THRESHOLD } = require('../lib/spam-check.js');
+const guard = require('../lib/form-guard.js');
 
 const MAX_FIELDS = 40;
 const MAX_LEN = { message: 4000, context: 2000, ceremony_selections: 4000, quiz_picks: 2000, picks: 2000 };
@@ -86,7 +87,10 @@ module.exports = async (req, res) => {
   let raw;
   try { raw = await readBody(req); } catch (e) { return reply(400, { errors: [{ message: 'Could not read the form.' }] }); }
   if (!raw || typeof raw !== 'object') return reply(400, { errors: [{ message: 'Could not read the form.' }] });
-  if (raw._gotcha) return reply(200, { ok: true }); // honeypot: pretend success
+  const who = guard.visitor(req);
+  if (raw._gotcha) { guard.logBlocked('inquiry', who, ['honeypot'], clean(raw.form_source, 60)); return reply(200, { ok: true }); } // pretend success
+  // More than 5 sends in 10 minutes from one visitor is a script, not a couple fixing a typo.
+  if (who.ip && guard.overLimit('ip:' + who.ip, 5, 10 * 60 * 1000)) { guard.logBlocked('inquiry', who, ['over 5 in 10 min'], clean(raw.form_source, 60)); return reply(200, { ok: true }); }
 
   const fields = {};
   for (const k of Object.keys(raw).slice(0, MAX_FIELDS)) {
@@ -100,12 +104,17 @@ module.exports = async (req, res) => {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { errors: [{ message: 'Please enter a valid email address.' }] });
   if (!email && phoneDigits.length < 10) return reply(400, { errors: [{ message: 'Please include an email address or phone number so Julie can reply.' }] });
 
-  // Spam that skips the browser (links in the name, 1980 dates, bot timing): pretend success, never deliver.
+  // Spam that skips the browser (links in the name, 1980 dates, bot timing, no human check):
+  // pretend success, never deliver.
   const spam = spamScore(fields);
-  if (spam.spam) {
-    console.warn('[inquiry] spam blocked', spam.score, spam.reasons.join('; '), clean(fields.form_source, 60));
+  const human = await guard.humanCheck(clean(raw['cf-turnstile-response'], 2048), fields._ts_state, who.ip);
+  const score = spam.score + human.points;
+  const reasons = spam.reasons.concat(human.reason ? [human.reason + ' +' + human.points] : []);
+  if (score >= SPAM_THRESHOLD) {
+    guard.logBlocked('inquiry', who, reasons, clean(fields.form_source, 60));
     return reply(200, { ok: true });
   }
+  delete fields._ts_state;
   // A real visitor who picked a date that just passed (wrong year, usually) gets to fix it.
   const ed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fields.event_date || '');
   if (ed && Date.UTC(+ed[1], +ed[2] - 1, +ed[3]) < Date.now() - 2 * 86400000) {
@@ -120,8 +129,10 @@ module.exports = async (req, res) => {
       fields, source: clean(fields.form_source, 60) || 'website',
       page: sitePage(fields.page_url || fields._landing_url || req.headers.referer || ''), ai,
       // A confirmation goes to whatever address was typed, so only send it when nothing looked off.
-      skipConfirmation: spam.score > 0,
+      // Also at most 2 confirmations a day to one address.
+      skipConfirmation: score > 0 || guard.overLimit('to:' + String(email).toLowerCase(), 2, 24 * 60 * 60 * 1000),
     });
+    guard.noteDelivered(clean(fields.form_source, 60));
     return reply(200, { ok: true, via: r.via, confirmed: r.confirmed, reason: r.reason || undefined });
   } catch (e) {
     console.error('[inquiry]', e.message);

@@ -80,7 +80,7 @@
     card.innerHTML =
       '<h3>Is Julie free on your date?</h3>' +
       '<p>Pick your wedding date for an instant answer from her calendar, then get these three songs in your inbox so they are easy to find later.</p>' +
-      '<form novalidate>' +
+      '<form novalidate data-guard>' +
         '<input type="date" name="date" aria-label="Wedding date (optional)">' +
         '<input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">' +
         '<p class="jsm-date" role="status" hidden></p>' +
@@ -113,7 +113,7 @@
       btn.disabled = true; btn.textContent = 'Sending…';
       fetch('/api/picks/', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({}, window.jsmAttribution ? window.jsmAttribution() : {}, { source: opts.source, email: email, date: form.date.value, picks: picks, shareUrl: opts.getShareUrl ? opts.getShareUrl() : '', _gotcha: form._gotcha.value, note: form.tell.checked ? '' : 'Visitor asked for their picks only.' }))
+        body: JSON.stringify(Object.assign({}, window.jsmAttribution ? window.jsmAttribution() : {}, window.jsmGuard ? window.jsmGuard.fields(form) : {}, { source: opts.source, email: email, date: form.date.value, picks: picks, shareUrl: opts.getShareUrl ? opts.getShareUrl() : '', _gotcha: form._gotcha.value, note: form.tell.checked ? '' : 'Visitor asked for their picks only.' }))
       }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Please try again.'); return j; }); })
         .then(function (j) {
           var msg = j.emailed ? 'Sent. Check your inbox for your picks.' : 'Sent to Julie with your picks.';

@@ -13,6 +13,13 @@
   // Every inquiry link opens the form as a pop-up on the current page
   // (assets/js/inquiry-modal.js). Loaded before the skips below so pages
   // without the floating pill still get it.
+  // Human check for every form that sends email (assets/js/form-guard.js).
+  if (!document.querySelector('script[src*="form-guard.js"]')) {
+    var guardScript = document.createElement('script');
+    guardScript.src = '/assets/js/form-guard.js';
+    guardScript.defer = true;
+    document.head.appendChild(guardScript);
+  }
   if (!document.querySelector('script[src*="inquiry-modal.js"]')) {
     var modalScript = document.createElement('script');
     modalScript.src = '/assets/js/inquiry-modal.js';

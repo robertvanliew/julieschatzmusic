@@ -22,6 +22,7 @@
 const pricing = require('../lib/pricing.js');
 const { deliverLead } = require('../lib/lead-delivery.js');
 const { spamScore } = require('../lib/spam-check.js');
+const guard = require('../lib/form-guard.js');
 const REPERTOIRE = require('../assets/data/repertoire.json'); // bundled with the function
 
 const SITE = 'https://julieschatzmusic.com';
@@ -195,8 +196,16 @@ const TOOLS = [
       Object.keys(fields).forEach(k => { if (!fields[k]) delete fields[k]; });
       // Same filter as the site forms: anyone can call this endpoint, not only real assistants.
       const spam = spamScore({ name: a.name, phone: a.phone, venue: a.venue, event_date: a.event_date, guest_count: a.guests, message: a.notes });
-      if (spam.spam) console.warn('[mcp] spam blocked', spam.score, spam.reasons.join('; '));
-      else await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant', skipConfirmation: spam.score > 0 });
+      // AI assistants can't pass a browser check, so this route gets a site-wide cap instead:
+      // real assistant bookings are rare, a flood of them is a script.
+      const flood = guard.overLimit('mcp-booking', 6, 60 * 60 * 1000);
+      if (spam.spam || flood) {
+        guard.logBlocked('mcp', { country: '?', ua: 'mcp' }, flood ? ['over 6 an hour'] : spam.reasons, 'ai-agent');
+      } else {
+        const quietTo = spam.score > 0 || guard.overLimit('to:' + a.email.toLowerCase(), 2, 24 * 60 * 60 * 1000);
+        await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant', skipConfirmation: quietTo });
+        guard.noteDelivered('ai-agent');
+      }
       return 'Sent. Julie will reply to ' + a.email + ' within 24 hours about ' + a.event_date + ', and a confirmation email is on its way. A signed agreement and a 50% retainer hold the date.';
     },
   },

@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "crons": [{ "path": "/api/lead-watch/", "schedule": "0 13 * * *" }],
   "rewrites": [
     { "source": "/bookings/", "destination": "/bookings.html" },
     { "source": "/text/", "destination": "/text.html" },

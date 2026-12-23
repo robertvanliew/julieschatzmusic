@@ -22,7 +22,8 @@
 
 const { buildPicksEmail } = require('../lib/picks-email.js');
 const { deliverLead } = require('../lib/lead-delivery.js');
-const { spamScore } = require('../lib/spam-check.js');
+const { spamScore, SPAM_THRESHOLD } = require('../lib/spam-check.js');
+const guard = require('../lib/form-guard.js');
 const SOURCES = {
   'first-dance-song-finder': 'First Dance Song Finder',
   'walking-down-the-aisle-song-finder': 'Walking Down the Aisle Song Finder',
@@ -85,16 +86,26 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   if (!body || typeof body !== 'object') return res.status(400).json({ error: 'Bad request.' });
-  if (body._gotcha) return res.status(200).json({ ok: true, emailed: false }); // honeypot: pretend success
+  const who = guard.visitor(req);
+  const src = String(body.source || '').slice(0, 60);
+  if (body._gotcha) { guard.logBlocked('picks', who, ['honeypot'], src); return res.status(200).json({ ok: true, emailed: false }); } // pretend success
+  if (who.ip && guard.overLimit('ip:' + who.ip, 5, 10 * 60 * 1000)) { guard.logBlocked('picks', who, ['over 5 in 10 min'], src); return res.status(200).json({ ok: true, emailed: false }); }
 
   let d;
   try { d = validate(body); } catch (e) { return res.status(400).json({ error: e.message }); }
+  // This endpoint emails whatever address is typed, so it gets the same checks as the inquiry forms.
   const spam = spamScore({ name: d.name, email: d.email, event_date: d.date, message: d.note });
-  if (spam.spam) { console.warn('[picks] spam blocked', spam.score, spam.reasons.join('; ')); return res.status(200).json({ ok: true, emailed: false }); }
+  const human = await guard.humanCheck(String(body['cf-turnstile-response'] || ''), String(body._ts_state || ''), who.ip);
+  const score = spam.score + human.points;
+  if (score >= SPAM_THRESHOLD) {
+    guard.logBlocked('picks', who, spam.reasons.concat(human.reason ? [human.reason + ' +' + human.points] : []), src);
+    return res.status(200).json({ ok: true, emailed: false });
+  }
 
   // copyOnly: the couple already sent a full inquiry (ceremony picker), so Julie has it.
-  if (!body.copyOnly) try { await forwardToJulie(d); }
+  if (!body.copyOnly) try { await forwardToJulie(d); guard.noteDelivered(d.source + '-picks'); }
   catch (e) { console.error('[picks]', e.message); return res.status(502).json({ error: 'That did not go through. Please try again in a moment.' }); }
-  const emailed = await emailVisitor(d);
-  return res.status(200).json({ ok: true, emailed });
+  // The visitor's copy only when nothing looked off, and at most 2 a day to one address.
+  const emailed = score === 0 && !guard.overLimit('to:' + d.email.toLowerCase(), 2, 24 * 60 * 60 * 1000) && await emailVisitor(d);
+  return res.status(200).json({ ok: true, emailed: !!emailed });
 };
