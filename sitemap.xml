@@ -557,6 +557,40 @@
     </video:video>
   </url>
   <url>
+    <loc>https://julieschatzmusic.com/electric-violinist-nyc/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/the-glasshouse-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing for guests at a corporate event at The Glasshouse, New York City</video:title>
+      <video:description>Julie Schatz playing live violin for guests at a corporate event at The Glasshouse in New York City.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/the-glasshouse.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/sag-harbor-yacht-club-1-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, on deck at sunset at a yacht party at Sag Harbor Yacht Club, Hamptons</video:title>
+      <video:description>Julie Schatz playing electric violin on deck at sunset at Sag Harbor Yacht Club in the Hamptons.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/sag-harbor-yacht-club-1.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/clips/the-grand-1-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, before a wedding ceremony at The Grand, November 2026</video:title>
+      <video:description>Julie Schatz playing electric violin for a wedding ceremony at The Grand, November 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/highlights/clips/the-grand-1.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-11-09T00:00:00-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://julieschatzmusic.com/jazz-violinist-nyc-long-island/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>

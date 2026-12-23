@@ -52,6 +52,7 @@
     { "source": "/corporate-events/client-dinners/", "destination": "/corporate-events/client-dinners.html" },
     { "source": "/corporate-events/award-shows/", "destination": "/corporate-events/award-shows.html" },
     { "source": "/jazz-violinist-nyc-long-island/", "destination": "/jazz-violinist-nyc-long-island.html" },
+    { "source": "/electric-violinist-nyc/", "destination": "/electric-violinist-nyc.html" },
     { "source": "/wedding-pianist-nj-nyc/", "destination": "/wedding-pianist-nj-nyc.html" },
     { "source": "/private-events/holiday-parties/", "destination": "/private-events/holiday-parties.html" },
     { "source": "/new-years-eve-violinist-nyc/", "destination": "/new-years-eve-violinist-nyc.html" },
@@ -247,6 +248,7 @@
     { "source": "/beats/Cy82d.html", "destination": "/sample-pack/free-sampler/", "permanent": true },
     { "source": "/beats/PK6Cm.html", "destination": "/sample-pack/all-9-packs-bundle/", "permanent": true },
     { "source": "/jazz-violinist-nyc-long-island.html", "destination": "/jazz-violinist-nyc-long-island/", "permanent": true },
+    { "source": "/electric-violinist-nyc.html", "destination": "/electric-violinist-nyc/", "permanent": true },
     { "source": "/wedding-pianist-nj-nyc.html", "destination": "/wedding-pianist-nj-nyc/", "permanent": true },
     { "source": "/private-events/holiday-parties.html", "destination": "/private-events/holiday-parties/", "permanent": true },
     { "source": "/new-years-eve-violinist-nyc.html", "destination": "/new-years-eve-violinist-nyc/", "permanent": true }
