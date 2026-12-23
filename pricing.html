@@ -1170,6 +1170,7 @@ main.pricing-main .lede { margin: 0; }
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="qt-honey">
             <input type="hidden" name="_subject" value="Quote request · pricing page">
             <input type="hidden" name="form_source" value="pricing-quote-tool">
+            <input type="hidden" name="_loaded_at" id="qtLoadedAt" value="">
             <input type="hidden" name="estimate" id="qtEstimateField" value="">
             <input type="hidden" name="date_check" id="qtDateCheckField" value="">
             <p class="qt-form__lead">Get this as a firm quote with your date checked:</p>
@@ -1734,6 +1735,7 @@ main.pricing-main .lede { margin: 0; }
 
   // send
   var form = $('qtForm'), btn = $('qtSubmit'), err = $('qtError');
+  $('qtLoadedAt').value = String(Date.now());
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.hidden = true;

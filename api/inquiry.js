@@ -119,6 +119,8 @@ module.exports = async (req, res) => {
     const r = await deliverLead({
       fields, source: clean(fields.form_source, 60) || 'website',
       page: sitePage(fields.page_url || fields._landing_url || req.headers.referer || ''), ai,
+      // A confirmation goes to whatever address was typed, so only send it when nothing looked off.
+      skipConfirmation: spam.score > 0,
     });
     return reply(200, { ok: true, via: r.via, confirmed: r.confirmed, reason: r.reason || undefined });
   } catch (e) {

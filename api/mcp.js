@@ -196,7 +196,7 @@ const TOOLS = [
       // Same filter as the site forms: anyone can call this endpoint, not only real assistants.
       const spam = spamScore({ name: a.name, phone: a.phone, venue: a.venue, event_date: a.event_date, guest_count: a.guests, message: a.notes });
       if (spam.spam) console.warn('[mcp] spam blocked', spam.score, spam.reasons.join('; '));
-      else await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant' });
+      else await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant', skipConfirmation: spam.score > 0 });
       return 'Sent. Julie will reply to ' + a.email + ' within 24 hours about ' + a.event_date + ', and a confirmation email is on its way. A signed agreement and a 50% retainer hold the date.';
     },
   },
