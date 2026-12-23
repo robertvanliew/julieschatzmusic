@@ -1,0 +1,19 @@
+/* Fact panel and clip grid for the regional wedding pages (NJ, NYC).
+   Sits inside main.region-main and uses that page's own tokens. */
+:root { --fp-gold:#d4b872; --fp-gold-line:rgba(212,184,114,0.5); --fp-fill:rgba(244,239,230,0.04); --fp-soft:rgba(244,239,230,0.66); --fp-white:#fff; --fp-label:'Inter',sans-serif; }
+.fact-panel { display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start; margin:40px 0; padding:20px; background:var(--fp-fill); border:1px solid var(--hairline-strong); border-radius:6px; }
+main.region-main .fact-panel h2 { margin:0 0 10px; font-size:28px; }
+.fact-panel dl { margin:0; }
+.fact-panel dl > div { display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:9px 0; border-top:1px solid var(--hairline); }
+.fact-panel dt { font-family:var(--fp-label); font-size:12px; line-height:1.65; color:var(--fp-gold); }
+.fact-panel dd { margin:0; font-family:var(--fp-label); font-size:13px; line-height:1.55; color:var(--ivory-dim); }
+.fact-panel dd a { color:var(--fp-white); text-decoration:underline; text-decoration-color:var(--fp-gold-line); text-underline-offset:3px; }
+.fact-panel dd a:hover { text-decoration-color:var(--fp-gold); }
+.clip-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:18px 0 12px; }
+.clip-grid figure { margin:0; }
+.clip-grid video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border:1px solid var(--hairline-strong); border-radius:6px; background:var(--bg); }
+.clip-grid figcaption { margin-top:10px; font-family:var(--fp-label); font-size:13px; line-height:1.45; color:var(--fp-soft); }
+.pv-strip { margin:64px 0; }
+.fact-panel dd a:focus-visible, .clip-grid video:focus-visible { outline:2px solid var(--fp-gold); outline-offset:4px; }
+@media (max-width:760px) { .fact-panel { grid-template-columns:minmax(0,1fr); padding:16px; } .fact-panel .pv-figure { max-width:320px; width:100%; margin:0 auto; } }
+@media (max-width:600px) { .clip-grid { grid-template-columns:minmax(0,1fr); max-width:320px; margin-left:auto; margin-right:auto; gap:28px; } }
