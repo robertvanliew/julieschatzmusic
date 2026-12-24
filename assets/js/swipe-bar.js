@@ -14,7 +14,8 @@
     '.swipe-bar[hidden] { display:none; }' +
     '.swipe-bar__track { position:relative; flex:1; height:44px; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; }' +
     '.swipe-bar__track::before { content:""; position:absolute; left:0; right:0; top:20px; height:4px; border-radius:4px; background:rgba(244,239,230,0.2); }' +
-    '.swipe-bar__thumb { position:absolute; left:0; top:19px; height:6px; border-radius:6px; background:#d4b872; }' +
+    '.swipe-bar__thumb { position:absolute; left:0; top:19px; height:6px; border-radius:6px; background:#b465f2; transition:background-color 200ms ease; }' +
+    '.swipe-bar__track:hover .swipe-bar__thumb, .swipe-bar__track:active .swipe-bar__thumb { background:#ee8fd6; }' +
     '.swipe-bar__track:focus-visible { outline:2px solid #d4b872; outline-offset:2px; }' +
     '.swipe-bar__count { flex:none; min-width:58px; text-align:right; font-variant-numeric:tabular-nums; }' +
     '.has-swipe-bar { margin-bottom:0 !important; }';
