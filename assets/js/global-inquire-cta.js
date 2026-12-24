@@ -35,6 +35,13 @@
     protectScript.defer = true;
     document.head.appendChild(protectScript);
   }
+  // "Ask to use this video or photo" pop-up (assets/js/media-request.js).
+  if (!document.querySelector('script[src*="media-request.js"]')) {
+    var askScript = document.createElement('script');
+    askScript.src = '/assets/js/media-request.js';
+    askScript.defer = true;
+    document.head.appendChild(askScript);
+  }
 
   // Gold "Check your date" button at the right end of the desktop nav (styled
   // in nav-dropdown.css, shown at 1280px+). The homepage skips it: its hero

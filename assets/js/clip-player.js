@@ -1,8 +1,9 @@
 /* Julie's own player for the clips hosted on this site.
    - Replaces the browser's video bar, so there is no Download item to pick.
    - The scrub bar is the clip's real sound (assets/data/clip-waves.json).
-   - Cinema view: full window, next and previous clip, slow motion, a link to
-     the exact moment, and who to ask before using the clip.
+   - Cinema view: full window, who, what, when and where, next and previous clip,
+     slow motion, a link to the exact moment, and a request form in a pop-up
+     (assets/js/media-request.js). Facts live in scripts/clip-facts.json.
    - Links such as /the-met-nyc/#clip-2-12 open clip 2 at 12 seconds.
    Right-click and long-press are blocked site-wide by media-protect.js.
    Without JavaScript the clips keep the browser's controls, minus Download. */
@@ -47,6 +48,14 @@
     var fig = video.closest('figure'), cap = fig && fig.querySelector('figcaption'), text = '';
     if (cap) { var copy = cap.cloneNode(true); copy.querySelectorAll('a[href^="/videos/"]').forEach(function (a) { a.remove(); }); text = copy.textContent.trim(); }
 
+    // The cover photo sits over the video until it starts, and again after it ends,
+    // so a finished clip keeps what it has loaded and replays at once.
+    var look = getComputedStyle(video), cover = el('img', 'clip-cover');
+    cover.src = video.poster; cover.alt = name; cover.decoding = 'async'; cover.draggable = false;
+    cover.style.objectPosition = look.objectPosition;
+    if (look.borderRadius !== '0px') frame.style.borderRadius = look.borderRadius;
+    frame.appendChild(cover);
+
     var play = button('clip-play', 'Play video: ' + name, svg('play'));
     var tools = el('div', 'clip-tools');
     var sound = button('clip-tool', 'Sound off', svg('sound'));
@@ -62,7 +71,7 @@
     bar.appendChild(wave); bar.appendChild(time);
     frame.appendChild(play); frame.appendChild(tools); frame.appendChild(bar);
 
-    var c = { video: video, frame: frame, src: src, title: (video.dataset.title || (video.closest('.clip-main') && document.querySelector('h1').textContent) || text || name).trim().replace(/\.$/, ''), expand: expand, play: start, toggle: toggle, seek: seek, sound: setSound, wave: paintWave, wake: wake };
+    var c = { cover: cover, name: name, video: video, frame: frame, src: src, title: (video.dataset.title || (video.closest('.clip-main') && document.querySelector('h1').textContent) || text || name).trim().replace(/\.$/, ''), expand: expand, play: start, toggle: toggle, seek: seek, sound: setSound, wave: paintWave, wake: wake };
     var idle = 0, dragging = false, started = false, raf = 0;
 
     function length() { return video.duration || (waves[src] || {}).d || 0; }
@@ -92,13 +101,20 @@
       sound.innerHTML = svg(muted ? 'muted' : 'sound');
       sound.setAttribute('aria-label', muted ? 'Sound on' : 'Sound off');
     }
-    function start() { var p = video.play(); if (p && p.catch) p.catch(function () { frame.classList.remove('is-playing'); }); }
+    function warm() { if (video.preload !== 'auto') video.preload = 'auto'; }
+    function start() {
+      frame.classList.add('is-loading'); // answers the click at once, even on a slow connection
+      warm();
+      var p = video.play();
+      if (p && p.then) p.then(function () { frame.classList.remove('is-loading'); }, function () { frame.classList.remove('is-playing', 'is-loading'); });
+    }
     function toggle() { if (video.paused) start(); else video.pause(); wake(); }
     function seek(t) {
       started = true;
+      frame.classList.add('is-started');
       function go() { video.currentTime = Math.min(Math.max(0, t), Math.max(0, length() - 0.1)); paint(); }
       if (video.readyState) go();
-      else { video.addEventListener('loadedmetadata', go, { once: true }); video.preload = 'metadata'; video.load(); }
+      else { video.addEventListener('loadedmetadata', go, { once: true }); video.preload = 'auto'; video.load(); }
     }
     function seekTo(x) { var r = wave.getBoundingClientRect(); seek((x - r.left) / r.width * length()); }
 
@@ -106,6 +122,7 @@
     video.addEventListener('click', toggle);
     sound.addEventListener('click', function () { muted = !muted; clips.forEach(function (o) { o.sound(); }); wake(); });
     expand.addEventListener('click', function () { if (current < 0) openCinema(i, true); else closeCinema(); });
+    ['pointerenter', 'touchstart', 'focusin'].forEach(function (n) { frame.addEventListener(n, warm, { once: true, passive: true }); });
     frame.addEventListener('pointermove', wake);
     frame.addEventListener('focusin', wake);
 
@@ -126,8 +143,10 @@
       clips.forEach(function (o) { if (o !== c && !o.video.paused) o.video.pause(); });
       cancelAnimationFrame(raf); loop(); wake();
     });
+    video.addEventListener('waiting', function () { frame.classList.add('is-loading'); });
+    ['playing', 'canplay', 'error'].forEach(function (n) { video.addEventListener(n, function () { frame.classList.remove('is-loading'); }); });
     video.addEventListener('pause', function () {
-      frame.classList.remove('is-playing');
+      frame.classList.remove('is-playing', 'is-loading');
       play.innerHTML = svg('play'); play.setAttribute('aria-label', 'Play video: ' + name);
       paint();
     });
@@ -136,7 +155,7 @@
     video.addEventListener('ended', function () {
       started = false;
       frame.classList.remove('is-started');
-      video.load(); // back to the cover photo
+      video.currentTime = 0;
       paint();
       if (current === i && i < clips.length - 1) go(i + 1, true);
     });
@@ -149,10 +168,10 @@
     var d = el('dialog', 'clip-cinema');
     d.setAttribute('aria-label', 'Video, cinema view');
     d.innerHTML = '<img class="clip-cinema__glow" alt="" aria-hidden="true"><div class="clip-cinema__stage"></div>' +
-      '<aside class="clip-cinema__side"><p class="clip-cinema__count"></p><h2></h2><p class="clip-cinema__credit"></p>' +
+      '<aside class="clip-cinema__side" aria-label="About this video"><p class="clip-cinema__count"></p><h2></h2><p class="clip-cinema__desc" id="clipDesc"></p><dl></dl>' +
       '<div class="clip-cinema__row" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="1">Normal</button><button type="button" data-speed="0.75">Slower</button><button type="button" data-speed="0.5">Slow motion</button></div>' +
-      '<div class="clip-cinema__row"><button type="button" class="clip-cinema__share">Copy link to this moment</button></div>' +
-      '<p class="clip-cinema__rights"></p><a class="clip-cinema__ask">Ask to use this video</a></aside>';
+      '<div class="clip-cinema__row clip-cinema__do"><button type="button" class="clip-cinema__ask">Ask to use this video</button><button type="button" class="clip-cinema__share">Copy link to this moment</button></div>' +
+      '<p class="clip-cinema__rights">Protected by copyright. Please ask before you download, repost or edit it.</p></aside>';
     var q = function (s) { return d.querySelector(s); };
     var x = button('clip-cinema__close', 'Close cinema view', svg('close'));
     var a = button('clip-cinema__nav', 'Previous clip', svg('prev')), b = button('clip-cinema__nav', 'Next clip', svg('next'));
@@ -160,13 +179,16 @@
     q('.clip-cinema__side').insertBefore(nav, q('.clip-cinema__side').firstChild);
     d.appendChild(x);
     document.body.appendChild(d);
-    cinema = { box: d, stage: q('.clip-cinema__stage'), glow: q('.clip-cinema__glow'), count: q('.clip-cinema__count'), title: q('h2'), credit: q('.clip-cinema__credit'), rights: q('.clip-cinema__rights'), ask: q('.clip-cinema__ask'), share: q('.clip-cinema__share'), speeds: d.querySelectorAll('[data-speed]'), prev: a, next: b, nav: nav, speed: 1, hold: null };
+    cinema = { box: d, stage: q('.clip-cinema__stage'), glow: q('.clip-cinema__glow'), count: q('.clip-cinema__count'), title: q('h2'), desc: q('.clip-cinema__desc'), facts: q('dl'), ask: q('.clip-cinema__ask'), share: q('.clip-cinema__share'), speeds: d.querySelectorAll('[data-speed]'), prev: a, next: b, nav: nav, speed: 1, hold: null };
     x.addEventListener('click', closeCinema);
     a.addEventListener('click', function () { go(current - 1, true); });
     b.addEventListener('click', function () { go(current + 1, true); });
     d.addEventListener('cancel', function (e) { e.preventDefault(); closeCinema(); });
     d.addEventListener('click', function (e) { if (e.target === d || e.target === cinema.stage) closeCinema(); });
     cinema.speeds.forEach(function (s) { s.addEventListener('click', function () { setSpeed(+s.dataset.speed); }); });
+    cinema.ask.addEventListener('click', function () {
+      if (window.jsmMediaRequest) window.jsmMediaRequest(info()); else location.href = '/photo-licensing/#request';
+    });
     cinema.share.addEventListener('click', function () {
       var t = Math.floor(clips[current].video.currentTime);
       var link = location.origin + location.pathname + '#clip-' + (current + 1) + (t ? '-' + t : '');
@@ -188,6 +210,28 @@
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1), true);
     }, { passive: true });
   }
+  // What the request form needs to know about the open clip. It pauses while the form is open.
+  function info() {
+    if (current < 0) return {};
+    var c = clips[current], f = waves[c.src] || {}, was = !c.video.paused;
+    c.video.pause();
+    return { kind: 'video', title: f.title || c.title, where: [f.what, f.where].filter(Boolean).join(', '), poster: c.video.poster, by: f.by,
+      link: location.origin + location.pathname + '#clip-' + (current + 1), done: function () { if (was && current >= 0) clips[current].play(); } };
+  }
+  window.jsmClipInfo = function () { return current < 0 ? null : info(); };
+  function describe() {
+    if (current < 0) return;
+    var c = clips[current], f = waves[c.src] || {};
+    cinema.title.textContent = f.title || c.title;
+    cinema.desc.textContent = f.alt || c.name;
+    cinema.facts.textContent = '';
+    [['Who', f.who], ['What', f.what], ['When', f.when], ['Where', f.where], ['Credit', f.by && 'Video: ' + f.by], ['Length', f.d && clock(f.d)]].forEach(function (r) {
+      if (!r[1]) return;
+      var row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1]; row.appendChild(dt); row.appendChild(dd); cinema.facts.appendChild(row);
+    });
+    c.video.setAttribute('aria-describedby', 'clipDesc');
+  }
   function setSpeed(v) {
     cinema.speed = v;
     if (current >= 0) clips[current].video.playbackRate = v;
@@ -197,13 +241,14 @@
     var c = clips[current];
     c.video.pause();
     c.video.playbackRate = 1;
+    c.video.removeAttribute('aria-describedby');
     cinema.hold.parentNode.replaceChild(c.frame, cinema.hold);
     c.expand.innerHTML = svg('expand'); c.expand.setAttribute('aria-label', 'Open cinema view');
     current = -1;
     return c;
   }
   function mount(i, play) {
-    var c = clips[i], v = c.video, keep = play && (!v.paused || v.currentTime === 0);
+    var c = clips[i], v = c.video;
     cinema.hold = el('div', 'clip-hold');
     cinema.hold.style.height = c.frame.offsetHeight + 'px';
     cinema.hold.style.margin = c.frame.style.margin;
@@ -215,14 +260,9 @@
     cinema.count.textContent = clips.length > 1 ? 'Clip ' + (i + 1) + ' of ' + clips.length : '';
     cinema.nav.hidden = clips.length < 2;
     cinema.prev.disabled = i === 0; cinema.next.disabled = i === clips.length - 1;
-    cinema.title.textContent = c.title;
-    // DJ DX filmed the clips from The Met; see /photo-licensing/#the-met.
-    var dx = c.src.indexOf('/assets/met/') === 0;
-    cinema.credit.textContent = 'Video: ' + (dx ? 'DJ DX' : 'Julie Schatz');
-    cinema.rights.textContent = 'This video is protected by copyright. Please ask before you download, repost or edit it.';
-    cinema.ask.href = '/photo-licensing/#' + (dx ? 'the-met' : 'request');
+    describe();
     setSpeed(cinema.speed);
-    if (keep) c.play();
+    if (play) c.play();
     c.wake();
   }
   function go(i, play) { if (i < 0 || i >= clips.length || i === current) return; putBack(); mount(i, play); }
@@ -242,7 +282,15 @@
 
   document.querySelectorAll('main video[controls]').forEach(function (v, i) { clips.push(build(v, i)); });
   if (!clips.length) return;
-  fetch('/assets/data/clip-waves.json').then(function (r) { return r.json(); }).then(function (j) { waves = j; clips.forEach(function (c) { c.wave(); }); }).catch(function () {});
+  fetch('/assets/data/clip-waves.json').then(function (r) { return r.json(); }).then(function (j) { waves = j; clips.forEach(function (c) { if (j[c.src] && j[c.src].alt) c.cover.alt = j[c.src].alt; c.wave(); }); describe(); }).catch(function () {});
+
+  // Load the start of each clip as it comes near the screen, so a click plays at once.
+  if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) {
+    var near = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); if (e.target.preload === 'none') e.target.preload = 'metadata'; } });
+    }, { rootMargin: '500px' });
+    clips.forEach(function (c) { near.observe(c.video); });
+  }
 
   function fromLink() {
     var m = /^#clip-(\d+)(?:-(\d+))?$/.exec(location.hash), i = m ? m[1] - 1 : -1;

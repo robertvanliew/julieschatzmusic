@@ -1,0 +1,46 @@
+/* "Ask to use this video or photo" pop-up: pairs with assets/js/media-request.js */
+.ask { --ask-ground:#1a1128; --ask-ivory:#F4EFE6; --ask-quiet:rgba(244,239,230,0.76); --ask-line:rgba(244,239,230,0.28); --ask-gold:#d4b872; --ask-violet:#7B2CBF; --ask-error:#ffb4a8; --ask-sans:'Inter', system-ui, sans-serif;
+  position:fixed; inset:0; width:min(600px, calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); height:fit-content; margin:auto; padding:32px; border:1px solid var(--ask-line); border-radius:14px; overflow-x:hidden; overflow-y:auto; background:var(--ask-ground); color:var(--ask-ivory); font-family:var(--ask-sans); font-size:16px; line-height:1.5; text-align:left; }
+.ask::backdrop { background:rgba(8,5,16,0.72); }
+.ask [hidden] { display:none !important; }
+.ask *, .ask *::before { box-sizing:border-box; }
+.ask h2 { margin:0; font-family:'Playfair Display', Georgia, serif; font-style:normal; font-weight:400; font-size:26px; line-height:1.25; letter-spacing:0; color:#fff; }
+.ask p { margin:0; font-family:var(--ask-sans); font-size:15px; line-height:1.5; color:var(--ask-quiet); }
+.ask__close { position:absolute; top:14px; right:14px; width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:transparent; color:#fff; cursor:pointer; }
+.ask__close:hover { background:rgba(244,239,230,0.1); }
+.ask__close svg { width:22px; height:22px; fill:currentColor; }
+.ask__media { display:flex; align-items:center; gap:20px; padding-right:40px; margin-bottom:24px; }
+.ask__media img { flex:none; width:72px; height:96px; object-fit:cover; border-radius:6px; }
+.ask__media .ask__name { margin-top:6px; color:var(--ask-ivory); }
+.ask__trap { position:absolute !important; left:-10000px; width:1px; height:1px; }
+.ask__form { display:grid; gap:20px; }
+.ask fieldset { min-width:0; margin:0; padding:0; border:0; }
+.ask legend, .ask__form > label, .ask__pair label { font-family:var(--ask-sans); font-size:15px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--ask-ivory); }
+.ask label span { font-weight:400; color:var(--ask-quiet); }
+.ask__uses { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.ask__uses label { position:relative; cursor:pointer; }
+.ask__uses input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.ask__uses span { display:flex; align-items:center; min-height:44px; padding:0 16px; border:1px solid var(--ask-line); border-radius:999px; font-size:15px; color:var(--ask-ivory); }
+.ask__uses label:hover span { background:rgba(244,239,230,0.08); }
+.ask .ask__uses input:checked + span { background:var(--ask-ivory); border-color:var(--ask-ivory); color:var(--ask-ground); }
+.ask__uses input:focus-visible + span, .ask button:focus-visible { outline:2px solid var(--ask-gold); outline-offset:3px; }
+.ask__pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.ask :is(input[type="text"], input[type="email"], textarea):not(.ask__trap) { display:block; width:100%; margin-top:8px; padding:12px 14px; border:1px solid var(--ask-line); border-radius:8px; background:rgba(8,5,16,0.45); color:#fff; font:400 16px/1.5 var(--ask-sans); }
+.ask :is(input, textarea):focus-visible { outline:2px solid var(--ask-gold); outline-offset:0; }
+.ask :is(input, textarea)[aria-invalid] { border-color:var(--ask-error); }
+.ask textarea { resize:vertical; }
+.ask textarea::placeholder { color:var(--ask-quiet); }
+.ask .ask__error { color:var(--ask-error); }
+.ask .ask__error:empty { display:none; }
+.ask__send { width:100%; min-height:52px; padding:0 28px; border:0; border-radius:999px; background:var(--ask-violet); color:#fff; font:500 16px/1 var(--ask-sans); letter-spacing:0; text-transform:none; cursor:pointer; }
+.ask__send:hover { background:#8a3bd0; }
+.ask__send:disabled { opacity:0.65; cursor:wait; }
+.ask .ask__note { text-align:center; font-size:14px; }
+.ask__done { outline:0; }
+.ask__done h2 { padding-right:40px; }
+.ask__done p { margin:12px 0 24px; }
+@media (max-width:560px) {
+  .ask { width:100%; max-height:92dvh; margin:auto 0 0; padding:24px 20px 28px; border-width:1px 0 0; border-radius:18px 18px 0 0; }
+  .ask__pair { grid-template-columns:minmax(0,1fr); }
+  .ask h2 { font-size:23px; }
+}

@@ -10,6 +10,7 @@ for (const p of pages) {
   if (!h.includes('/assets/js/clip-player.js')) continue;
   for (const m of h.matchAll(/<video[^>]* controls[\s\S]*?<\/video>/g)) for (const s of m[0].matchAll(/src="(\/[^"]+\.mp4)"/g)) files.add(s[1]);
 }
+const facts = JSON.parse(fs.readFileSync(path.join(__dirname, 'clip-facts.json'), 'utf8')); // who, what, when, where: confirmed facts only
 const out = {};
 for (const f of [...files].sort()) {
   const info = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', path.join(ROOT, f)], { encoding: 'utf8' }));
@@ -20,5 +21,6 @@ for (const f of [...files].sort()) {
   const max = Math.max(...v), min = Math.min(...v);
   out[f] = { d: Math.round(n / 800) / 10, w: v.map((x) => Math.round(18 + 82 * (max > min ? (x - min) / (max - min) : 0))) };
 }
+for (const f in out) { if (facts[f]) Object.assign(out[f], facts[f]); else console.log('no facts yet: ' + f); }
 fs.writeFileSync(path.join(ROOT, 'assets/data/clip-waves.json'), JSON.stringify(out) + '\n');
 console.log(Object.keys(out).length + ' clips drawn');

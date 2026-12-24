@@ -47,7 +47,7 @@ const CLIPS = [
     desc: "Julie Schatz walks the Charles Engelhard Court at The Metropolitan Museum of Art with her violin, playing for guests at their tables during Baron Capital's holiday party on December 16, 2026.",
     video: '/assets/met/met-engelhard-court-party-under-diana.mp4',
     poster: '/assets/met/met-engelhard-court-party-under-diana-poster.jpg',
-    seconds: 35,
+    seconds: 30,
     story: [
       'A sculpture court has no stage to play from, so Julie took the violin to the guests. In this clip she walks from the pool toward the tables of the Charles Engelhard Court, playing for people where they sat.',
       "DJ DX kept the music going from the decks beneath the Tiffany loggia. The night was Baron Capital's holiday party, December 16, 2026, and Scarlett Entertainment made the booking.",
