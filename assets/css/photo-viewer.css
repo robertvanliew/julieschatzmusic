@@ -91,6 +91,9 @@
   color: var(--pv-ivory-soft);
 }
 @media (max-width: 600px) { .pv-figure figcaption { font-size: 12px; margin-top: 8px; } }
+.pv-figure figcaption a[href^="/photos/"], .pk-caption a { color: inherit; text-decoration: underline; text-decoration-color: var(--pv-gold-line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pv-figure figcaption a[href^="/photos/"]:hover, .pk-caption a:hover { color: #fff; text-decoration-color: currentColor; }
+.pv-figure figcaption a[href^="/photos/"]:focus-visible, .pk-caption a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* Protected images: no long-press save sheet, no drag-out, no selection. */
 .pv-figure img, .pv-dialog img, img[data-protect] {

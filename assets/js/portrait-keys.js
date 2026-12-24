@@ -39,7 +39,9 @@
   function key(i, side) { turned[i] = side; slats[i].classList.toggle('is-turned', !!side); }
   function label() {
     figs.forEach(function (f, n) { f.classList.toggle('is-off', n !== now); btns[n].setAttribute('aria-pressed', String(n === now)); });
-    cap.textContent = figs[now].getAttribute('data-pv-title');
+    var to = figs[now].querySelector('figcaption a');
+    cap.textContent = to ? '' : figs[now].getAttribute('data-pv-title');
+    if (to) { to = to.cloneNode(true); cap.appendChild(to); }
   }
   function settle(side, from) {
     clearTimeout(timer);

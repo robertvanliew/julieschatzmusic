@@ -478,9 +478,12 @@ for (const file of pages) {
     const url = `${ARCHIVE}${p.slug}/`;
     let at2 = at.replace(/\s*data-pv-page="[^"]*"/, '') + ` data-pv-page="${url}"`;
     if (!a.date && p.date) at2 += ` data-pv-date="${p.date}"`;
-    if (at2 === at) return whole;
+    // The caption is a plain link to the record, so search engines can reach it.
+    const onArchive = path.relative(ROOT, file).split(path.sep)[0] === 'photos';
+    const inner2 = onArchive ? inner : inner.replace(/(<figcaption[^>]*>)([^<]+)(<\/figcaption>)/, (m, o, text, c) => `${o}<a href="${url.replace(SITE, '')}">${text}</a>${c}`);
+    if (at2 === at && inner2 === inner) return whole;
     linked++;
-    return `<figure class="pv-figure${cls}"${at2}>${inner}</figure>`;
+    return `<figure class="pv-figure${cls}"${at2}>${inner2}</figure>`;
   });
   if (next !== h) fs.writeFileSync(file, next);
 }
