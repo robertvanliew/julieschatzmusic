@@ -43,6 +43,13 @@
     document.head.appendChild(askScript);
   }
 
+  // Back button on every page but the homepage (assets/js/back-button.js).
+  if (!document.querySelector('script[src*="back-button.js"]')) {
+    var backScript = document.createElement('script');
+    backScript.src = '/assets/js/back-button.js';
+    backScript.defer = true;
+    document.head.appendChild(backScript);
+  }
   // Cards that lead to another page open a preview first (assets/js/page-preview.js).
   if (!document.querySelector('script[src*="page-preview.js"]')) {
     var peekScript = document.createElement('script');
