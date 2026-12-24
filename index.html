@@ -846,8 +846,6 @@
 <!-- Preconnect hints: open TCP+TLS in parallel with HTML parse so fonts/embeds arrive faster -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://player.vimeo.com">
-<link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>
 <link rel="preconnect" href="https://embed.music.apple.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Spotify iframe API - defer fully so it doesn't compete with critical render -->
@@ -5400,11 +5398,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
             <span class="video-caption">With Tiffany Haddish</span>
             <span class="video-about"><strong>Julie Schatz at the piano with Tiffany Haddish</strong>Silver Lining Lounge, New York City</span>
           </button>
-          <button type="button" class="video-card" data-vimeo="1057966752" data-v-title="Outdoor wedding ceremony violin" data-v-desc="Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue." data-v-type="Wedding ceremony" data-v-date="2025-02" aria-label="Play video: Outdoor wedding ceremony violin">
-            <img src="/assets/highlights/1057966752.jpg" alt="Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-about"><strong>Outdoor wedding ceremony violin</strong>Wedding ceremony</span>
-          </button>
         </div>
       </div>
       <button class="carousel-arrow carousel-arrow-desktop" id="carouselNext" aria-label="Next">&#8250;</button>
@@ -5444,8 +5437,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 </div>
 <!-- VideoObject schema for the Performance Highlights, enables video
      thumbnails in Google search results and inclusion in Bing Video Search.
-     Each entry uses the existing /assets/highlights/<id>.jpg as thumbnailUrl
-     and the Vimeo embed URL as embedUrl. publisher links back to the business. -->
+     publisher links back to the business. -->
 <script type="application/ld+json">
 [
   {
@@ -5839,33 +5831,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     },
     "license": "https://julieschatzmusic.com/photo-licensing/",
     "acquireLicensePage": "https://julieschatzmusic.com/photo-licensing/#request"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Julie Schatz, violinist, at an outdoor wedding ceremony at an estate venue",
-    "description": "Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue.",
-    "thumbnailUrl": "https://julieschatzmusic.com/assets/highlights/1057966752.jpg",
-    "uploadDate": "2025-02-01T00:00:00-05:00",
-    "contentUrl": "https://vimeo.com/1057966752",
-    "embedUrl": "https://player.vimeo.com/video/1057966752",
-    "duration": "PT21S",
-    "publisher": {
-      "@id": "https://julieschatzmusic.com/#business"
-    },
-    "creditText": "Julie Schatz",
-    "copyrightNotice": "© Julie Schatz. All rights reserved.",
-    "copyrightHolder": {
-      "@type": "Person",
-      "@id": "https://julieschatzmusic.com/#julie",
-      "name": "Julie Schatz",
-      "url": "https://julieschatzmusic.com/"
-    },
-    "license": "https://julieschatzmusic.com/photo-licensing/",
-    "acquireLicensePage": "https://julieschatzmusic.com/photo-licensing/#request",
-    "creator": {
-      "@id": "https://julieschatzmusic.com/#julie"
-    }
   },
   {
     "@context": "https://schema.org",

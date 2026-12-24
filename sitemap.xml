@@ -101,14 +101,6 @@
       <video:duration>15</video:duration>
       <video:publication_date>2026-12-24T12:00:00-05:00</video:publication_date>
     </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://julieschatzmusic.com/assets/highlights/1057966752.jpg</video:thumbnail_loc>
-      <video:title>Julie Schatz, violinist, at an outdoor wedding ceremony at an estate venue</video:title>
-      <video:description>Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue.</video:description>
-      <video:player_loc>https://player.vimeo.com/video/1057966752</video:player_loc>
-      <video:duration>21</video:duration>
-      <video:publication_date>2025-02-01T00:00:00-05:00</video:publication_date>
-    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/bookings/</loc>
