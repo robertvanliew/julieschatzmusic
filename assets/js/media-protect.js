@@ -9,7 +9,7 @@
   window.__jsmMediaProtect = true;
 
   var LICENSE_PAGE = '/photo-licensing/';
-  var SELECTOR = 'img, video, picture, .video-card, .pv-figure, .pv-dialog, .mphoto, [data-protect]';
+  var SELECTOR = 'img, video, picture, .video-card, .pv-figure, .pv-dialog, .mphoto, .clip-frame, .clip-cinema__stage, [data-protect]';
 
   var css = document.createElement('style');
   css.textContent =
@@ -32,8 +32,9 @@
       toast = document.createElement('div');
       toast.className = 'mp-toast';
       toast.setAttribute('role', 'status');
-      document.body.appendChild(toast);
     }
+    // Inside an open viewer or cinema view, the notice has to sit in that layer.
+    (document.querySelector('dialog[open]') || document.body).appendChild(toast);
     // A courtesy photo belongs to someone else, so it gets no licensing offer.
     if (owner) toast.textContent = 'This photo is shown courtesy of ' + owner + ' and is not available to download.';
     else toast.innerHTML = 'Photos and videos on this site are copyrighted. To use one, see <a href="' + LICENSE_PAGE + '">licensing</a>.';
