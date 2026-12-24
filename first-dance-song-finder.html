@@ -1099,13 +1099,11 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         </section>
         <section class="quiz sf-steps" id="quiz" aria-label="First dance quiz">
 
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-    <div class="progress-text" id="progress-text">Question 1 of 5</div>
+    <!-- The conversation is drawn here from the questions below (assets/js/finder-chat.js) -->
+    <div id="chat"></div>
 
     <!-- Q1: Vibe -->
-    <div class="question active" data-q="0" data-dimension="vibe">
+    <div class="question" data-q="0" data-dimension="vibe">
       <h2>What's your love story vibe?</h2>
       <div class="subtitle">Pick the one that sounds most like you two.</div>
       <div class="options">
@@ -1244,13 +1242,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       </div>
     </div>
 
-    <div class="quiz-nav">
-      <button class="back-btn" id="back-btn" disabled>Back</button>
-    </div>
-
-  </section>
-        <section class="loading" id="loading">
-    <div class="loading-label">Finding your songs</div>
   </section>
       </div>
     </div>
@@ -1575,6 +1566,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 
 <div class="toast" id="toast">Link copied to clipboard</div>
 
+<script src="/assets/js/finder-chat.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
    FIRST DANCE SONG FINDER - Logic
@@ -1676,8 +1668,6 @@ const SONGS = [
    STATE
    ═══════════════════════════════════════════════════════════════ */
 const state = {
-  step: 0,           // current question index
-  totalSteps: 5,
   answers: {},       // { vibe: 'classic', energy: 'slow', ... }
   picks: []          // selected songs after match
 };
@@ -1792,9 +1782,10 @@ function buildReasoning(song, answers) {
    UI HELPERS
    ═══════════════════════════════════════════════════════════════ */
 function showSection(id) {
-  ['intro', 'quiz', 'loading', 'results'].forEach(s => {
+  ['intro', 'quiz', 'results'].forEach(s => {
     const el = document.getElementById(s);
-    if (el) el.classList.toggle('active', s === id);
+    // The conversation stays on the page above the results.
+    if (el && !(s === 'quiz' && id === 'results')) el.classList.toggle('active', s === id);
   });
   if (id === 'intro') {
     document.getElementById('intro').style.display = '';
@@ -1805,22 +1796,29 @@ function showSection(id) {
   if (id !== 'intro' || window.scrollY > 400) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
-function updateProgress() {
-  const pct = ((state.step + 1) / state.totalSteps) * 100;
-  document.getElementById('progress').style.transform = 'scaleX(' + pct / 100 + ')';
-  document.getElementById('progress').style.transformOrigin = 'left';
-  document.getElementById('progress-text').textContent =
-    'Question ' + (state.step + 1) + ' of ' + state.totalSteps;
-}
-
-function showQuestion(idx) {
-  document.querySelectorAll('.question').forEach(q => {
-    q.classList.toggle('active', parseInt(q.dataset.q, 10) === idx);
-  });
-  state.step = idx;
-  updateProgress();
-  document.getElementById('back-btn').disabled = (idx === 0);
-}
+/* The questions, answers and descriptions are the ones written in the page above. */
+const QUESTIONS = [...document.querySelectorAll('#quiz .question')].map(q => ({
+  key: q.dataset.dimension,
+  title: q.querySelector('h2').textContent,
+  sub: q.querySelector('.subtitle').textContent,
+  options: [...q.querySelectorAll('.option')].map(b => ({
+    value: b.dataset.value,
+    tags: b.dataset.value === 'any' ? [] : [b.dataset.value],
+    label: b.querySelector('.option-text').firstChild.textContent.trim(),
+    desc: b.querySelector('.option-desc').textContent
+  }))
+}));
+const chat = window.jsmFinderChat({
+  el: document.getElementById('chat'),
+  finder: 'first-dance',
+  questions: QUESTIONS,
+  get: key => {
+    const i = QUESTIONS.find(q => q.key === key).options.findIndex(o => o.value === state.answers[key]);
+    return i < 0 ? null : i;
+  },
+  set: (key, i) => { state.answers[key] = QUESTIONS.find(q => q.key === key).options[i].value; state.seen = []; },
+  done: finishQuiz
+});
 
 function showToast(msg) {
   const toast = document.getElementById('toast');
@@ -1877,18 +1875,8 @@ function renderResults() {
     list.appendChild(card);
   });
 
-  // Build a summary line for the header
-  const vibeMap = {
-    classic: "a classic, timeless",
-    modern: "a modern, easygoing",
-    cinematic: "a cinematic, dramatic",
-    playful: "a playful, lighthearted",
-    soulful: "a soulful, intimate"
-  };
-  const summary = state.answers.vibe
-    ? `Based on your answers, here are three songs that fit ${vibeMap[state.answers.vibe] || 'your'} first dance.`
-    : 'Based on your answers, here are three songs that would work for your first dance.';
-  document.getElementById('results-summary').textContent = summary;
+  document.getElementById('results-summary').textContent = chat.summary(state.picks[0].tags, state.picks[0].title)
+    || 'Based on your answers, here are three songs that would work for your first dance.';
 
   // Populate all share destination buttons with the proper URL and text
   updateShareLinks();
@@ -1904,60 +1892,33 @@ function escapeHTML(s) {
    FLOW CONTROL
    ═══════════════════════════════════════════════════════════════ */
 function startQuiz() {
-  state.step = 0;
   state.answers = {};
+  state.seen = [];
   showSection('quiz');
-  showQuestion(0);
+  chat.start(true);
+  if (typeof gtag === 'function') gtag('event', 'quiz_start', { finder: 'first-dance' });
 }
 
-function handleAnswer(button) {
-  const questionEl = button.closest('.question');
-  const dimension = questionEl.dataset.dimension;
-  const value = button.dataset.value;
-  state.answers[dimension] = value;
-
-  // Visual confirmation
-  questionEl.querySelectorAll('.option').forEach(o => o.style.borderColor = '');
-  questionEl.querySelectorAll('.option').forEach(o => o.style.background = '');
-  button.style.background = 'rgba(212, 184, 114, 0.18)';
-
-  // Advance after a short beat
-  setTimeout(() => {
-    if (state.step < state.totalSteps - 1) {
-      showQuestion(state.step + 1);
-    } else {
-      // Done - show loading, then results
-      showSection('loading');
-      setTimeout(() => {
-        renderResults();
-        showSection('results');
-        // Meta conversion event: CompleteRegistration (quiz finished)
-        if (typeof window.fbTrack === 'function') {
-          try {
-            window.fbTrack('CompleteRegistration', {
-              content_name: 'First Dance Song Finder Quiz',
-              content_category: 'Song Finder',
-              status: true
-            });
-          } catch (_) {}
-        }
-      }, 1400);
-    }
-  }, 280);
-}
-
-function goBack() {
-  if (state.step > 0) showQuestion(state.step - 1);
+function finishQuiz() {
+  renderResults();
+  showSection('results');
+  if (typeof gtag === 'function') gtag('event', 'quiz_complete', { finder: 'first-dance' });
+  // Meta conversion event: CompleteRegistration (quiz finished)
+  if (typeof window.fbTrack === 'function') {
+    try {
+      window.fbTrack('CompleteRegistration', {
+        content_name: 'First Dance Song Finder Quiz',
+        content_category: 'Song Finder',
+        status: true
+      });
+    } catch (_) {}
+  }
 }
 
 function restart() {
   state.answers = {};
   state.picks = [];
   state.seen = [];
-  document.querySelectorAll('.option').forEach(o => {
-    o.style.borderColor = '';
-    o.style.background = '';
-  });
   showSection('intro');
 }
 
@@ -2074,7 +2035,6 @@ function maybeLoadSharedResults() {
    WIRE UP
    ═══════════════════════════════════════════════════════════════ */
 document.getElementById('start-btn').addEventListener('click', startQuiz);
-document.getElementById('back-btn').addEventListener('click', goBack);
 document.getElementById('restart-btn').addEventListener('click', restart);
 document.getElementById('more-picks-btn').addEventListener('click', () => {
   renderResults();
@@ -2082,10 +2042,9 @@ document.getElementById('more-picks-btn').addEventListener('click', () => {
   if (typeof gtag === 'function') gtag('event', 'quiz_more_picks', { finder: 'first-dance' });
 });
 document.getElementById('edit-answers-btn').addEventListener('click', () => {
-  // Keep the answers (their buttons stay highlighted) and step back through the questions.
-  state.seen = [];
-  showSection('quiz');
-  showQuestion(0);
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').classList.add('active');
+  chat.edit();
   if (typeof gtag === 'function') gtag('event', 'quiz_edit_answers', { finder: 'first-dance' });
 });
 
@@ -2096,10 +2055,6 @@ document.getElementById('share-url-copy').addEventListener('click', copyShareUrl
 
 // SMS/Email/WhatsApp/Pinterest: hrefs are set dynamically by updateShareLinks().
 // We just let the browser handle the click natively.
-
-document.querySelectorAll('.option').forEach(opt => {
-  opt.addEventListener('click', () => handleAnswer(opt));
-});
 
 // Download button: open the browser print dialog so the visitor can
 // "Save as PDF". Print stylesheet renders a clean two-page-ish layout.

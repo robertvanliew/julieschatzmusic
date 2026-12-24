@@ -156,7 +156,7 @@
   <section class="mp-row results" id="results" aria-labelledby="results-h">
     <div class="sf-head">
       <h2 id="results-h">Your three recessional songs.</h2>
-      <p>Ranked by how well they match your answers.</p>
+      <p id="picksSummary">Ranked by how well they match your answers.</p>
     </div>
     <div>
     <div id="picks"></div>
@@ -783,6 +783,7 @@
 
 <script src="/assets/js/music-plan.js" defer></script>
 <script src="/assets/js/picks-capture.js" defer></script>
+<script src="/assets/js/finder-chat.js"></script>
 <script>
 (function () {
   'use strict';
@@ -877,56 +878,20 @@
     {"title":"Crazy in Love","artist":"Beyoncé","tags":["swagger","party","modern","dance","young"],"reason":"The horn riff is one of the most recognizable openings in pop. Confident, loud, and a great live-violin moment.","inRepertoire":true}
   ];
 
-  var state = { answers: {}, current: 0, finished: false };
+  var state = { answers: {}, finished: false };
   var quizEl = document.getElementById('quiz');
   var resultsEl = document.getElementById('results');
   var picksEl = document.getElementById('picks');
 
-  function renderQuestion() {
-    var q = QUESTIONS[state.current];
-    var selected = state.answers[q.key];
-    var progressHtml = '<div class="progress">';
-    for (var i = 0; i < QUESTIONS.length; i++) {
-      var cls = i < state.current ? 'done' : (i === state.current ? 'active' : '');
-      progressHtml += '<span class="' + cls + '"></span>';
-    }
-    progressHtml += '</div>';
-
-    var optsHtml = '';
-    q.options.forEach(function (opt, idx) {
-      var isSel = selected === idx;
-      optsHtml += '<button type="button" class="opt' + (isSel ? ' selected' : '') + '" data-idx="' + idx + '">' +
-        '<span class="opt-dot"></span><span>' + opt.label + '</span></button>';
-    });
-
-    quizEl.innerHTML = progressHtml +
-      '<div class="q-block">' +
-        '<div class="q-num">Question ' + (state.current + 1) + ' of ' + QUESTIONS.length + '</div>' +
-        '<h2>' + q.title + '</h2>' +
-        '<div class="options">' + optsHtml + '</div>' +
-        (q.note ? '<p class="q-note">' + q.note + '</p>' : '') +
-      '</div>' +
-      '<div class="quiz-actions">' +
-        (state.current > 0 ? '<button type="button" class="btn-back" id="btnBack">Back</button>' : '<span></span>') +
-        '<button type="button" class="btn-next" id="btnNext"' + (selected == null ? ' disabled' : '') + '>' +
-          (state.current === QUESTIONS.length - 1 ? 'See my picks' : 'Next') +
-        '</button>' +
-      '</div>';
-
-    quizEl.querySelectorAll('.opt').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.answers[q.key] = parseInt(btn.getAttribute('data-idx'), 10);
-        renderQuestion();
-      });
-    });
-    var back = quizEl.querySelector('#btnBack');
-    if (back) back.addEventListener('click', function () { state.current--; renderQuestion(); });
-    quizEl.querySelector('#btnNext').addEventListener('click', function () {
-      if (state.answers[q.key] == null) return;
-      if (state.current === QUESTIONS.length - 1) finish();
-      else { state.current++; renderQuestion(); }
-    });
-  }
+  // The conversation itself (questions, replies, changing an answer): assets/js/finder-chat.js
+  var chat = window.jsmFinderChat({
+    el: quizEl,
+    finder: MOMENT_SLUG,
+    questions: QUESTIONS,
+    get: function (key) { return state.answers[key] == null ? null : state.answers[key]; },
+    set: function (key, idx) { state.answers[key] = idx; state.seen = []; },
+    done: function () { finish(); }
+  });
 
   function computePicks() {
     var wanted = [];
@@ -993,6 +958,8 @@
         getPicks: function () { return (state.lastPicks || []).map(function (s) { return { title: s.title, artist: s.artist }; }); }
       });
     }
+    document.getElementById('picksSummary').textContent = chat.summary(picks[0].tags, picks[0].title) || 'Ranked by how well they match your answers.';
+
     var html = '';
     picks.forEach(function (song, i) {
       var searchUrl = 'https://open.spotify.com/search/' + encodeURIComponent(song.title + ' ' + song.artist);
@@ -1001,6 +968,7 @@
         '<h3>' + escapeHtml(song.title) + '</h3>' +
         '<div class="pick-artist">' + escapeHtml(song.artist) + '</div>' +
         '<p class="pick-reason">' + escapeHtml(song.reason) + '</p>' +
+        (chat.fits(song.tags) ? '<p class="pick-fits">Fits your answers: ' + escapeHtml(chat.fits(song.tags)) + '</p>' : '') +
         (song.inRepertoire ?
           '<div class="live-cta">' +
             '<strong>Julie plays this one live.</strong>' +
@@ -1016,7 +984,6 @@
     });
     picksEl.innerHTML = html;
     resultsEl.classList.add('show');
-    quizEl.style.display = 'none';
     picksEl.querySelectorAll('[data-save]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var idx = parseInt(btn.getAttribute('data-save'), 10);
@@ -1036,11 +1003,10 @@
   }
 
   function reset() {
-    state = { answers: {}, current: 0, finished: false };
+    state = { answers: {}, finished: false };
     resultsEl.classList.remove('show');
-    quizEl.style.display = '';
     picksEl.innerHTML = '';
-    renderQuestion();
+    chat.start(true);
     if (typeof gtag === 'function') gtag('event', 'quiz_start', { finder: MOMENT_SLUG });
   }
 
@@ -1051,11 +1017,7 @@
   });
   document.getElementById('editAnswers').addEventListener('click', function () {
     state.seen = [];
-    state.current = 0;
-    resultsEl.classList.remove('show');
-    quizEl.style.display = '';
-    renderQuestion();
-    if (quizEl.scrollIntoView) quizEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    chat.edit();
     if (typeof gtag === 'function') gtag('event', 'quiz_edit_answers', { finder: MOMENT_SLUG });
   });
 
@@ -1063,7 +1025,7 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  renderQuestion();
+  chat.start();
   if (typeof gtag === 'function') gtag('event', 'quiz_start', { finder: MOMENT_SLUG });
 })();
 </script>
