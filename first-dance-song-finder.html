@@ -550,638 +550,6 @@ body.nav-drawer-open { overflow: hidden; }
 }
 .footer-credit a:hover { color: var(--ivory); }
 
-.shell {
-  position: relative;
-  z-index: 10;
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 180px 32px 96px;
-}
-@media (max-width: 900px) {
-  .shell { padding: 120px 32px 80px; }
-}
-
-/* ═══════════════ HEADER ═══════════════ */
-.header {
-  text-align: center;
-  margin-bottom: 64px;
-}
-
-.eyebrow {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--violet-soft);
-  margin-bottom: 24px;
-  font-weight: 500;
-}
-
-h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(36px, 6vw, 64px);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: var(--ivory);
-  margin: 0 0 24px;
-  text-wrap: balance;
-}
-
-.header p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.55;
-  color: var(--ivory-soft);
-  max-width: 540px;
-  margin: 0 auto;
-  text-wrap: pretty;
-}
-
-/* ═══════════════ INTRO STATE ═══════════════ */
-.intro-card {
-  background: rgba(26, 20, 40, 0.6);
-  border: 1px solid var(--ivory-border);
-  border-radius: 4px;
-  padding: 56px 40px;
-  margin: 0 auto 32px;
-  text-align: center;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.intro-card .stats {
-  display: flex;
-  justify-content: center;
-  gap: 48px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-
-.stat {
-  text-align: center;
-}
-
-.stat-num {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 40px;
-  color: var(--violet);
-  line-height: 1;
-  display: block;
-}
-
-.stat-label {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ivory-faint);
-  margin-top: 8px;
-}
-
-/* ═══════════════ BUTTONS ═══════════════ */
-.btn-primary {
-  display: inline-block;
-  padding: 18px 40px;
-  background: var(--violet);
-  color: var(--ivory);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: none;
-  border-radius: 2px;
-  cursor: pointer;
-  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 8px 32px rgba(168, 85, 247, 0.25);
-}
-
-.btn-primary:hover {
-  background: #b568fb;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.4);
-}
-
-.btn-secondary {
-  display: inline-block;
-  padding: 14px 28px;
-  background: transparent;
-  color: var(--ivory);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid var(--ivory-border);
-  border-radius: 2px;
-  cursor: pointer;
-  transition: border-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--ivory);
-}
-
-/* ═══════════════ QUIZ ═══════════════ */
-.quiz {
-  display: none;
-}
-
-.quiz.active {
-  display: block;
-  animation: fadeIn 0.5s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.progress-bar {
-  width: 100%;
-  height: 1px;
-  background: var(--ivory-border);
-  margin-bottom: 16px;
-  position: relative;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--violet);
-  width: 0%;
-  transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.progress-text {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ivory-faint);
-  margin-bottom: 48px;
-}
-
-.question {
-  display: none;
-}
-
-.question.active {
-  display: block;
-  animation: fadeIn 0.5s ease;
-}
-
-.question h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ivory);
-  margin: 0 0 12px;
-  text-wrap: balance;
-}
-
-.question .subtitle {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-style: italic;
-  font-size: 17px;
-  color: var(--ivory-soft);
-  margin-bottom: 40px;
-}
-
-.options {
-  display: grid;
-  gap: 12px;
-}
-
-.option {
-  width: 100%;
-  text-align: left;
-  background: rgba(26, 20, 40, 0.4);
-  border: 1px solid var(--ivory-border);
-  color: var(--ivory);
-  padding: 22px 28px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 19px;
-  font-weight: 300;
-  line-height: 1.4;
-  border-radius: 3px;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.option:hover {
-  border-color: var(--violet-soft);
-  background: rgba(168, 85, 247, 0.06);
-  transform: translateX(4px);
-}
-
-.option-num {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 14px;
-  color: var(--violet);
-  flex-shrink: 0;
-  width: 24px;
-}
-
-.option-text { flex: 1; }
-
-.option-desc {
-  display: block;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 14px;
-  color: var(--ivory-faint);
-  margin-top: 4px;
-}
-
-.quiz-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 32px;
-}
-
-.back-btn {
-  background: none;
-  border: none;
-  color: var(--ivory-faint);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 8px 4px;
-  transition: color 0.3s ease;
-}
-
-.back-btn:hover { color: var(--ivory); }
-.back-btn:disabled { opacity: 0; pointer-events: none; }
-
-/* ═══════════════ LOADING ═══════════════ */
-.loading {
-  display: none;
-  text-align: center;
-  padding: 80px 0;
-}
-
-.loading.active {
-  display: block;
-  animation: fadeIn 0.4s ease;
-}
-
-.loading-label {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 28px;
-  color: var(--ivory);
-  margin-bottom: 24px;
-}
-
-.loading-bars {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-}
-
-.loading-bars span {
-  width: 3px;
-  height: 24px;
-  background: var(--violet);
-  animation: pulse 1.2s ease-in-out infinite;
-}
-
-.loading-bars span:nth-child(2) { animation-delay: 0.15s; }
-.loading-bars span:nth-child(3) { animation-delay: 0.3s; }
-.loading-bars span:nth-child(4) { animation-delay: 0.45s; }
-.loading-bars span:nth-child(5) { animation-delay: 0.6s; }
-
-@keyframes pulse {
-  0%, 100% { transform: scaleY(0.3); opacity: 0.4; }
-  50% { transform: scaleY(1); opacity: 1; }
-}
-
-/* ═══════════════ RESULTS ═══════════════ */
-.results {
-  display: none;
-}
-
-.results.active {
-  display: block;
-  animation: fadeIn 0.7s ease;
-}
-
-.results-header {
-  text-align: center;
-  margin-bottom: 56px;
-}
-
-.results-header .eyebrow {
-  color: var(--gold);
-}
-
-.results-header h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.15;
-  margin: 0 0 16px;
-  text-wrap: balance;
-}
-
-.results-header p {
-  color: var(--ivory-soft);
-  max-width: 480px;
-  margin: 0 auto;
-  font-size: 17px;
-}
-
-.song-list {
-  display: grid;
-  gap: 20px;
-  margin-bottom: 56px;
-}
-
-.song-card {
-  background: rgba(26, 20, 40, 0.55);
-  border: 1px solid var(--ivory-border);
-  border-radius: 4px;
-  padding: 32px 36px;
-  display: grid;
-  grid-template-columns: 48px 1fr auto;
-  gap: 28px;
-  align-items: center;
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
-
-.song-card:hover {
-  border-color: var(--violet-faint);
-  transform: translateY(-2px);
-}
-
-.song-rank {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 52px;
-  color: var(--violet);
-  line-height: 1;
-}
-
-.song-info { min-width: 0; }
-
-.song-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(22px, 2.4vw, 28px);
-  color: var(--ivory);
-  line-height: 1.2;
-  margin: 0 0 4px;
-}
-
-.song-artist {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ivory-faint);
-  margin-bottom: 14px;
-}
-
-.song-why {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ivory-soft);
-  text-wrap: pretty;
-  max-width: 52ch;
-}
-
-.song-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.song-listen {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  background: rgba(30, 215, 96, 0.12);
-  color: #1ed760;
-  border: 1px solid rgba(30, 215, 96, 0.3);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.25s ease;
-  white-space: nowrap;
-}
-
-.song-listen:hover { background: rgba(30, 215, 96, 0.22); }
-
-/* ═══════════════ EMAIL CAPTURE ═══════════════ */
-.capture {
-  background: rgba(26, 20, 40, 0.55);
-  border: 1px solid var(--ivory-border);
-  border-radius: 4px;
-  padding: 48px 40px;
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.capture h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(24px, 3vw, 32px);
-  line-height: 1.2;
-  margin: 0 0 12px;
-  color: var(--ivory);
-}
-
-.capture p {
-  color: var(--ivory-soft);
-  margin-bottom: 28px;
-  font-size: 16px;
-}
-
-/* ═══════════════ CTA TO INQUIRY ═══════════════ */
-.cta-banner {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(168, 85, 247, 0.04));
-  border: 1px solid var(--violet-faint);
-  border-radius: 4px;
-  padding: 48px 40px;
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.cta-banner h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(24px, 3vw, 32px);
-  margin: 0 0 12px;
-}
-
-.cta-banner p {
-  color: var(--ivory-soft);
-  margin-bottom: 28px;
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ═══════════════ SHARE CARD ═══════════════ */
-.share-card {
-  background: rgba(26, 20, 40, 0.55);
-  border: 1px solid var(--ivory-border);
-  border-radius: 4px;
-  padding: 48px 40px;
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.share-card h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(24px, 3vw, 32px);
-  line-height: 1.2;
-  margin: 0 0 12px;
-  color: var(--ivory);
-}
-
-.share-card > p {
-  color: var(--ivory-soft);
-  margin-bottom: 28px;
-  font-size: 16px;
-}
-
-.share-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 22px;
-  background: rgba(15, 10, 26, 0.6);
-  border: 1px solid var(--ivory-border);
-  border-radius: 999px;
-  color: var(--ivory);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-}
-
-.share-btn:hover {
-  border-color: var(--violet-soft);
-  background: rgba(168, 85, 247, 0.08);
-  transform: translateY(-1px);
-}
-
-.share-btn svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.share-btn[data-channel="sms"]:hover { border-color: #34c759; }
-.share-btn[data-channel="whatsapp"]:hover { border-color: #25d366; }
-.share-btn[data-channel="email"]:hover { border-color: var(--ivory); }
-.share-btn[data-channel="pinterest"]:hover { border-color: #e60023; }
-
-/* Inline URL display with copy */
-.share-url-row {
-  display: flex;
-  gap: 8px;
-  max-width: 480px;
-  margin: 0 auto;
-  align-items: stretch;
-}
-
-.share-url-row input {
-  flex: 1;
-  padding: 12px 16px;
-  background: rgba(15, 10, 26, 0.7);
-  border: 1px solid var(--ivory-border);
-  border-radius: 2px;
-  color: var(--ivory-soft);
-  font-family: 'Inter', monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  outline: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.share-url-row button {
-  padding: 12px 18px;
-  background: transparent;
-  border: 1px solid var(--ivory-border);
-  border-radius: 2px;
-  color: var(--ivory);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 0.25s ease;
-  white-space: nowrap;
-}
-
-.share-url-row button:hover { border-color: var(--violet); }
-
-/* ═══════════════ FOOTER ACTIONS ═══════════════ */
-.pick-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 10px; }
-.pick-controls #more-picks-btn { border-color: rgba(168, 85, 247, 0.6); }
-.more-note { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: rgba(244, 239, 230, 0.75); margin: 6px auto 0; max-width: 560px; }
-.not-seeing { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.55; color: rgba(244, 239, 230, 0.75); margin: 14px auto 34px; max-width: 580px; }
-.not-seeing a { color: #c084fc; }
-@media print { .pick-controls, .more-note, .not-seeing { display: none !important; } }
-.footer-actions {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
 /* ═══════════════ SAVED STATE ═══════════════ */
 .toast {
   position: fixed;
@@ -1207,197 +575,6 @@ h1 {
 .toast.visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-/* ═══════════════ RESPONSIVE ═══════════════ */
-@media (max-width: 640px) {
-  .shell { padding: 100px 20px 64px; }
-  .intro-card { padding: 40px 24px; }
-  .intro-card .stats { gap: 28px; }
-  .stat-num { font-size: 32px; }
-  .song-card {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 24px;
-  }
-  .song-rank {
-    font-size: 36px;
-  }
-  .song-actions {
-    flex-direction: row;
-  }
-  .capture, .cta-banner { padding: 32px 24px; }
-}
-
-/* ═══════════════ SEO GUIDE + FAQ SECTION ═══════════════ */
-.fdf-guide {
-  width: 100%;
-  padding: 96px 32px 64px;
-  position: relative;
-  z-index: 10;
-  border-top: 1px solid var(--hairline);
-}
-.fdf-guide__inner {
-  max-width: 920px;
-  margin: 0 auto;
-}
-.fdf-guide__head {
-  text-align: center;
-  margin-bottom: 56px;
-}
-.fdf-guide__head .eyebrow {
-  display: block;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.fdf-guide__head h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.15;
-  margin: 0 0 18px;
-  color: var(--ivory);
-  text-wrap: balance;
-}
-.fdf-guide__head p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-size: clamp(17px, 1.5vw, 19px);
-  line-height: 1.55;
-  color: var(--ivory-soft);
-  max-width: 60ch;
-  margin: 0 auto;
-  text-wrap: pretty;
-}
-.fdf-guide__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 48px;
-  margin-bottom: 72px;
-}
-.fdf-guide__grid article h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.2;
-  margin: 0 0 10px;
-  color: var(--ivory);
-}
-.fdf-guide__grid article p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--ivory-soft);
-  margin: 0;
-  text-wrap: pretty;
-}
-.fdf-guide__grid article a {
-  color: var(--ivory);
-  text-decoration: underline;
-  text-decoration-color: rgba(168, 85, 247, 0.45);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.25s ease;
-}
-.fdf-guide__grid article a:hover { text-decoration-color: var(--violet); }
-
-.fdf-guide__faq {
-  margin-bottom: 48px;
-  padding-top: 48px;
-  border-top: 1px solid var(--hairline);
-}
-.fdf-guide__faq-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(24px, 3vw, 32px);
-  line-height: 1.2;
-  margin: 0 0 28px;
-  text-align: center;
-  color: var(--ivory);
-}
-.fdf-faq-item {
-  border-bottom: 1px solid var(--hairline);
-  padding: 18px 0;
-}
-.fdf-faq-item summary {
-  list-style: none;
-  cursor: pointer;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 400;
-  font-style: italic;
-  font-size: 20px;
-  color: var(--ivory);
-  position: relative;
-  padding-right: 36px;
-  transition: color 0.25s ease;
-}
-.fdf-faq-item summary::-webkit-details-marker { display: none; }
-.fdf-faq-item summary::after {
-  content: '+';
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 22px;
-  font-weight: 300;
-  color: var(--violet-soft);
-  transition: transform 0.25s ease;
-}
-.fdf-faq-item[open] summary::after { content: '−'; }
-.fdf-faq-item summary:hover { color: #ffffff; }
-.fdf-faq-item p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--ivory-soft);
-  margin: 14px 0 0;
-  max-width: 70ch;
-}
-.fdf-faq-item p a {
-  color: var(--ivory);
-  text-decoration: underline;
-  text-decoration-color: rgba(168, 85, 247, 0.45);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.25s ease;
-}
-.fdf-faq-item p a:hover { text-decoration-color: var(--violet); }
-
-.fdf-guide__related {
-  text-align: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ivory-faint);
-  margin: 0;
-}
-.fdf-guide__related a {
-  color: var(--ivory-soft);
-  text-decoration: none;
-  border-bottom: 1px solid var(--ivory-border);
-  padding-bottom: 1px;
-  transition: color 0.25s ease, border-color 0.25s ease;
-  margin: 0 4px;
-}
-.fdf-guide__related a:hover { color: var(--ivory); border-color: var(--violet); }
-
-@media (max-width: 700px) {
-  .fdf-guide { padding: 64px 22px 40px; }
-  .fdf-guide__grid { grid-template-columns: 1fr; gap: 28px; }
-}
-
-/* Hide guide in print so the PDF stays focused on picks + playlist */
-@media print {
-  .fdf-guide { display: none !important; }
 }
 
 /* ═══════════════ INQUIRY MODAL ═══════════════ */
@@ -1623,97 +800,6 @@ body.inquiry-modal-open { overflow: hidden; }
   .inquiry-modal__head h2 { font-size: 24px; }
 }
 
-/* ═══════════════ RECEPTION PLAYLIST (visible on screen + in print) ═══════════════
-   Screen-only styling, wrapped in @media screen so print CSS isn't
-   shadowed by higher-specificity .reception-playlist__* selectors. */
-@media screen {
-  .reception-playlist {
-    margin: 56px 0 32px;
-    padding: 48px 0 8px;
-    border-top: 1px solid var(--hairline);
-  }
-  .reception-playlist__head {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .reception-playlist__head .eyebrow {
-    display: block;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .reception-playlist__head h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(26px, 3.6vw, 36px);
-    line-height: 1.2;
-    margin: 0 0 12px;
-    color: var(--ivory);
-  }
-  .reception-playlist__head .print-subtitle {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 300;
-    font-style: italic;
-    font-size: 17px;
-    color: var(--ivory-soft);
-    max-width: 56ch;
-    margin: 0 auto;
-    text-wrap: pretty;
-  }
-  .reception-playlist .print-playlist-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-  }
-  .reception-playlist .print-playlist-col h3 {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--violet-soft);
-    margin: 0 0 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--ivory-border);
-  }
-  .reception-playlist .print-playlist-col ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .reception-playlist .print-playlist-col li {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 300;
-    font-size: 16px;
-    line-height: 1.45;
-    color: var(--ivory-soft);
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(244, 239, 230, 0.06);
-  }
-  .reception-playlist .print-playlist-col li:last-child { border-bottom: 0; }
-}
-
-@media screen and (max-width: 700px) {
-  .reception-playlist .print-playlist-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-}
-
-/* Helper note under the download button */
-.capture-note {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ivory-faint);
-  margin-top: 18px;
-}
-
 /* Print-only blocks: hidden on screen, shown in print dialog. */
 .print-only { display: none; }
 
@@ -1730,14 +816,26 @@ body.inquiry-modal-open { overflow: hidden; }
 
   /* Hide everything that isn't the picks + print-only blocks */
   nav.site-nav, .nav-drawer, .site-footer, .toast,
-  .intro, .quiz, .loading,
+  .mp-open, .mp > .mp-row:not(.results), .mp-related, .jsm-picks, .jsm-live,
+  .pick-controls, .more-note, .not-seeing, .fab, .inquiry-modal,
+  #jsmMusicPlanBar,
   .capture, .cta-banner, .share-card, .footer-actions,
   .results-header {
     display: none !important;
   }
 
-  .shell { padding: 0 !important; max-width: 100% !important; }
-  .results { display: block !important; }
+  main.region-main.mp.sf { padding: 0 !important; max-width: 100% !important; }
+  main.region-main.mp.sf .results { display: block !important; padding: 0 !important; border: 0 !important; margin: 0 !important; }
+  main.region-main.mp.sf p, main.region-main.mp.sf li, main.region-main.mp.sf h2, main.region-main.mp.sf h3, main.region-main.mp.sf strong { color: #222 !important; }
+  main.region-main.mp.sf p, main.region-main.mp.sf li { font-size: 10.5pt !important; line-height: 1.45 !important; max-width: none !important; }
+  main.region-main.mp.sf .print-playlist-col h3 { font-size: 11pt; letter-spacing: 0; text-transform: none; }
+  .sf .print-playlist-col li { padding: 2px 0; }
+  main.region-main.mp.sf .print-playlist h2 { font-size: 17pt; }
+  main.region-main.mp.sf .print-playlist-col li { font-size: 9.5pt !important; }
+  main.region-main.mp.sf .print-footer { margin-top: 18px; padding-top: 12px; }
+  main.region-main.mp.sf .print-footer p { margin: 2px auto; }
+  main.region-main.mp.sf .sf-block { margin-top: 28px; padding-top: 0; border: 0; }
+  .sf .song-list { border: 0 !important; }
 
   /* Make print-only blocks visible */
   .print-only { display: block !important; }
@@ -1771,7 +869,7 @@ body.inquiry-modal-open { overflow: hidden; }
   .song-list { display: block !important; }
   .song-card {
     display: grid !important;
-    grid-template-columns: 40px 1fr !important;
+    grid-template-columns: 1fr !important;
     gap: 18px !important;
     padding: 14px 0 !important;
     margin: 0 !important;
@@ -1862,6 +960,10 @@ body.inquiry-modal-open { overflow: hidden; }
 select option { background: #0F0A1A; color: #F4EFE6; }
 select option:checked, select option:hover { background: #7B2CBF; color: #fff; }
 </style>
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
+<link rel="stylesheet" href="/assets/css/clip-player.css">
+<link rel="stylesheet" href="/assets/css/song-finder.css">
 
 <script>
   // Belt-and-suspenders: noindex on shared-result URLs. Canonical tag handles
@@ -1897,6 +999,10 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/music-plan.js" defer></script>
 <script src="/assets/js/picks-capture.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<link rel="preload" as="image" href="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" imagesrcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" imagesizes="560px" media="(min-width:761px)" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp#image","contentUrl":"https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp","thumbnailUrl":"https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp","url":"https://julieschatzmusic.com/jazz-violinist-nyc-long-island/","name":"Cocktail hour on a terrace at sunset","caption":"Cocktail hour on a terrace at sunset","description":"Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset","encodingFormat":"image/webp","width":1023,"height":1537,"creator":{"@type":"Person","@id":"https://julieschatzmusic.com/#julie","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"creditText":"Julie Schatz","copyrightNotice":"© Julie Schatz. All rights reserved.","copyrightHolder":{"@id":"https://julieschatzmusic.com/#business"},"license":"https://julieschatzmusic.com/photo-licensing/","acquireLicensePage":"https://julieschatzmusic.com/photo-licensing/#request","about":{"@type":"Person","name":"Julie Schatz","url":"https://julieschatzmusic.com/"}},{"@type":"ImageObject","@id":"https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp#image","contentUrl":"https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp","thumbnailUrl":"https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp","url":"https://julieschatzmusic.com/venues/","name":"Before the ceremony at The Grand","caption":"Before the ceremony at The Grand","description":"Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her","encodingFormat":"image/webp","width":720,"height":1280,"creator":{"@type":"Person","@id":"https://julieschatzmusic.com/#julie","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"creditText":"Julie Schatz","copyrightNotice":"© Julie Schatz. All rights reserved.","copyrightHolder":{"@id":"https://julieschatzmusic.com/#business"},"license":"https://julieschatzmusic.com/photo-licensing/","acquireLicensePage":"https://julieschatzmusic.com/photo-licensing/#request","about":{"@type":"Person","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"contentLocation":{"@type":"Place","name":"The Grand, Totowa, New Jersey"}},{"@type":"ImageObject","@id":"https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp#image","contentUrl":"https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp","thumbnailUrl":"https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp","url":"https://julieschatzmusic.com/electric-violinist-nyc/","name":"Reception at Il Villaggio, Carlstadt, New Jersey","caption":"Reception at Il Villaggio, Carlstadt, New Jersey","description":"Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey","encodingFormat":"image/webp","width":720,"height":1280,"creator":{"@type":"Person","@id":"https://julieschatzmusic.com/#julie","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"creditText":"Julie Schatz","copyrightNotice":"© Julie Schatz. All rights reserved.","copyrightHolder":{"@id":"https://julieschatzmusic.com/#business"},"license":"https://julieschatzmusic.com/photo-licensing/","acquireLicensePage":"https://julieschatzmusic.com/photo-licensing/#request","about":{"@type":"Person","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"contentLocation":{"@type":"Place","name":"Il Villaggio, Carlstadt, New Jersey"},"dateCreated":"2026-09"},{"@context":"https://schema.org","@type":"ImageObject","@id":"https://julieschatzmusic.com/photos/black-grand-piano-portrait/#image","url":"https://julieschatzmusic.com/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp","contentUrl":"https://julieschatzmusic.com/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp","thumbnailUrl":"https://julieschatzmusic.com/assets/photos/about/julie-schatz-grand-piano-portrait-480.webp","encodingFormat":"image/webp","name":"At a black grand piano","caption":"At a black grand piano","description":"Julie Schatz in a purple and black dress standing beside a black Hallet, Davis & Co. grand piano, one hand resting on the keys, bare branches and a tall bright window behind her","width":{"@type":"QuantitativeValue","value":2400,"unitCode":"E37"},"height":{"@type":"QuantitativeValue","value":1800,"unitCode":"E37"},"about":[{"@id":"https://julieschatzmusic.com/#julie"}],"mentions":[{"@id":"https://julieschatzmusic.com/#julie"}],"creator":{"@type":"Person","@id":"https://julieschatzmusic.com/#julie","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"copyrightHolder":{"@type":"Person","@id":"https://julieschatzmusic.com/#julie","name":"Julie Schatz","url":"https://julieschatzmusic.com/"},"copyrightNotice":"© Julie Schatz. All rights reserved.","creditText":"Julie Schatz / julieschatzmusic.com","license":"https://julieschatzmusic.com/photo-licensing/","acquireLicensePage":"https://julieschatzmusic.com/photo-licensing/#request","mainEntityOfPage":"https://julieschatzmusic.com/photos/black-grand-piano-portrait/","representativeOfPage":true,"isPartOf":{"@id":"https://julieschatzmusic.com/photos/#collection"},"inLanguage":"en-US","isFamilyFriendly":true}]}
+</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -1904,41 +1010,36 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <body>
 
 <nav class="site-nav">
-  <a href="/" class="nav-logo" aria-label="Julie Schatz home">
-    <img src="/assets/julie-schatz-logo.png" alt="Julie Schatz Music - NYC wedding violinist and jazz pianist" width="4000" height="4000" loading="eager" decoding="async">
-  </a>
+  <a href="/" class="nav-logo" aria-label="Julie Schatz home"><img src="/assets/julie-schatz-logo.png" alt="Julie Schatz Music" width="4000" height="4000" loading="eager" decoding="async"></a>
   <ul class="nav-links">
-      <li><a href="/corporate-events/">Corporate</a></li>
-      <li><a href="/private-events/">Private</a></li>
-      <li><a href="/weddings/">Weddings</a></li>
-      <li><a href="/#listen">Listen</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a href="/sample-pack-store/">Store</a></li>
-      <li class="nav-item-has-dropdown"><a href="/wedding-song-finder/">Song Finders</a>
-        <ul class="nav-dropdown">
-          <li><a href="/wedding-song-finder/">All Song Finders</a></li>
-          <li><a href="/walking-down-the-aisle-song-finder/">Walking Down the Aisle</a></li>
-          <li><a href="/recessional-song-finder/">Recessional</a></li>
-          <li><a href="/first-dance-song-finder/">First Dance</a></li>
-          <li><a href="/parent-dance-song-finder/">Parent Dances</a></li>
-          <li><a href="/wedding-ceremony-songs/">Ceremony Song Picker</a></li>
-        </ul>
-      </li>
-      <li><a href="/blog/">Blog</a></li>
-    </ul>
+    <li><a href="/corporate-events/">Corporate</a></li>
+    <li><a href="/private-events/">Private</a></li>
+    <li><a href="/weddings/">Weddings</a></li>
+    <li><a href="/#listen">Listen</a></li>
+    <li><a href="/#about">About</a></li>
+    <li class="nav-item-has-dropdown"><a href="/wedding-song-finder/">Song Finders</a>
+      <ul class="nav-dropdown">
+        <li><a href="/wedding-song-finder/">All Song Finders</a></li>
+        <li><a href="/walking-down-the-aisle-song-finder/">Walking Down the Aisle</a></li>
+        <li><a href="/recessional-song-finder/">Recessional</a></li>
+        <li><a href="/first-dance-song-finder/">First Dance</a></li>
+        <li><a href="/parent-dance-song-finder/">Parent Dances</a></li>
+        <li><a href="/wedding-ceremony-songs/">Ceremony Song Picker</a></li>
+      </ul>
+    </li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
   <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-    <span class="nav-ham-line"></span>
-    <span class="nav-ham-line"></span>
-    <span class="nav-ham-line"></span>
-  </button>
+      <span class="nav-ham-line"></span>
+      <span class="nav-ham-line"></span>
+      <span class="nav-ham-line"></span>
+    </button>
 </nav>
-
-<!-- Mobile drawer -->
 <div class="nav-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-  <div class="nav-drawer-backdrop" data-drawer-close></div>
-  <div class="nav-drawer-panel">
-    <button class="nav-drawer-close" data-drawer-close aria-label="Close menu">&times;</button>
-    <ul class="nav-drawer-links">
+    <div class="nav-drawer-backdrop" data-drawer-close></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" data-drawer-close aria-label="Close menu">&times;</button>
+      <ul class="nav-drawer-links">
       <li><a href="/corporate-events/">Corporate</a></li>
       <li><a href="/private-events/">Private Events</a></li>
       <li><a href="/weddings/">Weddings</a></li>
@@ -1954,41 +1055,47 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       <li><a href="/wedding-violinist-pricing/">Pricing</a></li>
       <li><a href="/wedding-violinist-faq/">FAQ</a></li>
     </ul>
+    </div>
   </div>
-</div>
 
-<div class="shell">
-
-  <!-- ═══════════════ HEADER ═══════════════ -->
-  <header class="header">
-    <div class="eyebrow">A Tool by Julie Schatz</div>
-    <h1>Find your first dance song in 60 seconds.</h1>
-    <p>Answer five quick questions about your story and the vibe of your wedding. Get three song picks with a reason for each.</p>
-  </header>
-
-  <!-- ═══════════════ INTRO STATE ═══════════════ -->
-  <section class="intro" id="intro">
-    <div class="intro-card">
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-num">5</span>
-          <div class="stat-label">Questions</div>
-        </div>
-        <div class="stat">
-          <span class="stat-num">60s</span>
-          <div class="stat-label">To finish</div>
-        </div>
-        <div class="stat">
-          <span class="stat-num">3</span>
-          <div class="stat-label">Custom picks</div>
+<main class="region-main mp sf" id="top">
+    <div class="mp-open sf-open--quiz">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/wedding-song-finder/">Song finders</a><span aria-hidden="true">/</span><span aria-current="page">First dance</span></nav>
+        <h1>Find your first dance song in 60 seconds.</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img fetchpriority="high" sizes="(max-width:760px) 92vw, 560px" src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" decoding="async"></button>
+          <figcaption><a href="/photos/cocktail-hour-terrace-sunset/">Cocktail hour on a terrace at sunset</a></figcaption>
+        </figure>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Before the ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-before-the-ceremony/">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Before the ceremony at The Grand"><img loading="lazy" sizes="(max-width:760px) 30vw, 180px" src="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-480.webp 480w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp 640w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-720.webp 720w" alt="Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her" width="640" height="800" decoding="async"></button>
+          <figcaption><a href="/photos/the-grand-before-the-ceremony/">Before the ceremony at The Grand, Totowa NJ</a></figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Reception at Il Villaggio, Carlstadt, New Jersey" data-pv-type="Wedding reception" data-pv-place="Il Villaggio, Carlstadt, New Jersey" data-pv-date="2026-09" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/il-villaggio-reception-dance-floor/">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Reception at Il Villaggio, Carlstadt, New Jersey"><img loading="lazy" sizes="(max-width:760px) 30vw, 180px" src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-720.webp 720w" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" decoding="async"></button>
+          <figcaption><a href="/photos/il-villaggio-reception-dance-floor/">Reception at Il Villaggio, Carlstadt, New Jersey</a></figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp" data-pv-w="2400" data-pv-h="1800" data-pv-title="At a black grand piano" data-pv-type="Portrait" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/black-grand-piano-portrait/">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: At a black grand piano"><img loading="lazy" sizes="(max-width:760px) 30vw, 180px" src="/assets/photos/about/julie-schatz-grand-piano-portrait-640.webp" srcset="/assets/photos/about/julie-schatz-grand-piano-portrait-480.webp 480w, /assets/photos/about/julie-schatz-grand-piano-portrait-640.webp 640w, /assets/photos/about/julie-schatz-grand-piano-portrait-1000.webp 1000w" alt="Julie Schatz in a purple and black dress standing beside a black Hallet, Davis &amp; Co. grand piano, one hand resting on the keys, bare branches and a tall bright window behind her" width="640" height="800" decoding="async"></button>
+          <figcaption><a href="/photos/black-grand-piano-portrait/">At a black grand piano</a></figcaption>
+        </figure>
         </div>
       </div>
-      <button class="btn-primary" id="start-btn">Start the quiz</button>
-    </div>
-  </section>
-
-  <!-- ═══════════════ QUIZ ═══════════════ -->
-  <section class="quiz" id="quiz">
+      <div class="mp-body">
+        <p class="sf-lede">Answer five quick questions about your story and the vibe of your wedding. Get three song picks with a reason for each.</p>
+        <section class="intro" id="intro" aria-label="About the quiz">
+          <dl class="mp-facts">
+            <div><dt>Questions</dt><dd>Five: vibe, energy, era, genre and lyrics</dd></div>
+            <div><dt>Time</dt><dd>About sixty seconds</dd></div>
+            <div><dt>You get</dt><dd>Three songs from a pool of 35, each with a reason</dd></div>
+            <div><dt>Cost</dt><dd>Free, with no email needed</dd></div>
+          </dl>
+          <button class="btn-primary" id="start-btn">Start the quiz</button>
+        </section>
+        <section class="quiz sf-steps" id="quiz" aria-label="First dance quiz">
 
     <div class="progress-bar">
       <div class="progress-fill" id="progress"></div>
@@ -2136,22 +1243,17 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     </div>
 
     <div class="quiz-nav">
-      <button class="back-btn" id="back-btn" disabled>← Back</button>
+      <button class="back-btn" id="back-btn" disabled>Back</button>
     </div>
 
   </section>
-
-  <!-- ═══════════════ LOADING ═══════════════ -->
-  <section class="loading" id="loading">
-    <div class="loading-label">Finding your songs…</div>
-    <div class="loading-bars">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
+        <section class="loading" id="loading">
+    <div class="loading-label">Finding your songs</div>
   </section>
+      </div>
+    </div>
 
-  <!-- ═══════════════ RESULTS ═══════════════ -->
-  <section class="results" id="results">
-
+  <section class="mp-row results" id="results" aria-labelledby="results-h">
     <!-- Print-only header. Hidden in screen view, visible when the
          visitor uses "Save your picks (PDF)". Uses h2 (not h1) to avoid
          creating two H1s in the DOM - print CSS sizes it like an h1. -->
@@ -2160,13 +1262,11 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       <p class="print-byline">By Julie Schatz Music · NYC wedding violinist and jazz pianist<br>
         julieschatzmusic.com · bookings@julieschatzmusic.com · 631 · 365 · 9554</p>
     </header>
-
-    <div class="results-header">
-      <div class="eyebrow">Your three picks</div>
-      <h2>These three songs fit you.</h2>
+    <div class="sf-head results-header">
+      <h2 id="results-h">These three songs fit you.</h2>
       <p id="results-summary">Based on your answers, here's what would work for your first dance.</p>
     </div>
-
+    <div>
     <div class="song-list" id="song-list">
       <!-- Songs injected by JS -->
     </div>
@@ -2181,9 +1281,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <!-- Reception playlist: visible on screen + in the printed PDF.
          Carries long-tail SEO weight (cocktail hour songs, wedding dinner
          music, wedding reception playlist) plus genuine couple value. -->
-    <section class="reception-playlist print-playlist" aria-labelledby="playlistHeading">
+    <section class="sf-block reception-playlist print-playlist" aria-labelledby="playlistHeading">
       <div class="reception-playlist__head">
-        <span class="eyebrow" style="color: var(--violet-soft);">Bonus</span>
         <h2 id="playlistHeading">Reception Playlist Starters</h2>
         <p class="print-subtitle">A starting framework to share with your DJ. Pick a few from each moment that match the energy you want.</p>
       </div>
@@ -2233,22 +1332,22 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     </footer>
 
     <!-- Save / Print -->
-    <div class="capture">
+    <div class="capture sf-block">
       <h3>Save your picks for your DJ</h3>
       <p>Download a printable version with your three picks, the reasoning behind each, and a starter playlist for the rest of your reception. Formatted to share with your coordinator.</p>
-      <button type="button" class="btn-primary" id="downloadPdfBtn">Save your picks (PDF) ↓</button>
+      <button type="button" class="btn-primary" id="downloadPdfBtn">Save your picks (PDF)</button>
       <p class="capture-note">Opens your browser's print dialog. Choose <strong>Save as PDF</strong> as the destination.</p>
     </div>
 
     <!-- Inquiry CTA -->
-    <div class="cta-banner">
+    <div class="cta-banner sf-block">
       <h3>Want Julie to play one of these live?</h3>
       <p>Live violin or piano during your first dance lands differently than the recording. Julie performs at weddings across NY, NJ, and CT.</p>
       <button type="button" class="btn-primary" id="inquiryOpenBtn">Inquire about your date</button>
     </div>
 
     <!-- Share section: the viral loop -->
-    <div class="share-card">
+    <div class="share-card sf-block">
       <h3>Send these to your partner.</h3>
       <p>Pick a way to send. The link opens the same three picks on their phone.</p>
 
@@ -2301,86 +1400,84 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <div class="footer-actions">
       <button class="btn-secondary" id="restart-btn">Start over</button>
     </div>
-
+    </div>
   </section>
 
-</div>
-
-<!-- ═══════════════ SEO / EDITORIAL CONTENT + FAQ ═══════════════ -->
-<section class="fdf-guide" aria-labelledby="guide-heading">
-  <div class="fdf-guide__inner">
-
-    <header class="fdf-guide__head">
-      <span class="eyebrow" style="color: var(--violet-soft);">A short guide</span>
+  <section class="mp-row" aria-labelledby="guide-heading">
+    <div class="sf-head">
       <h2 id="guide-heading">How to pick a first dance song you'll actually love.</h2>
       <p>Most couples spend more time choosing their cake than choosing the song that fills the first three minutes of their marriage. Here is how to think about it.</p>
-    </header>
-
-    <div class="fdf-guide__grid">
-      <article>
-        <h3>1. Start with the vibe, not the song</h3>
+    </div>
+    <div>
+      <h3>1. Start with the vibe, not the song</h3>
         <p>Before you scroll through Spotify, name the feeling. Classic and timeless? Modern and easygoing? Cinematic and dramatic? Playful and lighthearted? Soulful and intimate? The vibe narrows hundreds of options down to a manageable shortlist.</p>
-      </article>
-      <article>
         <h3>2. Match energy to the moment</h3>
         <p>Slow songs read intimate and traditional. Mid-tempo gives you room to actually move. A song that builds from a soft intro to a big finish is the most cinematic. Upbeat skips the swaying entirely and goes straight to joy.</p>
-      </article>
-      <article>
         <h3>3. Check the lyrics</h3>
         <p>"At Last" by Etta James is pure devotion. "First Day of My Life" by Bright Eyes is a love story. "I Will Follow You Into the Dark" is a promise. "Better Together" by Jack Johnson is playful. Pick a song whose words you'd still want to read on a card years from now.</p>
-      </article>
-      <article>
         <h3>4. Mind the length</h3>
         <p>2 to 3.5 minutes is the sweet spot. Anything longer and guests get restless watching. If your favorite song runs over 4 minutes, ask your DJ or live musician to fade it at the 2:45 to 3:00 mark. This is standard practice.</p>
-      </article>
-      <article>
         <h3>5. Hear it live, at least once</h3>
         <p>A song played live on violin or piano lands differently than the recording. Many couples book Julie specifically for the first dance for that reason. Listen to a few clips in <a href="/#listen">the music section</a> before deciding.</p>
-      </article>
-      <article>
         <h3>6. Use the quiz</h3>
         <p>The <a href="#top">First Dance Song Finder above</a> asks five questions and returns three picks based on your answers, with a reason for each. It draws from a pool of 35 songs across every major era and genre, from Etta James and Sinatra to Ed Sheeran, Chris Stapleton, and Beyoncé.</p>
-      </article>
     </div>
+  </section>
 
-    <!-- FAQ, mirrors the FAQPage JSON-LD in <head> -->
-    <section class="fdf-guide__faq" aria-labelledby="fdf-faq-heading">
-      <h2 id="fdf-faq-heading" class="fdf-guide__faq-title">First Dance Song FAQ</h2>
-      <details class="fdf-faq-item">
-        <summary>What is a good first dance song for a wedding?</summary>
-        <p>There is no single best first dance song. The right pick depends on your story and the energy you want for the moment. Timeless choices include <strong>"At Last"</strong> by Etta James, <strong>"The Way You Look Tonight"</strong> by Frank Sinatra, and <strong>"Can't Help Falling in Love"</strong> by Elvis Presley. Modern favorites include <strong>"All of Me"</strong> by John Legend, <strong>"Perfect"</strong> by Ed Sheeran, <strong>"Tennessee Whiskey"</strong> by Chris Stapleton, and <strong>"A Thousand Years"</strong> by Christina Perri. Use the quiz above to get three picks for you.</p>
-      </details>
-      <details class="fdf-faq-item">
-        <summary>How do I choose a first dance song?</summary>
-        <p>Start with the vibe: classic, modern, cinematic, playful, or soulful. Then decide the energy level: slow sway, mid-tempo, building, or upbeat. Era and genre preference narrow it further. Finally, listen to what the lyrics say: pure devotion, a love story, a promise, a playful inside joke, or something transcendent. The First Dance Song Finder asks all five of these and recommends three songs that fit.</p>
-      </details>
-      <details class="fdf-faq-item">
-        <summary>How long is a typical first dance song?</summary>
-        <p>Most first dances run 2 to 3.5 minutes. Anything longer can feel awkward because guests are watching the whole time. Many couples ask their DJ or a live musician to fade the song at the 2:30 to 3:00 mark, especially for songs over four minutes.</p>
-      </details>
-      <details class="fdf-faq-item">
-        <summary>Can Julie Schatz play our first dance song live?</summary>
-        <p>Yes. Live violin or piano during a first dance is one of the most-requested moments for Julie's wedding bookings across <a href="/wedding-violinist-nyc/">NYC</a>, <a href="/wedding-violinist-new-jersey/">New Jersey</a>, and <a href="/wedding-violinist-connecticut/">Connecticut</a>. Julie can perform from her <a href="/wedding-ceremony-songs/">existing repertoire of 200+ songs</a>, or learn a custom song with at least 6 weeks of lead time. Featured arrangements where Julie plays the song's vocal melody on violin by memory rather than over the recording are also available. Inquire about your date through the form on this page.</p>
-      </details>
-      <details class="fdf-faq-item">
-        <summary>Is the First Dance Song Finder free?</summary>
-        <p>Yes. The quiz is free, takes about 60 seconds, and returns three song picks with a reason for each. You can also download a printable PDF of your picks to share with your DJ or coordinator. No email required.</p>
-      </details>
-      <details class="fdf-faq-item">
-        <summary>Is there a wedding music quiz I can take to plan my first dance?</summary>
-        <p>Yes. This page is a free 5-question wedding music quiz built specifically for first dance song selection. It asks about the vibe of your love story, the energy you want for the moment, your preferred musical era, your genre lean, and the kind of lyrics that match your relationship. The quiz then returns three personalized first dance song picks with a reason for each. No email required, and you can download a printable PDF of your picks to share with your DJ or wedding coordinator.</p>
-      </details>
+  <section class="mp-row" aria-labelledby="live-h">
+    <h2 id="live-h">Hear Julie at receptions</h2>
+    <div>
+        <p>Two wedding dance floors in New Jersey, and Julie at the piano.</p>
+        <div class="clip-grid">
+        <figure>
+          <video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="/assets/videos/violin-wedding-reception-new-jersey-poster.jpg" aria-label="Julie Schatz playing a lit electric violin on a black and white marble dance floor, wedding guests in evening wear dancing under a crystal chandelier."><source src="/assets/videos/violin-wedding-reception-new-jersey.mp4" type="video/mp4"></video>
+          <figcaption><a href="/videos/violin-wedding-reception-new-jersey/">Electric violin at a New Jersey wedding reception</a></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="/assets/highlights/clips/il-villaggio-poster.jpg" aria-label="Julie Schatz in a black dress plays violin on a dance floor washed in pink and violet light, guests dancing around her."><source src="/assets/highlights/clips/il-villaggio.mp4" type="video/mp4"></video>
+          <figcaption>On the dance floor at Il Villaggio</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="/assets/videos/singing-pianist-holland-tunnel-gallery-poster.jpg" aria-label="Julie Schatz in a red hat singing at a black grand piano in Holland Tunnel Gallery, framed art on the white wall and a chandelier above."><source src="/assets/videos/singing-pianist-holland-tunnel-gallery.mp4" type="video/mp4"></video>
+          <figcaption><a href="/videos/singing-pianist-holland-tunnel-gallery/">Piano and vocals at Holland Tunnel Gallery</a></figcaption>
+        </figure>
+        </div>
+        <div class="mp-actions" style="margin-bottom:0"><a class="mp-button" href="/#inquire">Check your date</a><a class="mp-link" href="/wedding-violinist-pricing/">See wedding prices</a></div>
+    </div>
+  </section>
+
+  <section class="mp-row" aria-labelledby="fdf-faq-heading">
+    <h2 id="fdf-faq-heading">First dance song questions</h2>
+    <div class="mp-faq">
+      <details><summary><h3>What is a good first dance song for a wedding?</h3></summary><p>There is no single best first dance song. The right pick depends on your story and the energy you want for the moment. Timeless choices include <strong>"At Last"</strong> by Etta James, <strong>"The Way You Look Tonight"</strong> by Frank Sinatra, and <strong>"Can't Help Falling in Love"</strong> by Elvis Presley. Modern favorites include <strong>"All of Me"</strong> by John Legend, <strong>"Perfect"</strong> by Ed Sheeran, <strong>"Tennessee Whiskey"</strong> by Chris Stapleton, and <strong>"A Thousand Years"</strong> by Christina Perri. Use the quiz above to get three picks for you.</p></details>
+      <details><summary><h3>How do I choose a first dance song?</h3></summary><p>Start with the vibe: classic, modern, cinematic, playful, or soulful. Then decide the energy level: slow sway, mid-tempo, building, or upbeat. Era and genre preference narrow it further. Finally, listen to what the lyrics say: pure devotion, a love story, a promise, a playful inside joke, or something transcendent. The First Dance Song Finder asks all five of these and recommends three songs that fit.</p></details>
+      <details><summary><h3>How long is a typical first dance song?</h3></summary><p>Most first dances run 2 to 3.5 minutes. Anything longer can feel awkward because guests are watching the whole time. Many couples ask their DJ or a live musician to fade the song at the 2:30 to 3:00 mark, especially for songs over four minutes.</p></details>
+      <details><summary><h3>Can Julie Schatz play our first dance song live?</h3></summary><p>Yes. Live violin or piano during a first dance is one of the most-requested moments for Julie's wedding bookings across <a href="/wedding-violinist-nyc/">NYC</a>, <a href="/wedding-violinist-new-jersey/">New Jersey</a>, and <a href="/wedding-violinist-connecticut/">Connecticut</a>. Julie can perform from her <a href="/wedding-ceremony-songs/">existing repertoire of 200+ songs</a>, or learn a custom song with at least 6 weeks of lead time. Featured arrangements where Julie plays the song's vocal melody on violin by memory rather than over the recording are also available. Inquire about your date through the form on this page.</p></details>
+      <details><summary><h3>Is the First Dance Song Finder free?</h3></summary><p>Yes. The quiz is free, takes about 60 seconds, and returns three song picks with a reason for each. You can also download a printable PDF of your picks to share with your DJ or coordinator. No email required.</p></details>
+      <details><summary><h3>Is there a wedding music quiz I can take to plan my first dance?</h3></summary><p>Yes. This page is a free 5-question wedding music quiz built specifically for first dance song selection. It asks about the vibe of your love story, the energy you want for the moment, your preferred musical era, your genre lean, and the kind of lyrics that match your relationship. The quiz then returns three personalized first dance song picks with a reason for each. No email required, and you can download a printable PDF of your picks to share with your DJ or wedding coordinator.</p></details>
+    </div>
+  </section>
+
+  <section class="mp-row" aria-labelledby="also-h">
+    <h2 id="also-h">Plan the rest of the music</h2>
+    <div class="mp-links">
+      <a href="/wedding-song-finder/"><strong>All wedding song finders</strong><span>A quiz or a list for each big moment of the day.</span></a>
+      <a href="/wedding-ceremony-songs/"><strong>Ceremony repertoire and builder</strong><span>All 255 songs, and a way to put your ceremony in order.</span></a>
+      <a href="/wedding-violinist-pricing/"><strong>Wedding violinist pricing</strong><span>Packages for the ceremony, cocktail hour and full day.</span></a>
+      <a href="/wedding-violinist-faq/"><strong>Questions about booking</strong><span>Retainers, travel, song requests and more.</span></a>
+    </div>
+  </section>
+
+    <section class="mp-related" aria-labelledby="more-h">
+      <h2 id="more-h">More song finders</h2>
+      <div class="mp-related__grid">
+        <a href="/walking-down-the-aisle-song-finder/"><img data-protect src="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp" srcset="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-480.webp 480w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp 640w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-704.webp 704w" sizes="(max-width:760px) 46vw, 280px" alt="Julie Schatz playing solo violin in the foreground as the bride, in a white gown, walks the garden aisle on her partner’s arm toward a white colonnaded terrace at Candlewood Inn in Brookfield, Connecticut" width="480" height="600" loading="lazy" decoding="async"><span>Walking down the aisle</span></a>
+        <a href="/recessional-song-finder/"><img data-protect src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-720.webp 720w" sizes="(max-width:760px) 46vw, 280px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="480" height="600" loading="lazy" decoding="async"><span>The recessional</span></a>
+        <a href="/parent-dance-song-finder/"><img data-protect src="/assets/photos/about/julie-schatz-grand-piano-portrait-640.webp" srcset="/assets/photos/about/julie-schatz-grand-piano-portrait-480.webp 480w, /assets/photos/about/julie-schatz-grand-piano-portrait-640.webp 640w, /assets/photos/about/julie-schatz-grand-piano-portrait-1000.webp 1000w" sizes="(max-width:760px) 46vw, 280px" alt="Julie Schatz in a purple and black dress standing beside a black Hallet, Davis &amp; Co. grand piano, one hand resting on the keys, bare branches and a tall bright window behind her" width="480" height="600" loading="lazy" decoding="async"><span>Parent dances</span></a>
+        <a href="/father-daughter-dance-songs/"><img data-protect src="/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-640.webp" srcset="/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-480.webp 480w, /assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-640.webp 640w, /assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-1000.webp 1000w" sizes="(max-width:760px) 46vw, 280px" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="480" height="600" loading="lazy" decoding="async"><span>Father-daughter dance songs</span></a>
+      </div>
     </section>
-
-    <p class="fdf-guide__related">
-      Planning music for other moments? <a href="/wedding-song-finder/">See all wedding song finders →</a>
-    </p>
-    <p class="fdf-guide__related">
-      Related: <a href="/wedding-ceremony-songs/">Ceremony Repertoire &amp; Builder</a> · <a href="/wedding-violinist-pricing/">Wedding Violinist Pricing</a> · <a href="/wedding-violinist-faq/">All FAQs</a> · <a href="/bookings/">Booking Options</a>
-    </p>
-
-  </div>
-</section>
+</main>
 
 <footer class="site-footer">
   <div class="footer-container">
@@ -2426,6 +1523,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <li><a href="/wedding-ceremony-songs/">Repertoire</a></li>
           <li><a href="/first-dance-song-finder/" aria-current="page">First Dance Song Finder</a></li>
           <li><a href="/#highlights">Performance Highlights</a></li>
+          <li><a href="/videos/">Videos</a></li>
         </ul>
       </div>
       <div class="footer-col" data-footer-holiday>
@@ -2701,12 +1799,14 @@ function showSection(id) {
   } else {
     document.getElementById('intro').style.display = 'none';
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const target = document.getElementById(id);
+  if (id !== 'intro' || window.scrollY > 400) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
 function updateProgress() {
-  const pct = (state.step / state.totalSteps) * 100;
-  document.getElementById('progress').style.width = pct + '%';
+  const pct = ((state.step + 1) / state.totalSteps) * 100;
+  document.getElementById('progress').style.transform = 'scaleX(' + pct / 100 + ')';
+  document.getElementById('progress').style.transformOrigin = 'left';
   document.getElementById('progress-text').textContent =
     'Question ' + (state.step + 1) + ' of ' + state.totalSteps;
 }
@@ -2816,8 +1916,8 @@ function handleAnswer(button) {
 
   // Visual confirmation
   questionEl.querySelectorAll('.option').forEach(o => o.style.borderColor = '');
-  button.style.borderColor = 'var(--violet)';
-  button.style.background = 'rgba(168, 85, 247, 0.12)';
+  questionEl.querySelectorAll('.option').forEach(o => o.style.background = '');
+  button.style.background = 'rgba(212, 184, 114, 0.18)';
 
   // Advance after a short beat
   setTimeout(() => {
@@ -3306,7 +2406,6 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
   <div class="inquiry-modal__panel" role="document">
     <button type="button" class="inquiry-modal__close" data-modal-close aria-label="Close">&times;</button>
     <header class="inquiry-modal__head">
-      <span class="eyebrow" style="color: var(--violet-soft);">Booking inquiry</span>
       <h2 id="inquiryModalTitle">Let's connect about your date.</h2>
       <p>Tell Julie a little about your event. Typical response within 24 hours.</p>
     </header>
@@ -3358,7 +2457,7 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
 
       <label class="inquiry-modal__field inquiry-modal__field--full">
         <span>Tell Julie about your event</span>
-        <textarea name="message" rows="4" placeholder="Venue atmosphere, musical vibe, ceremony vs cocktail vs first dance, any special requests…" required minlength="30" maxlength="3000"></textarea>
+        <textarea name="message" rows="4" placeholder="Venue atmosphere, musical vibe, ceremony vs cocktail vs first dance, any special requests" required minlength="30" maxlength="3000"></textarea>
       </label>
 
       <label class="inquiry-modal__consent">
@@ -3369,7 +2468,7 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
       <p class="inquiry-modal__error" id="inquiryModalError" hidden></p>
 
       <button type="submit" class="btn-primary inquiry-modal__submit" id="inquiryModalSubmit">Send inquiry</button>
-      <p class="inquiry-modal__note">Typically responds within 24 hours · All inquiries confidential</p>
+      <p class="inquiry-modal__note">Typically responds within 24 hours. All inquiries are confidential.</p>
     </form>
   </div>
 </div>
@@ -3389,9 +2488,8 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
       if (!titleEl || !artistEl) return;
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'jsm-save-plan';
+      btn.className = 'btn-secondary jsm-save-plan';
       btn.textContent = 'Save to Music Plan';
-      btn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:8px 12px;margin-left:8px;background:rgba(168,85,247,0.14);border:1px solid rgba(168,85,247,0.35);color:#F4EFE6;border-radius:6px;font-family:Inter,sans-serif;font-size:12px;letter-spacing:0.06em;cursor:pointer;';
       btn.addEventListener('click', function () {
         if (!window.JSMMusicPlan) return;
         window.JSMMusicPlan.save(MOMENT_SLUG, {
@@ -3399,9 +2497,8 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
           artist: artistEl.textContent.trim(),
           inRepertoire: true
         });
-        btn.textContent = 'Saved ✓';
-        btn.style.background = 'rgba(212,184,114,0.2)';
-        btn.style.borderColor = 'rgba(212,184,114,0.5)';
+        btn.textContent = 'Saved to your plan';
+        btn.classList.add('is-saved');
       });
       actions.appendChild(btn);
     });
@@ -3414,5 +2511,7 @@ if (footerYear) footerYear.textContent = new Date().getFullYear();
 })();
 </script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
+<script src="/assets/js/photo-viewer.js" defer></script>
+<script src="/assets/js/clip-player.js" defer></script>
 </body>
 </html>

@@ -57,42 +57,6 @@ const PAGES = {
   },
 };
 
-const CSS = `
-.song-list { max-width: 720px; margin: 80px auto 0; scroll-margin-top: 20px; }
-.song-list > h2 { font-family: var(--serif-display); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.01em; }
-.song-list .list-lede { font-family: var(--serif-body); font-size: 19px; color: var(--ivory-soft); line-height: 1.5; margin: 10px 0 0; }
-.song-list .list-updated { font-family: var(--sans); font-size: 13px; color: var(--ivory-faint); margin: 10px 0 0; }
-.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 22px 0 0; }
-.list-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.list-chip { padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 999px; font-family: var(--sans); font-size: 13px; color: var(--ivory-soft); text-decoration: none; transition: border-color .15s, color .15s; }
-.list-chip:hover, .list-chip:focus-visible { border-color: rgba(212,184,114,0.6); color: var(--ivory); }
-.live-toggle { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 13px; color: var(--ivory-soft); cursor: pointer; padding: 8px 2px; }
-.live-toggle input { accent-color: #d4b872; width: 16px; height: 16px; }
-.song-group { margin-top: 48px; scroll-margin-top: 20px; }
-.song-group h3 { font-family: var(--serif-display); font-weight: 400; font-size: clamp(23px, 3vw, 30px); line-height: 1.2; }
-.song-group .group-intro { font-family: var(--serif-body); font-style: italic; font-size: 18px; color: var(--ivory-soft); margin: 6px 0 16px; line-height: 1.5; }
-.song-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
-.song-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--hairline); }
-.song-row[hidden] { display: none; }
-.song-row .n { font-family: var(--serif-body); font-size: 26px; line-height: 1; color: rgba(212,184,114,0.55); font-variant-numeric: lining-nums tabular-nums; padding-top: 2px; }
-.song-row h4 { font-family: var(--serif-display); font-weight: 400; font-size: 21px; line-height: 1.25; overflow-wrap: break-word; }
-.song-row .by { font-family: var(--serif-body); font-style: italic; font-size: 17px; color: var(--ivory-soft); margin-top: 2px; }
-.song-row .why { font-family: var(--serif-body); font-size: 17px; color: var(--ivory-dim); line-height: 1.5; margin-top: 6px; }
-.song-row .side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 4px; }
-.song-row .live { font-family: var(--sans); font-size: 12px; color: var(--gold); white-space: nowrap; }
-.song-row .arr { font-family: var(--sans); font-size: 12px; color: var(--ivory-faint); white-space: nowrap; }
-.song-row .ask { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--violet-2); text-decoration: none; white-space: nowrap; padding: 6px 0; }
-.song-row .ask:hover, .song-row .ask:focus-visible { color: var(--gold); }
-.song-group .empty-note { font-family: var(--serif-body); font-style: italic; color: var(--ivory-faint); padding: 14px 0; }
-.hero .jump { display: inline-block; margin-top: 16px; font-family: var(--sans); font-size: 14px; color: var(--ivory-soft); text-decoration: none; border-bottom: 1px solid var(--hairline); padding-bottom: 2px; }
-.hero .jump:hover, .hero .jump:focus-visible { color: var(--gold); border-color: var(--gold); }
-@media (max-width: 620px) {
-  .song-row { grid-template-columns: 34px minmax(0, 1fr); }
-  .song-row .n { font-size: 22px; }
-  .song-row .side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 6px; }
-}
-`;
-
 function between(s, a, b, insert, anchorBefore) {
   const i = s.indexOf(a);
   if (i >= 0) { const j = s.indexOf(b, i) + b.length; return s.slice(0, i) + insert + s.slice(j); }
@@ -163,14 +127,18 @@ function build(key) {
   const chips = groups.filter(g => g.songs.length).map(g => `<a class="list-chip" href="#${g.id}">${esc(g.h3.replace(/ recessional songs$/i, ''))}</a>`).join('');
 
   const section = `<!-- SONG-LIST:START (built by scripts/build-finder-lists.js) -->
-  <section class="song-list" id="songs" aria-labelledby="songs-h">
-    <h2 id="songs-h">${esc(fill(p.h2))}</h2>
-    <p class="list-lede">${esc(p.lede)} ${liveCount === N ? 'She plays every one of them live.' : 'Julie plays ' + liveCount + ' of the ' + N + ' live today.'}</p>
-    <p class="list-updated">Updated ${MODIFIED_TEXT}.</p>
-    <div class="list-tools">
-      <nav class="list-chips" aria-label="Jump to a style">${chips}</nav>
-${liveCount === N ? '' : '      <label class="live-toggle"><input type="checkbox" id="onlyLive"> Only songs Julie plays live</label>\n'}    </div>
+  <section class="mp-row sf-songs" id="songs" aria-labelledby="songs-h">
+    <div class="sf-head sf-head--sticky">
+      <h2 id="songs-h">${esc(fill(p.h2))}</h2>
+      <p class="list-lede">${esc(p.lede)} ${liveCount === N ? 'She plays every one of them live.' : 'Julie plays ' + liveCount + ' of the ' + N + ' live today.'}</p>
+      <div class="list-tools">
+        <nav class="list-chips" aria-label="Jump to a style">${chips}</nav>
+${liveCount === N ? '' : '        <label class="live-toggle"><input type="checkbox" id="onlyLive"> Only songs Julie plays live</label>\n'}      </div>
+      <p class="list-updated">Updated ${MODIFIED_TEXT}.</p>
+    </div>
+    <div>
 ${groupsHtml}
+    </div>
   </section>
   <script>
   (function () {
@@ -197,19 +165,12 @@ ${groupsHtml}
   <!-- SONG-LIST:END -->
 
   `;
-  html = between(html, '<!-- SONG-LIST:START', '<!-- SONG-LIST:END -->\n\n  ', section, '<article class="guide">');
+  html = between(html, '<!-- SONG-LIST:START', '<!-- SONG-LIST:END -->\n\n  ', section, '<section class="mp-row guide"');
 
   // Jump link in the hero, right after the sub line.
-  const jump = `<!-- SONG-LIST-JUMP --><a class="jump" href="#songs">${esc(fill(p.jump))}</a><!-- /SONG-LIST-JUMP -->`;
+  const jump = `<!-- SONG-LIST-JUMP --><p class="sf-jump"><a href="#songs">${esc(fill(p.jump))}</a></p><!-- /SONG-LIST-JUMP -->`;
   if (html.includes('<!-- SONG-LIST-JUMP -->')) html = html.replace(/<!-- SONG-LIST-JUMP -->[\s\S]*?<!-- \/SONG-LIST-JUMP -->/, jump);
-  else {
-    const hs = html.indexOf('<header class="hero">');
-    const sub = html.indexOf('</p>', html.indexOf('<p class="sub">', hs)) + 4;
-    html = html.slice(0, sub) + '\n    ' + jump + html.slice(sub);
-  }
-
-  // CSS
-  html = between(html, '/* SONG-LIST:CSS */', '/* /SONG-LIST:CSS */', '/* SONG-LIST:CSS */' + CSS + '/* /SONG-LIST:CSS */\n', '</style>');
+  else throw new Error(key + ': SONG-LIST-JUMP markers missing');
 
   // ItemList JSON-LD (plus FAQPage when the page has none yet)
   const item = s => {
@@ -226,7 +187,7 @@ ${groupsHtml}
   let ld = '<script type="application/ld+json">\n' + JSON.stringify(itemList) + '\n</script>\n';
   const hasFaq = /"@type":\s*"FAQPage"/.test(html.replace(/<!-- SONG-LIST:LD -->[\s\S]*?<!-- \/SONG-LIST:LD -->/, ''));
   if (!hasFaq) {
-    const faqHtml = html.slice(html.indexOf('<section class="faq">'), html.indexOf('</section>', html.indexOf('<section class="faq">')));
+    const faqHtml = html.slice(html.indexOf('<div class="mp-faq">'), html.indexOf('</section>', html.indexOf('<div class="mp-faq">')));
     const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
     const qa = [...faqHtml.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(m => ({ '@type': 'Question', name: strip(m[1]), acceptedAnswer: { '@type': 'Answer', text: strip(m[2]) } }));
     if (qa.length) ld += '<script type="application/ld+json">\n' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa }) + '\n</script>\n';

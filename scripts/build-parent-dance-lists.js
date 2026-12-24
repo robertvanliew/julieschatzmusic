@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
+const L = require('./lib/finder-shell.js');
 const SITE = 'https://julieschatzmusic.com';
 const MODIFIED = '2026-12-17';
 
@@ -24,7 +25,8 @@ const PAGES = {
   'father-daughter': {
     file: 'father-daughter-dance-songs.html',
     slug: 'father-daughter-dance-songs',
-    kicker: 'Father–Daughter Dance',
+    photos: ['steinway-midtown-at-dusk', 'cocktail-hour-terrace-sunset', 'the-grand-before-the-ceremony', 'black-grand-piano-portrait'],
+    clips: ['/assets/videos/violin-wedding-reception-new-jersey.mp4', '/assets/videos/violin-cocktail-hour-vista-sky-lounge.mp4', '/assets/videos/singing-pianist-holland-tunnel-gallery.mp4'],
     title: 'Father-Daughter Dance Songs: {N} Best, Classic to Country',
     h1: 'Father-daughter dance songs.',
     sub: 'The classics, the country tearjerkers, the upbeat ones that turn into a party, and the songs for a dad who is not there. Grouped so you can find your lane fast.',
@@ -98,7 +100,8 @@ const PAGES = {
   'mother-son': {
     file: 'mother-son-dance-songs.html',
     slug: 'mother-son-dance-songs',
-    kicker: 'Mother–Son Dance',
+    photos: ['the-grand-before-the-ceremony', 'steinway-midtown-at-dusk', 'candlewood-inn-ceremony-on-the-lawn', 'il-villaggio-reception-dance-floor'],
+    clips: ['/assets/highlights/clips/il-villaggio.mp4', '/assets/videos/violin-cocktail-hour-westbury-manor.mp4', '/assets/videos/singing-pianist-holland-tunnel-gallery.mp4'],
     title: 'Mother-Son Dance Songs: {N} Best, Classic to Upbeat',
     h1: 'Mother-son dance songs.',
     sub: 'The songs that say thank you, the ones that make her cry, and the upbeat ones that turn the dance into a show. Grouped so you can find your lane fast.',
@@ -187,24 +190,26 @@ function build(key) {
       n++;
       const live = LIVE.has(norm(title));
       return `
-        <li class="song${live ? ' is-live' : ''}" data-live="${live ? 1 : 0}">
-          <span class="song-n" aria-hidden="true">${String(n).padStart(2, '0')}</span>
-          <div class="song-body">
+        <li class="song-row" data-live="${live ? 1 : 0}">
+          <span class="n" aria-hidden="true">${n}</span>
+          <div>
             <h3>${esc(title)}</h3>
-            <p class="song-by">${esc(artist)} · ${year}</p>
-            <p class="song-why">${esc(why)}</p>
+            <p class="by">${esc(artist)}, ${year}</p>
+            <p class="why">${esc(why)}</p>
           </div>
-          <div class="song-side">
-            ${live ? '<span class="badge-live">Julie plays it live</span>' : '<span class="badge-learn">Can be arranged</span>'}
-            <a class="song-ask" href="/#inquire?song=${encodeURIComponent(title)}" data-song="${esc(title)}">Ask for it live <span aria-hidden="true">→</span></a>
+          <div class="side">
+            ${live ? '<span class="live">Julie plays it live</span>' : '<span class="arr">Can be arranged</span>'}
+            <a class="ask" href="/#inquire?song=${encodeURIComponent(title)}" data-song="${esc(title)}">Ask for it live</a>
           </div>
         </li>`;
     }).join('');
     return `
-    <section class="group" id="${s.id}" aria-labelledby="${s.id}-h">
-      <h2 id="${s.id}-h">${esc(s.h2)}</h2>
-      <p class="group-intro">${esc(s.intro)}</p>
-      <ol class="songs" start="${n - s.songs.length + 1}">${rows}
+    <section class="mp-row group" id="${s.id}" aria-labelledby="${s.id}-h">
+      <div class="sf-head">
+        <h2 id="${s.id}-h">${esc(s.h2).replace(/(father-daughter|mother-son)/i, '<span class="nb">$1</span>')}</h2>
+        <p>${esc(s.intro)}</p>
+      </div>
+      <ol class="song-rows" start="${n - s.songs.length + 1}">${rows}
       </ol>
     </section>`;
   }).join('\n');
@@ -226,11 +231,6 @@ function build(key) {
     author: { '@type': 'Person', name: 'Julie Schatz', url: SITE + '/' }, inLanguage: 'en' };
   const ld = o => '<script type="application/ld+json">\n' + JSON.stringify(o) + '\n</script>';
 
-  const tpl = fs.readFileSync(path.join(ROOT, 'parent-dance-song-finder.html'), 'utf8');
-  const nav = tpl.slice(tpl.indexOf('<nav class="site-nav finder-nav"'), tpl.indexOf('</nav>') + 6);
-  const baseCss = tpl.slice(tpl.indexOf('<style>') + 7, tpl.indexOf('.quiz {'));
-  const tailCss = tpl.slice(tpl.indexOf('.guide {'), tpl.indexOf('</style>'));
-
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -249,122 +249,74 @@ function build(key) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/photos/julie-schatz-blacksteinway-nyc.jpg">
 <meta name="twitter:card" content="summary_large_image">
+${L.preload(p.photos)}
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 ${ld(page)}
 ${ld(crumbs)}
 ${ld(itemList)}
 ${ld(faqLd)}
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>${baseCss}
-.hero .meta { margin-top: 18px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-faint); }
-.hero .meta a { color: var(--ivory-soft); text-decoration: none; border-bottom: 1px solid var(--hairline); }
-.hero .brm { display: none; }
-.hero .meta a:hover { color: var(--gold); border-color: var(--gold); }
-.toolbar { position: sticky; top: 0; z-index: 5; margin: 34px -20px 0; padding: 12px 20px; background: rgba(15,10,26,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; gap: 10px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 24px; }
-.chips::-webkit-scrollbar { display: none; }
-.chip { flex: 0 0 auto; padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 999px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em; color: var(--ivory-soft); text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s; }
-.chip:hover, .chip:focus-visible { border-color: rgba(212,184,114,0.6); color: var(--ivory); }
-.live-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 12px; color: var(--ivory-soft); cursor: pointer; padding: 8px 4px; white-space: nowrap; }
-.live-toggle input { accent-color: #d4b872; width: 16px; height: 16px; }
-.group { margin-top: 56px; scroll-margin-top: 70px; }
-.group h2 { font-family: var(--serif-display); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -0.01em; }
-.group-intro { font-family: var(--serif-body); font-style: italic; font-size: 19px; color: var(--ivory-soft); margin: 8px 0 18px; max-width: 620px; line-height: 1.5; }
-.songs { list-style: none; border-top: 1px solid var(--hairline); }
-.song { display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 18px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--hairline); }
-.song[hidden] { display: none; }
-.song-n { font-family: var(--serif-body); font-size: 30px; line-height: 1; color: rgba(212,184,114,0.55); font-variant-numeric: lining-nums tabular-nums; padding-top: 2px; }
-.song h3 { font-family: var(--serif-display); font-weight: 400; font-size: 23px; line-height: 1.2; }
-.song-by { font-family: var(--serif-body); font-style: italic; font-size: 17px; color: var(--ivory-soft); margin-top: 2px; }
-.song-why { font-family: var(--serif-body); font-size: 17px; color: var(--ivory-dim); line-height: 1.5; margin-top: 6px; max-width: 520px; }
-.song-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 4px; }
-.badge-live, .badge-learn { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
-.badge-live { color: var(--gold); }
-.badge-live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 7px; vertical-align: 1px; }
-.badge-learn { color: var(--ivory-faint); }
-.song-ask { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--violet-2); text-decoration: none; white-space: nowrap; padding: 6px 0; }
-.song-ask:hover { color: var(--gold); }
-.live-panel { margin: 64px 0 0; padding: 34px 30px; border: 1px solid rgba(212,184,114,0.35); border-radius: 14px; background: linear-gradient(160deg, rgba(123,44,191,0.16), rgba(15,10,26,0) 70%); display: grid; grid-template-columns: 1fr auto; gap: 18px 30px; align-items: center; }
-.live-panel .k { font-family: var(--sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
-.live-panel h2 { font-family: var(--serif-display); font-size: clamp(24px, 3vw, 32px); line-height: 1.2; margin: 6px 0 8px; }
-.live-panel p { font-family: var(--serif-body); font-size: 18px; color: var(--ivory-dim); line-height: 1.55; }
-.live-panel .actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
-.btn-gold { display: inline-block; text-align: center; padding: 14px 22px; background: var(--gold); color: #1a1226; border-radius: 8px; font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
-.btn-gold:hover { filter: brightness(1.08); }
-.btn-line { display: inline-block; text-align: center; padding: 13px 20px; border: 1px solid var(--hairline); color: var(--ivory); border-radius: 8px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
-.btn-line:hover { border-color: rgba(168,85,247,0.6); }
-.quiz-card { margin-top: 28px; padding: 24px; text-align: center; background: rgba(212,184,114,0.06); border: 1px dashed rgba(212,184,114,0.35); border-radius: 12px; }
-.quiz-card h2 { font-family: var(--serif-display); font-size: 22px; margin-bottom: 6px; }
-.quiz-card p { font-family: var(--serif-body); font-size: 17px; color: var(--ivory-dim); margin-bottom: 14px; }
-.quiz-card a { color: var(--gold); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
-.empty-note { font-family: var(--serif-body); font-style: italic; color: var(--ivory-faint); padding: 14px 0; }
-@media (max-width: 620px) {
-  .hero .meta { line-height: 1.8; }
-  .hero .meta .x { display: none; }
-  .hero .meta a { display: inline-block; margin-top: 6px; }
-  .toolbar { margin: 26px -20px 0; flex-wrap: wrap; }
-  .chips { flex-basis: 100%; }
-  .hero .brm { display: inline; }
-  .song { grid-template-columns: 38px 1fr; }
-  .song-n { font-size: 24px; }
-  .song h3 { font-size: 21px; }
-  .song-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 6px; }
-  .live-panel { grid-template-columns: 1fr; padding: 26px 22px; }
-}
-${tailCss}</style>
+${L.photoLd(p.photos)}
+${L.HEAD}
 <script src="/assets/js/lead-tracking.js" defer></script>
-<link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 </head>
 <body>
-<div class="page">
-  ${nav}
 
-  <header class="hero">
-    <div class="kicker">${esc(p.kicker)}</div>
-    <h1>${esc(p.h1)}</h1>
-    <p class="sub">${esc(p.sub)}</p>
-    <p class="meta">${all.length} songs · ${liveCount} played live by Julie · Updated December 2026<span class="x"> ·</span> <br class="brm"><a href="${p.other.href}">${esc(p.other.label)}</a></p>
-  </header>
+${L.NAV}
 
-  <div class="toolbar">
-    <nav class="chips" aria-label="Jump to a style">${chips}</nav>
-    <label class="live-toggle"><input type="checkbox" id="onlyLive"> Only songs Julie plays live</label>
-  </div>
+<main class="region-main mp sf">
+    <div class="mp-open">
+      <div class="mp-title">
+        ${L.crumbs(esc(p.crumb))}
+        <h1>${esc(p.h1)}</h1>
+      </div>
+      ${L.media(p.photos)}
+      <div class="mp-body">
+        <p class="sf-lede">${esc(p.sub)}</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire" data-cta="list-top">Check your date</a><a class="mp-link" href="/parent-dance-song-finder/">Take the 60-second quiz</a></div>
+        <dl class="mp-facts">
+          <div><dt>Songs</dt><dd>${all.length}, grouped by style</dd></div>
+          <div><dt>Played live</dt><dd>${liveCount} are in Julie's repertoire, and she can arrange the rest</dd></div>
+          <div><dt>Updated</dt><dd>December 2026</dd></div>
+          <div><dt>See also</dt><dd><a href="${p.other.href}">${esc(p.other.label)}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="sf-bar">
+      <nav class="chips" aria-label="Jump to a style">${chips}</nav>
+      <label class="live-toggle"><input type="checkbox" id="onlyLive"> Only songs Julie plays live</label>
+    </div>
 ${sectionsHtml}
 
-  <aside class="live-panel" aria-labelledby="live-h">
-    <div>
-      <div class="k">Make it live</div>
+    <section class="mp-row" aria-labelledby="live-h">
       <h2 id="live-h">Hear your song on violin.</h2>
-      <p>Julie Schatz is a NYC wedding violinist with a ${REP_COUNT}-song repertoire. She can arrange your ${key === 'father-daughter' ? 'father-daughter' : 'mother-son'} dance to end exactly when you want, and play it right there on the dance floor.</p>
-    </div>
-    <div class="actions">
-      <a class="btn-gold" href="/#inquire" data-cta="live-panel">Check your date</a>
-      <a class="btn-line" href="/wedding-violinist-pricing/">See pricing</a>
-    </div>
-  </aside>
+      <div>
+        <p>Julie Schatz is a NYC wedding violinist with a ${REP_COUNT}-song repertoire. She can arrange your ${key === 'father-daughter' ? 'father-daughter' : 'mother-son'} dance to end exactly when you want, and play it right there on the dance floor.</p>
+        ${L.clips(p.clips)}
+        <div class="mp-actions" style="margin-bottom:0"><a class="mp-button" href="/#inquire" data-cta="live-panel">Check your date</a><a class="mp-link" href="/wedding-violinist-pricing/">See wedding prices</a></div>
+      </div>
+    </section>
 
-  <div class="quiz-card">
-    <h2>Still deciding?</h2>
-    <p>Answer five questions about your relationship and tone. Get three picks made for you.</p>
-    <a href="/parent-dance-song-finder/">Take the parent dance quiz →</a>
-  </div>
+    <section class="mp-row" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Still deciding?</h2>
+      <div>
+        <p>Answer five questions about your relationship and tone. Get three picks made for you.</p>
+        <p><a href="/parent-dance-song-finder/">Take the parent dance quiz</a></p>
+      </div>
+    </section>
 
-  <section class="faq">
-    <h2>${key === 'father-daughter' ? 'Father-daughter' : 'Mother-son'} dance FAQ</h2>
-${faq.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
-  </section>
+    <section class="mp-row faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">${key === 'father-daughter' ? 'Father-daughter' : 'Mother-son'} dance questions</h2>
+      <div class="mp-faq">
+${faq.map(([q, a]) => `        <details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n')}
+      </div>
+    </section>
 
-  <footer class="site-footer">
-    <p>${esc(p.crumb)} · <a href="${p.other.href}">${esc(p.other.label)}</a> · <a href="/parent-dance-song-finder/">Parent Dance Quiz</a> · <a href="/wedding-song-finder/">All Song Finders</a> · <a href="/">Julie Schatz Music</a></p>
-    <p>Tel: <a href="tel:+16313659554">631·365·9554</a> &nbsp;·&nbsp; <a href="/#inquire">bookings@julieschatzmusic.com</a></p>
-    <p class="footer-credit">Design, development &amp; SEO by <a href="https://robertvanliew.com" target="_blank" rel="noopener">Robert Van Liew</a></p>
-    <p class="footer-legal">&copy; Julie Schatz Music LLC · All rights reserved</p>
-  </footer>
-</div>
+    ${L.more(p.slug)}
+</main>
+
+${L.FOOTER}
 
 <script>
 (function () {
@@ -372,17 +324,17 @@ ${faq.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p>
   var box = document.getElementById('onlyLive');
   function apply() {
     var on = box.checked;
-    document.querySelectorAll('.song').forEach(function (li) { li.hidden = on && li.getAttribute('data-live') !== '1'; });
+    document.querySelectorAll('.song-row').forEach(function (li) { li.hidden = on && li.getAttribute('data-live') !== '1'; });
     document.querySelectorAll('.group').forEach(function (g) {
-      var shown = g.querySelectorAll('.song:not([hidden])').length;
+      var shown = g.querySelectorAll('.song-row:not([hidden])').length;
       var note = g.querySelector('.empty-note');
-      if (!shown && !note) { note = document.createElement('p'); note.className = 'empty-note'; note.textContent = 'Julie can arrange any song in this group. Ask when you check your date.'; g.appendChild(note); }
+      if (!shown && !note) { note = document.createElement('p'); note.className = 'empty-note'; note.textContent = 'Julie can arrange any song in this group. Ask when you check your date.'; g.querySelector('.song-rows').after(note); }
       if (note) note.hidden = !!shown;
     });
     if (typeof gtag === 'function') gtag('event', 'list_filter', { finder: LIST, live_only: on });
   }
   box.addEventListener('change', apply);
-  document.querySelectorAll('.song-ask').forEach(function (a) {
+  document.querySelectorAll('.song-row .ask').forEach(function (a) {
     a.addEventListener('click', function () {
       if (typeof gtag === 'function') gtag('event', 'song_inquire_click', { finder: LIST, song: a.getAttribute('data-song') });
     });
@@ -394,8 +346,8 @@ ${faq.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p>
   });
 })();
 </script>
-<script src="/assets/js/global-inquire-cta.js" defer></script>
-<script src="/assets/js/nav-dropdown.js" defer></script>
+${L.SCRIPTS}
+${L.DRAWER}
 </body>
 </html>
 `;
