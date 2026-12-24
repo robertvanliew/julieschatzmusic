@@ -170,8 +170,8 @@
     d.innerHTML = '<img class="clip-cinema__glow" alt="" aria-hidden="true"><div class="clip-cinema__stage"></div>' +
       '<aside class="clip-cinema__side" aria-label="About this video"><p class="clip-cinema__count"></p><h2></h2><p class="clip-cinema__desc" id="clipDesc"></p><dl></dl>' +
       '<div class="clip-cinema__row" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="1">Normal</button><button type="button" data-speed="0.75">Slower</button><button type="button" data-speed="0.5">Slow motion</button></div>' +
-      '<div class="clip-cinema__row clip-cinema__do"><button type="button" class="clip-cinema__ask">Ask to use this video</button><button type="button" class="clip-cinema__share">Copy link to this moment</button></div>' +
-      '<p class="clip-cinema__rights">Protected by copyright. Please ask before you download, repost or edit it.</p></aside>';
+      '<div class="clip-cinema__row clip-cinema__do"><button type="button" class="clip-cinema__ask">Ask to use this video</button><button type="button" class="ms-btn" data-share aria-expanded="false">Share</button><button type="button" class="clip-cinema__share">Copy link to this moment</button></div>' +
+      '<p class="clip-cinema__rights">You’re welcome to share the link. The video is protected by copyright, so please ask before you download, repost or edit it.</p></aside>';
     var q = function (s) { return d.querySelector(s); };
     var x = button('clip-cinema__close', 'Close cinema view', svg('close'));
     var a = button('clip-cinema__nav', 'Previous clip', svg('prev')), b = button('clip-cinema__nav', 'Next clip', svg('next'));
@@ -186,6 +186,12 @@
     d.addEventListener('cancel', function (e) { e.preventDefault(); closeCinema(); });
     d.addEventListener('click', function (e) { if (e.target === d || e.target === cinema.stage) closeCinema(); });
     cinema.speeds.forEach(function (s) { s.addEventListener('click', function () { setSpeed(+s.dataset.speed); }); });
+    var shareBtn = q('[data-share]');
+    shareBtn.innerHTML = (window.jsmShareIcon || '') + 'Share';
+    shareBtn.shareInfo = function () {
+      var c = clips[current], f = waves[c.src] || {};
+      return { url: f.page || location.pathname + '#clip-' + (current + 1), title: f.title || c.title, image: c.video.poster, kind: 'video', own: !f.by || f.by === 'Julie Schatz' };
+    };
     cinema.ask.addEventListener('click', function () {
       if (window.jsmMediaRequest) window.jsmMediaRequest(info()); else location.href = '/photo-licensing/#request';
     });
@@ -221,6 +227,7 @@
   window.jsmClipInfo = function () { return current < 0 ? null : info(); };
   function describe() {
     if (current < 0) return;
+    document.dispatchEvent(new Event('jsm:media')); // closes the share choices of the last clip
     var c = clips[current], f = waves[c.src] || {};
     cinema.title.textContent = f.title || c.title;
     cinema.desc.textContent = f.alt || c.name;

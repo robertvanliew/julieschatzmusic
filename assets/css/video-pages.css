@@ -1,0 +1,24 @@
+/* Video pages at /videos/ (built by scripts/build-clip-pages.js) */
+.vid h1 { font-size:clamp(36px,4.6vw,56px) !important; max-width:18ch; text-wrap:balance; }
+main.region-main.vid { max-width:1080px; }
+.vid-layout { display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:56px; align-items:start; margin:16px 0; }
+.vid-layout--wide { grid-template-columns:minmax(0,1fr); gap:32px; }
+.vid .clip-figure { margin:0; min-width:0; }
+.vid .clip-figure video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; background:#0b0714; }
+.vid-layout--wide .clip-figure video { aspect-ratio:16/9; }
+.vid-text > p:first-child { margin-top:0; }
+.vid-facts { margin:28px 0; border-bottom:1px solid var(--hairline); }
+.vid-facts > div { display:grid; grid-template-columns:88px minmax(0,1fr); gap:16px; padding:12px 0; border-top:1px solid var(--hairline); }
+.vid-facts dt { font-family:'Inter',sans-serif; font-size:14px; line-height:1.6; color:#d4b872; }
+.vid-facts dd { margin:0; font-family:'Inter',sans-serif; font-size:16px; line-height:1.5; color:var(--ivory); }
+.vid-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
+.vid-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 20px; margin:20px 0 32px; padding:0; list-style:none; }
+.vid-grid li { margin:0; padding:0; min-width:0; }
+.vid-grid li::before { content:none; }
+.vid-grid a { display:block; color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:16px; font-weight:500; line-height:1.4; }
+.vid-grid img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; margin-bottom:12px; transition:opacity 200ms ease; }
+.vid-grid a:hover img { opacity:.86; }
+.vid-grid a:hover span { text-decoration:underline; text-decoration-color:#d4b872; text-underline-offset:4px; }
+.vid-grid a:focus-visible { outline:2px solid #d4b872; outline-offset:4px; }
+@media (max-width:860px) { .vid-layout { grid-template-columns:minmax(0,1fr); gap:28px; } .vid .clip-figure { width:100%; max-width:440px; margin:0 auto; } .vid-layout--wide .clip-figure { max-width:none; } .vid-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; } }
+@media (prefers-reduced-motion:reduce) { .vid-grid img { transition:none; } }

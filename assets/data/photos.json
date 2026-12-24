@@ -2,7 +2,7 @@
   "name": "Julie Schatz photo archive",
   "url": "https://julieschatzmusic.com/photos/",
   "license": "https://julieschatzmusic.com/photo-licensing/",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "note": "Every photo is protected by copyright. Linking is welcome; any other use needs written permission. See the license URL.",
   "photos": [
     {
@@ -87,7 +87,6 @@
         "https://julieschatzmusic.com/venues/",
         "https://julieschatzmusic.com/wedding-dj-nj/",
         "https://julieschatzmusic.com/wedding-dj-nyc/",
-        "https://julieschatzmusic.com/wedding-pianist-nj-nyc/",
         "https://julieschatzmusic.com/wedding-violinist-capitale/",
         "https://julieschatzmusic.com/wedding-violinist-gotham-hall/"
       ]
@@ -182,9 +181,15 @@
       "width": 720,
       "height": 1280,
       "usedOn": [
+        "https://julieschatzmusic.com/father-daughter-dance-songs/",
+        "https://julieschatzmusic.com/first-dance-song-finder/",
         "https://julieschatzmusic.com/il-villaggio-nj/",
+        "https://julieschatzmusic.com/mother-son-dance-songs/",
         "https://julieschatzmusic.com/palace-at-somerset-nj/",
+        "https://julieschatzmusic.com/parent-dance-song-finder/",
         "https://julieschatzmusic.com/venues/",
+        "https://julieschatzmusic.com/walking-down-the-aisle-song-finder/",
+        "https://julieschatzmusic.com/wedding-song-finder/",
         "https://julieschatzmusic.com/wedding-violinist-central-nj-shore/",
         "https://julieschatzmusic.com/wedding-violinist-new-jersey/",
         "https://julieschatzmusic.com/wedding-violinist-northern-nj/",
@@ -219,6 +224,8 @@
       "usedOn": [
         "https://julieschatzmusic.com/il-villaggio-nj/",
         "https://julieschatzmusic.com/palace-at-somerset-nj/",
+        "https://julieschatzmusic.com/recessional-song-finder/",
+        "https://julieschatzmusic.com/walking-down-the-aisle-song-finder/",
         "https://julieschatzmusic.com/wedding-violinist-central-nj-shore/",
         "https://julieschatzmusic.com/wedding-violinist-new-jersey/",
         "https://julieschatzmusic.com/wedding-violinist-northern-nj/",
@@ -251,12 +258,15 @@
       "height": 1280,
       "usedOn": [
         "https://julieschatzmusic.com/electric-violinist-nyc/",
+        "https://julieschatzmusic.com/first-dance-song-finder/",
         "https://julieschatzmusic.com/il-villaggio-nj/",
+        "https://julieschatzmusic.com/mother-son-dance-songs/",
         "https://julieschatzmusic.com/palace-at-somerset-nj/",
         "https://julieschatzmusic.com/venues/",
         "https://julieschatzmusic.com/webster-hall-nyc/",
         "https://julieschatzmusic.com/wedding-dj-nj/",
         "https://julieschatzmusic.com/wedding-dj-nyc/",
+        "https://julieschatzmusic.com/wedding-song-finder/",
         "https://julieschatzmusic.com/wedding-violinist-new-jersey/",
         "https://julieschatzmusic.com/wedding-violinist-northern-nj/",
         "https://julieschatzmusic.com/weddings/"
@@ -288,7 +298,10 @@
       "usedOn": [
         "https://julieschatzmusic.com/electric-violinist-nyc/",
         "https://julieschatzmusic.com/jazz-violinist-nyc-long-island/",
+        "https://julieschatzmusic.com/mother-son-dance-songs/",
+        "https://julieschatzmusic.com/recessional-song-finder/",
         "https://julieschatzmusic.com/venues/",
+        "https://julieschatzmusic.com/wedding-song-finder/",
         "https://julieschatzmusic.com/wedding-violinist-connecticut/",
         "https://julieschatzmusic.com/wedding-violinist-hudson-valley/",
         "https://julieschatzmusic.com/weddings/"
@@ -318,6 +331,7 @@
       "width": 720,
       "height": 1280,
       "usedOn": [
+        "https://julieschatzmusic.com/walking-down-the-aisle-song-finder/",
         "https://julieschatzmusic.com/wedding-violinist-connecticut/"
       ]
     },
@@ -444,6 +458,8 @@
       "height": 880,
       "usedOn": [
         "https://julieschatzmusic.com/crescent-beach-club-bayville-ny/",
+        "https://julieschatzmusic.com/recessional-song-finder/",
+        "https://julieschatzmusic.com/walking-down-the-aisle-song-finder/",
         "https://julieschatzmusic.com/wedding-violinist-connecticut/",
         "https://julieschatzmusic.com/wedding-violinist-long-island/",
         "https://julieschatzmusic.com/wedding-violinist-oheka-castle/",
@@ -474,10 +490,14 @@
       "usedOn": [
         "https://julieschatzmusic.com/620-loft-and-garden-nyc/",
         "https://julieschatzmusic.com/crescent-beach-club-bayville-ny/",
+        "https://julieschatzmusic.com/father-daughter-dance-songs/",
+        "https://julieschatzmusic.com/first-dance-song-finder/",
         "https://julieschatzmusic.com/hamptons-yacht-events/",
         "https://julieschatzmusic.com/jazz-violinist-nyc-long-island/",
         "https://julieschatzmusic.com/mandarin-oriental-nyc/",
         "https://julieschatzmusic.com/metropolitan-club-nyc/",
+        "https://julieschatzmusic.com/parent-dance-song-finder/",
+        "https://julieschatzmusic.com/recessional-song-finder/",
         "https://julieschatzmusic.com/wedding-dj-nj/",
         "https://julieschatzmusic.com/wedding-dj-nyc/",
         "https://julieschatzmusic.com/wedding-pianist-nj-nyc/",
@@ -554,6 +574,7 @@
         "https://julieschatzmusic.com/620-loft-and-garden-nyc/",
         "https://julieschatzmusic.com/corporate-events/client-dinners/",
         "https://julieschatzmusic.com/corporate-events/holiday-parties/",
+        "https://julieschatzmusic.com/father-daughter-dance-songs/",
         "https://julieschatzmusic.com/female-dj-nyc/",
         "https://julieschatzmusic.com/hip-hop-violin-dj-nyc/",
         "https://julieschatzmusic.com/il-villaggio-nj/",
@@ -561,9 +582,11 @@
         "https://julieschatzmusic.com/mandarin-oriental-nyc/",
         "https://julieschatzmusic.com/metropolitan-club-nyc/",
         "https://julieschatzmusic.com/moma-nyc/",
+        "https://julieschatzmusic.com/mother-son-dance-songs/",
         "https://julieschatzmusic.com/moxy-hotel-nyc/",
         "https://julieschatzmusic.com/new-years-eve-violinist-nyc/",
         "https://julieschatzmusic.com/palace-at-somerset-nj/",
+        "https://julieschatzmusic.com/parent-dance-song-finder/",
         "https://julieschatzmusic.com/private-events/",
         "https://julieschatzmusic.com/private-events/holiday-parties/",
         "https://julieschatzmusic.com/sony-hall-nyc/",
@@ -667,6 +690,33 @@
         "https://julieschatzmusic.com/wedding-violinist-oheka-castle/",
         "https://julieschatzmusic.com/wedding-violinist-tappan-hill-mansion/",
         "https://julieschatzmusic.com/wedding-violinist-the-wythe-hotel/"
+      ]
+    },
+    {
+      "url": "https://julieschatzmusic.com/photos/black-grand-piano-portrait/",
+      "title": "At a black grand piano",
+      "description": "Julie Schatz in a purple and black dress standing beside a black Hallet, Davis & Co. grand piano, one hand resting on the keys, bare branches and a tall bright window behind her",
+      "event": "Portraits",
+      "type": "Portrait",
+      "placeWikidata": [],
+      "people": [
+        "https://julieschatzmusic.com/#julie"
+      ],
+      "photographer": "Julie Schatz",
+      "copyright": "© Julie Schatz. All rights reserved.",
+      "license": "https://julieschatzmusic.com/photo-licensing/",
+      "image": "https://julieschatzmusic.com/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp",
+      "files": [
+        "/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp"
+      ],
+      "width": 2400,
+      "height": 1800,
+      "usedOn": [
+        "https://julieschatzmusic.com/father-daughter-dance-songs/",
+        "https://julieschatzmusic.com/first-dance-song-finder/",
+        "https://julieschatzmusic.com/parent-dance-song-finder/",
+        "https://julieschatzmusic.com/wedding-pianist-nj-nyc/",
+        "https://julieschatzmusic.com/wedding-song-finder/"
       ]
     }
   ]

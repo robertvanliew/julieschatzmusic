@@ -50,6 +50,14 @@
     document.head.appendChild(askScript);
   }
 
+  // Share button in the photo and video info panels (assets/js/media-share.js).
+  if (!document.querySelector('script[src*="media-share.js"]')) {
+    var shareScript = document.createElement('script');
+    shareScript.src = '/assets/js/media-share.js';
+    shareScript.defer = true;
+    document.head.appendChild(shareScript);
+  }
+
   // Holiday confetti and greeting, once per visit, through January 10, 2027
   // (assets/js/holiday-confetti.js). Safe to delete after that.
   if (new Date() < new Date(2027, 0, 11) && !document.querySelector('script[src*="holiday-confetti.js"]')) {

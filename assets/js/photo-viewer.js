@@ -2,7 +2,8 @@
    - Any <figure class="pv-figure"> with a .pv-open button opens a full-screen viewer.
    - Figures with the same data-pv-group page through together (arrows, keys, swipe).
    - The info panel reads like a museum label: title, description, place, date,
-     credit, copyright, license, with "Request a license" and "Copy credit line".
+     credit, copyright, license, with "Request a license", "Share" (media-share.js)
+     and "Copy credit line".
    - A figure with data-pv-courtesy="Owner" is someone else's photo shown with
      permission: the panel shows "Courtesy of Owner" and no copyright, license or
      licensing offer.
@@ -13,7 +14,7 @@
   'use strict';
   var LICENSE_PAGE = '/photo-licensing/';
   var figures = [];
-  var dialog, imgEl, titleEl, descEl, factsEl, countEl, prevBtn, nextBtn, infoBtn, licenseLink, copyBtn, copyNote;
+  var dialog, imgEl, titleEl, descEl, factsEl, countEl, prevBtn, nextBtn, infoBtn, licenseLink, copyBtn, shareBtn, copyNote;
   var group = [], index = 0, opener = null, toastTimer = 0;
 
   function el(tag, attrs, html) {
@@ -50,7 +51,9 @@
     var actions = el('div', { 'class': 'pv-actions' });
     licenseLink = el('a', { 'class': 'pv-license', href: LICENSE_PAGE + '#request' }, 'Request a license');
     copyBtn = el('button', { type: 'button', 'class': 'pv-btn' }, 'Copy credit line');
-    actions.append(licenseLink, copyBtn);
+    shareBtn = el('button', { type: 'button', 'class': 'ms-btn', 'data-share': '', 'aria-expanded': 'false' }, (window.jsmShareIcon || '') + 'Share');
+    shareBtn.shareInfo = function () { var p = data(group[index]); return { url: p.page, title: p.title + (p.credit === 'Julie Schatz' ? ' | Julie Schatz' : ' | Photo: ' + p.credit), image: p.full, kind: 'photo', own: p.credit === 'Julie Schatz' }; };
+    actions.append(licenseLink, shareBtn, copyBtn);
     copyNote = el('p', { 'class': 'pv-note' });
     info.append(titleEl, descEl, factsEl, actions, copyNote);
 
@@ -139,6 +142,8 @@
         row('Record', p.record ? 'This photo\u2019s page in the archive' : '', p.record));
     licenseLink.href = p.acquire;
     licenseLink.hidden = !!p.courtesy;
+    shareBtn.hidden = !!p.courtesy; // someone else's photo: not ours to pass around
+    document.dispatchEvent(new Event('jsm:media'));
     if (p.courtesy) dialog.setAttribute("data-pv-courtesy", p.courtesy); else dialog.removeAttribute("data-pv-courtesy");
     copyNote.textContent = p.courtesy
       ? 'Shown here with permission from ' + p.courtesy + '. This photo is not offered for licensing.'

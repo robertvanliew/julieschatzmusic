@@ -86,7 +86,7 @@ const GROUPS = [
     text: 'Violin for a birthday party on a monogrammed dance floor.',
     href: '/private-events/', cta: 'Private events' },
   { id: 'portraits', title: 'Portraits', meta: 'New York City',
-    text: 'Julie at the Steinway and on electric violin.',
+    text: 'Julie at the piano and on electric violin.',
     href: '/#about', cta: 'About Julie' },
 ];
 
@@ -111,6 +111,7 @@ const PHOTOS = [
   { slug: 'steinway-midtown-at-dusk', group: 'portraits', files: ['/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp', '/assets/photos/julie-schatz-blacksteinway-nyc.webp'] },
   { slug: 'electric-violin-new-york-loft', group: 'portraits', files: ['/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp', '/assets/photos/julie-schatz-event-719.webp'] },
   { slug: 'white-steinway-grand', group: 'portraits', files: ['/assets/photos/julie-schatz-steinway-2026.webp'] },
+  { slug: 'black-grand-piano-portrait', group: 'portraits', files: ['/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp'], modified: '2026-12-24' },
 ];
 
 /* ── Read the figures ─────────────────────────────────────── */
@@ -298,7 +299,7 @@ function page({ title, desc, url, image, imageAlt, ldBlocks, main }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${image}">
+<meta property="og:image" content="${image}">${/-share\.jpg$/.test(image) ? '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' : ''}
 <meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta property="og:site_name" content="Julie Schatz Music">
 <meta name="twitter:card" content="summary_large_image">
@@ -412,6 +413,7 @@ ${facts.map(([k, v]) => `          <dt>${k}</dt><dd>${v}</dd>`).join('\n')}
         <div class="pr-actions">
           <a class="cta-primary" href="/#inquire">Check your date</a>
           <a class="pr-line" href="${r.acquire}">Request a license</a>
+          <button type="button" class="ms-btn" data-share data-share-kind="photo" data-share-url="${r.url.replace(SITE, '')}" data-share-title="${esc(r.title)} | ${r.credit === 'Julie Schatz' ? 'Julie Schatz' : `Photo: ${esc(r.credit)}`}" data-share-image="${r.full}"${r.credit === 'Julie Schatz' ? '' : ' data-share-own="false"'} aria-expanded="false" hidden>Share</button>
         </div>
 ${g.photos.length > 1 ? `        <nav class="pr-step" aria-label="More photos from this event">
           <a href="/photos/${prev.slug}/" rel="prev">Previous: ${esc(clip(prev.title, 34))}</a>
@@ -449,7 +451,7 @@ ${others.map(o => `        <li><a href="/photos/${o.photos[0].slug}/"><img src="
       ] },
     ];
     write(`photos/${r.slug}/index.html`, page({
-      title: `${r.title} | Julie Schatz`, desc, url: r.url, image: ogImage(r), imageAlt: r.alt, ldBlocks: blocks, main,
+      title: `${r.title} | Julie Schatz`, desc, url: r.url, image: `${SITE}/assets/photos/share/${r.slug}-share.jpg`, imageAlt: r.alt, ldBlocks: blocks, main,
     }));
   });
 }

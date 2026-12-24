@@ -118,10 +118,16 @@
   panel.innerHTML = '<h2 class="pv-title ht-info-title"></h2><p class="pv-desc" id="htDesc"></p><dl class="pv-facts"></dl>' +
     '<div class="ht-speed" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="1">Normal</button><button type="button" data-speed="0.75">Slower</button><button type="button" data-speed="0.5">Slow motion</button></div>' +
     '<div class="pv-actions"><a class="pv-license" href="/photo-licensing/#request">Ask to use this video</a>' +
+    '<button type="button" class="ms-btn" data-share aria-expanded="false">Share</button>' +
     '<button type="button" class="pv-btn ht-copy">Copy credit line</button></div>' +
     '<p class="pv-note">Press and editorial use needs written permission and this credit line.</p>';
   var pTitle = panel.querySelector('.ht-info-title'), pDesc = panel.querySelector('#htDesc'),
     pFacts = panel.querySelector('.pv-facts'), pLicense = panel.querySelector('.pv-license'), pCopy = panel.querySelector('.ht-copy');
+  var shareBtn = panel.querySelector('[data-share]');
+  shareBtn.shareInfo = function () {
+    var c = clips[index], f = waves[c.mp4] || {};
+    return { url: f.page || '/#highlights', title: c.title, image: c.poster, kind: 'video', own: c.credit === 'Julie Schatz' };
+  };
   var speedRow = panel.querySelector('.ht-speed'), speeds = speedRow.querySelectorAll('button'), speed = 1;
   function setSpeed(v) {
     speed = v;
@@ -160,6 +166,8 @@
   }
   function paintInfo(c) {
     var f = waves[c.mp4] || {};
+    document.dispatchEvent(new Event('jsm:media'));
+    shareBtn.innerHTML = (window.jsmShareIcon || '') + 'Share';
     pTitle.textContent = c.title;
     pDesc.textContent = c.desc;
     pFacts.innerHTML = row('Who', f.who) + row('What', f.what || c.type) + row('When', f.when || fmtDate(c.date)) + row('Where', f.where || c.place) + row('Length', f.d && clock(f.d)) +
