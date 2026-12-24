@@ -217,3 +217,8 @@ main.region-main.mp .corp-form-note { font-style:normal; }
 @view-transition { navigation:auto; }
 .mp-media > .pv-figure:first-child img, .mp-media > .mp-film:first-child video { view-transition-name:page-photo; }
 ::view-transition-group(page-photo) { animation-duration:420ms; animation-timing-function:cubic-bezier(0.22,1,0.36,1); }
+
+/* One photo on its own fills the column instead of a third of it */
+.mp-row .pv-grid--feature { grid-template-columns:minmax(0,640px); }
+main.region-main.mp .video-caption strong { display:block; margin-bottom:2px; font-size:17px; font-weight:500; color:var(--mp-white); }
+@media (max-width:760px) { .mp-row .pv-grid--feature { grid-template-columns:minmax(0,1fr); } }
