@@ -29,6 +29,7 @@
 const crypto = require('crypto');
 const build = require('../lib/admin-build.js');
 const indexnow = require('../lib/indexnow.js');
+const guard = require('../lib/form-guard.js');
 
 const REPO = process.env.GITHUB_REPO || 'robertvanliew/julieschatzmusic';
 const BRANCH = process.env.GITHUB_BRANCH || 'main';
@@ -231,6 +232,13 @@ module.exports = async (req, res) => {
   const action = String(body.action || '');
 
   if (action === 'login') {
+    // 10 tries in 15 minutes from one visitor. In memory, so a brake on guessing;
+    // the long password is the wall.
+    const who = guard.visitor(req);
+    if (guard.overLimit('admin:' + (who.ip || 'unknown'), 10, 15 * 60 * 1000)) {
+      guard.logBlocked('admin', who, ['over 10 sign-in tries in 15 min'], 'login');
+      return res.status(429).json({ error: 'Too many tries. Wait 15 minutes, then try again.' });
+    }
     if (!safeEqual(crypto.createHash('sha256').update(String(body.password || '')).digest('hex'),
                    crypto.createHash('sha256').update(process.env.ADMIN_PASSWORD).digest('hex'))) {
       await wait(900); // slows password guessing

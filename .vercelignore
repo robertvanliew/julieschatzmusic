@@ -1,3 +1,7 @@
 # Admin data (events, posts and drafts). Read from the repo by /api/admin,
 # never served as a public file.
 /data/
+# Internal notes, build scripts and tool settings: never served.
+/*.md
+/scripts/
+/.impeccable/

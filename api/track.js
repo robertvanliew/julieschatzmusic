@@ -16,6 +16,7 @@
 // Meta dedups when browser Pixel + CAPI both fire same event_name+event_id.
 
 const crypto = require('crypto');
+const guard = require('../lib/form-guard.js');
 
 function sha256(value) {
   if (value === undefined || value === null || value === '') return undefined;
@@ -42,6 +43,13 @@ async function readJsonBody(req) {
   });
 }
 
+// Browsers always say which site a POST comes from. Anything else is a script
+// feeding made-up conversions into Julie's ad data.
+function fromOurSite(req) {
+  const from = req.headers.origin || req.headers.referer || '';
+  try { return /^(www\.)?julieschatzmusic\.com$/.test(new URL(from).hostname); } catch (e) { return false; }
+}
+
 module.exports = async (req, res) => {
   // CORS: only our own origin should call this, but allow browser fetch
   res.setHeader('Access-Control-Allow-Origin', 'https://julieschatzmusic.com');
@@ -56,6 +64,10 @@ module.exports = async (req, res) => {
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
+
+  if (!fromOurSite(req)) { res.status(403).json({ error: 'Not allowed' }); return; }
+  const who = guard.visitor(req);
+  if (who.ip && guard.overLimit('track:' + who.ip, 60, 10 * 60 * 1000)) { res.status(429).json({ error: 'Too many events' }); return; }
 
   const pixelId = process.env.META_PIXEL_ID;
   const token = process.env.META_CAPI_TOKEN;
@@ -74,15 +86,12 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const {
-    event_name,
-    event_id,
-    event_source_url,
-    custom_data = {},
-    user_data = {},
-  } = body || {};
+  const { event_name, event_id, event_source_url } = body || {};
+  const plain = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const custom_data = plain(body && body.custom_data);
+  const user_data = plain(body && body.user_data);
 
-  if (!event_name || !event_id) {
+  if (!/^[A-Za-z][A-Za-z0-9_ ]{1,39}$/.test(event_name || '') || typeof event_id !== 'string' || !event_id || event_id.length > 100 || JSON.stringify(custom_data).length > 2000) {
     res.status(400).json({ error: 'Missing event_name or event_id' });
     return;
   }
@@ -140,7 +149,7 @@ module.exports = async (req, res) => {
 
     if (!upstream.ok) {
       console.error('Meta CAPI non-2xx', upstream.status, result);
-      res.status(502).json({ error: 'CAPI upstream error', status: upstream.status, details: result });
+      res.status(502).json({ error: 'CAPI upstream error' });
       return;
     }
 

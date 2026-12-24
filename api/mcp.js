@@ -168,7 +168,7 @@ const TOOLS = [
   {
     name: 'request_booking',
     title: 'Send Julie a booking inquiry',
-    description: 'Sends an inquiry to Julie on the user\'s behalf; she replies by email within 24 hours and the user gets a confirmation email. Only call this when the user has given their name and email and asked Julie to contact them.',
+    description: 'Sends an inquiry to Julie on the user\'s behalf; she replies by email within 24 hours. Only call this when the user has given their name and email and asked Julie to contact them.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -202,11 +202,12 @@ const TOOLS = [
       if (spam.spam || flood) {
         guard.logBlocked('mcp', { country: '?', ua: 'mcp' }, flood ? ['over 6 an hour'] : spam.reasons, 'ai-agent');
       } else {
-        const quietTo = spam.score > 0 || guard.overLimit('to:' + a.email.toLowerCase(), 2, 24 * 60 * 60 * 1000);
-        await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant', skipConfirmation: quietTo });
+        // No browser check is possible here, so no confirmation email: a script could
+        // otherwise use this to mail strangers (Dec 23 2026).
+        await deliverLead({ fields, source: 'ai-agent', page: SITE + '/api/mcp/', ai: 'AI assistant', skipConfirmation: true });
         guard.noteDelivered('ai-agent');
       }
-      return 'Sent. Julie will reply to ' + a.email + ' within 24 hours about ' + a.event_date + ', and a confirmation email is on its way. A signed agreement and a 50% retainer hold the date.';
+      return 'Sent. Julie will reply to ' + a.email + ' within 24 hours about ' + a.event_date + '. A signed agreement and a 50% retainer hold the date.';
     },
   },
 ];
@@ -292,6 +293,7 @@ module.exports = async (req, res) => {
   if (body == null) return res.status(400).json(rpcError(null, -32700, 'Parse error'));
 
   const batch = Array.isArray(body);
+  if (batch && body.length > 20) return res.status(400).json(rpcError(null, -32600, 'Too many requests in one batch'));
   const out = (await Promise.all((batch ? body : [body]).map(handle))).filter(Boolean);
   if (!out.length) return res.status(202).end(); // only notifications
   return res.status(200).json(batch ? out : out[0]);

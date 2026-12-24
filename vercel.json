@@ -89,6 +89,23 @@
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
       "source": "/blog/feed.xml",
       "headers": [
         {
@@ -103,6 +120,7 @@
     }
   ],
   "redirects": [
+    { "source": "/lib/(.*)", "destination": "/", "permanent": false },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/beats/PK6Cm", "destination": "/sample-pack/all-9-packs-bundle/", "permanent": true },
     { "source": "/beats/PK6Cm/", "destination": "/sample-pack/all-9-packs-bundle/", "permanent": true },
