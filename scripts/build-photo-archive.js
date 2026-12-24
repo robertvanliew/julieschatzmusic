@@ -449,7 +449,7 @@ ${others.map(o => `        <li><a href="/photos/${o.photos[0].slug}/"><img src="
       ] },
     ];
     write(`photos/${r.slug}/index.html`, page({
-      title: `${r.title} | Photo Archive | Julie Schatz`, desc, url: r.url, image: ogImage(r), imageAlt: r.alt, ldBlocks: blocks, main,
+      title: `${r.title} | Julie Schatz`, desc, url: r.url, image: ogImage(r), imageAlt: r.alt, ldBlocks: blocks, main,
     }));
   });
 }
