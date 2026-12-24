@@ -100,7 +100,6 @@ const PHOTOS = [
   { slug: 'the-grand-before-the-ceremony', group: 'the-grand', date: '2026-11-08', files: ['/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp'], modified: '2026-12-23' },
   { slug: 'the-grand-ceremony-from-the-violin', group: 'the-grand', date: '2026-11-08', files: ['/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp'], modified: '2026-12-23' },
   { slug: 'il-villaggio-reception-dance-floor', group: 'il-villaggio', files: ['/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp'] },
-  { slug: 'candlewood-inn-ceremony-on-the-lawn', group: 'candlewood-inn', files: ['/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp'] },
   { slug: 'candlewood-inn-guests-arriving', group: 'candlewood-inn', files: ['/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp'] },
   { slug: 'sag-harbor-sunset-on-deck', group: 'sag-harbor', files: ['/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp'] },
   { slug: 'sag-harbor-evening-yacht-party', group: 'sag-harbor', files: ['/assets/photos/private/sag-harbor-yacht-club-evening-yacht-party-violin-full.webp'] },
@@ -131,6 +130,8 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const byFile = new Map();
 for (const p of PHOTOS) for (const f of p.files) byFile.set(f, p);
 const pages = htmlFiles(ROOT);
+// Some files answer at another address (vercel.json), such as bookings/duo.html.
+const ADDRESS = new Map((JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).rewrites || []).map(r => [r.destination, r.source]));
 const seen = new Map(); // slug -> facts
 const unknown = new Set();
 for (const file of pages) {
@@ -144,7 +145,7 @@ for (const file of pages) {
     const img = m[3].match(/<img[^>]*>/)?.[0] || '';
     const alt = unent(img.match(/alt="([^"]*)"/)?.[1]);
     if (!seen.has(p.slug)) seen.set(p.slug, { ...a, alt, usedOn: new Set() });
-    seen.get(p.slug).usedOn.add('/' + path.relative(ROOT, file).split(path.sep).join('/').replace(/index\.html$/, '').replace(/\.html$/, '/'));
+    seen.get(p.slug).usedOn.add(ADDRESS.get('/' + path.relative(ROOT, file).split(path.sep).join('/')) || '/' + path.relative(ROOT, file).split(path.sep).join('/').replace(/index\.html$/, '').replace(/\.html$/, '/'));
   }
 }
 if (unknown.size) { console.error('Photos in the viewer with no archive entry (add them to PHOTOS):\n  ' + [...unknown].join('\n  ')); process.exit(1); }
@@ -320,14 +321,16 @@ ${main}
 }
 const clip = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 const ogImage = (r) => `${SITE}${r.jpg || r.large}`;
-const tile = (r, current) => `<li><a class="pa-tile" href="/photos/${r.slug}/"${current ? ' aria-current="page"' : ''}><img src="${r.thumb}" alt="${esc(r.alt)}" width="480" height="600" loading="lazy" decoding="async"><span>${esc(r.title)}</span></a></li>`;
+const pvAttrs = (r, group) => `data-pv-group="${group}" data-pv-full="${r.full}" data-pv-w="${r.w}" data-pv-h="${r.h}" data-pv-title="${esc(r.title)}"${r.type ? ` data-pv-type="${esc(r.type)}"` : ''}${r.place ? ` data-pv-place="${esc(r.place)}"` : ''}${r.date ? ` data-pv-date="${r.date}"` : ''} data-pv-credit="${esc(r.credit)}" data-pv-rights="${esc(r.rights)}" data-pv-license="${r.license}" data-pv-acquire="${r.acquire}" data-pv-page="${r.url}"`;
+// A tile is a plain link to the photo's page; photo-viewer.js opens it in the pop-out.
+const tile = (r, current) => `<li><a class="pa-tile" href="/photos/${r.slug}/" ${pvAttrs(r, 'archive')}${current ? ' aria-current="page"' : ''}><img src="${r.thumb}" alt="${esc(r.alt)}" width="480" height="600" loading="lazy" decoding="async"><span>${esc(r.title)}</span></a></li>`;
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 /* ── The archive ──────────────────────────────────────────── */
 const archiveDesc = `${records.length} photos of Julie Schatz on violin and piano at The Met, weddings, yacht parties and corporate events, each with its place, date, photographer and license.`;
 const archiveMain = `    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Photo archive</span></nav>
     <h1>Photo archive</h1>
-    <p class="pa-intro">Julie at weddings, parties and corporate events. Every photo has its own page with the place, the date, the photographer, who holds the copyright and how to credit it. Select a photo to open its record.</p>
+    <p class="pa-intro">Julie at weddings, parties and corporate events. Every photo has its own page with the place, the date, the photographer, who holds the copyright and how to credit it. Select a photo to see it large, zoom in and read its details.</p>
     <dl class="pa-stats">
       <div><dt>Photos</dt><dd>${records.length}</dd></div>
       <div><dt>Events and sets</dt><dd>${groups.length}</dd></div>
@@ -396,7 +399,7 @@ for (const g of groups) {
       ['License', `<a href="${r.license}">Rights managed, permission required</a>`],
       ['Size', `${r.w} × ${r.h} pixels`],
     ].filter(([, v]) => v);
-    const figAttrs = `data-pv-group="record" data-pv-full="${r.full}" data-pv-w="${r.w}" data-pv-h="${r.h}" data-pv-title="${esc(r.title)}"${r.type ? ` data-pv-type="${esc(r.type)}"` : ''}${r.place ? ` data-pv-place="${esc(r.place)}"` : ''}${r.date ? ` data-pv-date="${r.date}"` : ''} data-pv-credit="${esc(r.credit)}" data-pv-rights="${esc(r.rights)}" data-pv-license="${r.license}" data-pv-acquire="${r.acquire}" data-pv-page="${r.url}"`;
+    const figAttrs = pvAttrs(r, 'record');
     const main = `    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/photos/">Photo archive</a><span aria-hidden="true">/</span><a href="/photos/#${g.id}">${esc(g.title)}</a></nav>
     <article class="pr-sheet">
       <figure class="pv-figure" ${figAttrs}>

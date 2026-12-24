@@ -6,6 +6,13 @@
   if (window.__jsmNavDropdown) return;
   window.__jsmNavDropdown = true;
   function init() {
+    // Gold label on the menu item for the page, or section, being viewed.
+    document.querySelectorAll('.nav-links > li > a[href^="/"]').forEach(function (a) {
+      var to = a.getAttribute('href');
+      if (to.length < 2 || to.indexOf('#') > -1) return;
+      if (location.pathname === to) a.setAttribute('aria-current', 'page');
+      else if (location.pathname.indexOf(to) === 0) a.classList.add('is-current');
+    });
     var items = document.querySelectorAll('.nav-item-has-dropdown');
     if (!items.length) return;
     function closeAll() {

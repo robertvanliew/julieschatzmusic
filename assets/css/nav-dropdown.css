@@ -177,6 +177,12 @@
   nav.site-nav:not(.finder-nav) .nav-links > li > a { font-size: 16px; letter-spacing: 0.01em; }
 }
 
+/* Nine items and no button yet at these widths: the row sits at the right edge,
+   clear of the logo. Pages with no logo in the bar (the homepage) stay centred. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  nav.site-nav:has(.nav-logo):not(.finder-nav) .nav-links { left: auto; right: 48px; transform: none; }
+}
+
 /* Gold hairline "Check your date" button at the right end of the bar. */
 .nav-cta { display: none; }
 @media (min-width: 1280px) {

@@ -100,7 +100,7 @@ const PAGES = {
   'mother-son': {
     file: 'mother-son-dance-songs.html',
     slug: 'mother-son-dance-songs',
-    photos: ['the-grand-before-the-ceremony', 'steinway-midtown-at-dusk', 'candlewood-inn-ceremony-on-the-lawn', 'il-villaggio-reception-dance-floor'],
+    photos: ['the-grand-before-the-ceremony', 'steinway-midtown-at-dusk', 'the-grand-ceremony-from-the-violin', 'il-villaggio-reception-dance-floor'],
     clips: ['/assets/highlights/clips/il-villaggio.mp4', '/assets/videos/violin-cocktail-hour-westbury-manor.mp4', '/assets/videos/singing-pianist-holland-tunnel-gallery.mp4'],
     title: 'Mother-Son Dance Songs: {N} Best, Classic to Upbeat',
     h1: 'Mother-son dance songs.',

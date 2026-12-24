@@ -184,6 +184,7 @@
     { "source": "/blog/flipping-a-country-sample-in-afro-house-sponsored-by-splice/:slug/", "destination": "/blog/", "permanent": true },
     { "source": "/blog/flipping-a-country-sample-in-afro-house-sponsored-by-splice/:slug", "destination": "/blog/", "permanent": true },
     { "source": "/blog/flipping-a-country-sample-in-afro-house-sponsored-by-splice/", "destination": "/blog/", "permanent": true },
+    { "source": "/photos/candlewood-inn-ceremony-on-the-lawn/", "destination": "/photos/candlewood-inn-guests-arriving/", "permanent": true },
     { "source": "/bookings.html", "destination": "/bookings/", "permanent": true },
     { "source": "/bookings/solo.html", "destination": "/solo-violin-piano/", "permanent": true },
     { "source": "/bookings/duo.html", "destination": "/dj-violin-duo-nyc/", "permanent": true },

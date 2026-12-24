@@ -124,9 +124,60 @@
   </url>
   <url>
     <loc>https://julieschatzmusic.com/dj-violin-duo-nyc/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, at the reflecting pool during Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz plays violin right beside the reflecting pool in the Charles Engelhard Court at The Metropolitan Museum of Art, with sculptures and the party&apos;s tables behind her, at Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-by-the-pool-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, between the lounge tables at Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz plays violin among the lounge tables and sculpture plinths of the Charles Engelhard Court at The Metropolitan Museum of Art, at Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-by-the-pool.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-party-under-diana-poster.jpg</video:thumbnail_loc>
+      <video:title>Julie Schatz, violinist, playing among the guests at Baron Capital&apos;s holiday party at The Met</video:title>
+      <video:description>Julie Schatz walks the Charles Engelhard Court at The Metropolitan Museum of Art with her violin, playing for guests at their tables during Baron Capital&apos;s holiday party on December 16, 2026.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-party-under-diana.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-17T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/videos/violin-wedding-reception-new-jersey-poster.jpg</video:thumbnail_loc>
+      <video:title>Electric violinist at a New Jersey wedding reception: Julie Schatz on the dance floor</video:title>
+      <video:description>Julie Schatz plays a lit electric violin among the guests on the dance floor at a wedding reception in New Jersey on June 3, 2023, under crystal chandeliers and changing colored light.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/videos/violin-wedding-reception-new-jersey.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-12-24T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/videos/electric-violin-nyc-club-dance-floor-poster.jpg</video:thumbnail_loc>
+      <video:title>Electric violinist at a New York City dance party: Julie Schatz plays over a DJ set</video:title>
+      <video:description>Julie Schatz plays a dark red electric violin edged in light over a DJ set at a packed dance party in New York City on October 13, 2023, with the crowd dancing right beside her.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/videos/electric-violin-nyc-club-dance-floor.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-12-24T12:00:00-05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/videos/electric-violin-yacht-party-nyc-poster.jpg</video:thumbnail_loc>
+      <video:title>Yacht party violinist in New York City: Julie Schatz on electric violin behind the DJ booth</video:title>
+      <video:description>Julie Schatz plays electric violin behind the DJ booth at a yacht party in New York on August 17, 2023, filmed from the middle of the dance floor as guests in white dance and pass the camera.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/videos/electric-violin-yacht-party-nyc.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:publication_date>2026-12-24T12:00:00-05:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/wedding-violinist-pricing/</loc>
@@ -526,7 +577,7 @@
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp</image:loc></image:image>
-    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
     <video:video>
@@ -673,7 +724,6 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp</image:loc></image:image>
     <video:video>
@@ -709,7 +759,7 @@
     <image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
-    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc></image:image>
   </url>
@@ -746,16 +796,16 @@
   </url>
   <url>
     <loc>https://julieschatzmusic.com/blog/wedding-violinist-candlewood-inn-ct/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <video:video>
-      <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4540-poster.jpg</video:thumbnail_loc>
-      <video:title>Julie Schatz, violinist, on the lawn before a summer wedding at Candlewood Inn, Brookfield CT</video:title>
-      <video:description>Short clip from a solo violin wedding ceremony at Candlewood Inn in Brookfield, Connecticut, July 2026.</video:description>
-      <video:content_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4540.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-07-24T00:00:00-04:00</video:publication_date>
+      <video:thumbnail_loc>https://julieschatzmusic.com/assets/videos/bride-entrance-violin-candlewood-inn-poster.jpg</video:thumbnail_loc>
+      <video:title>Violin for the bride’s entrance at Candlewood Inn, Brookfield, Connecticut: Julie Schatz, wedding violinist</video:title>
+      <video:description>Julie Schatz plays solo violin as the bride walks the stone path at Candlewood Inn in Brookfield, Connecticut, on July 9, 2026, then across the lawn to the ceremony by the lake. With the live sound from the day.</video:description>
+      <video:content_loc>https://julieschatzmusic.com/assets/videos/bride-entrance-violin-candlewood-inn.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-24T12:00:00-05:00</video:publication_date>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://julieschatzmusic.com/assets/blog/candlewood-inn/clip-4541-poster.jpg</video:thumbnail_loc>
@@ -794,7 +844,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp</image:loc></image:image>
-    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp</image:loc></image:image>
     <video:video>
@@ -877,7 +927,7 @@
     <priority>0.85</priority>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-event-719.webp</image:loc></image:image>
     <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp</image:loc></image:image>
-    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc></image:image>
+    <image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://julieschatzmusic.com/wedding-pianist-nj-nyc/</loc>
@@ -1265,7 +1315,7 @@
   </url>
 
   <!-- PHOTO-ARCHIVE:START -->
-  <url><loc>https://julieschatzmusic.com/photos/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-among-sculptures-full.webp</image:loc><image:title>Violin among the sculptures at The Met</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp</image:loc><image:title>Julie at the edge of the reflecting pool in the Engelhard Court</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-between-tables-full.webp</image:loc><image:title>Playing between the tables at The Met</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp</image:loc><image:title>The party under Saint-Gaudens’ gilded Diana</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc><image:title>Before the ceremony at The Grand</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp</image:loc><image:title>The ceremony at The Grand</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc><image:title>Reception at Il Villaggio, Carlstadt, New Jersey</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc><image:title>Ceremony at Candlewood Inn, Brookfield, Connecticut</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp</image:loc><image:title>Guests arriving at Candlewood Inn</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp</image:loc><image:title>On deck at sunset, Sag Harbor Yacht Club</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-evening-yacht-party-violin-full.webp</image:loc><image:title>Evening yacht party, Sag Harbor Yacht Club</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-full.webp</image:loc><image:title>Corporate event at The Glasshouse, New York City</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp</image:loc><image:title>The bride’s entrance, solo violin</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp</image:loc><image:title>Cocktail hour on a terrace at sunset</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-bday-party-event.webp</image:loc><image:title>Violin at a birthday celebration</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp</image:loc><image:title>At the Steinway, Midtown at dusk</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp</image:loc><image:title>Electric violin in a New York loft</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-steinway-2026.webp</image:loc><image:title>At a white Steinway grand</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp</image:loc><image:title>At a black grand piano</image:title></image:image></url>
+  <url><loc>https://julieschatzmusic.com/photos/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-among-sculptures-full.webp</image:loc><image:title>Violin among the sculptures at The Met</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp</image:loc><image:title>Julie at the edge of the reflecting pool in the Engelhard Court</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-between-tables-full.webp</image:loc><image:title>Playing between the tables at The Met</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp</image:loc><image:title>The party under Saint-Gaudens’ gilded Diana</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc><image:title>Before the ceremony at The Grand</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp</image:loc><image:title>The ceremony at The Grand</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc><image:title>Reception at Il Villaggio, Carlstadt, New Jersey</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp</image:loc><image:title>Guests arriving at Candlewood Inn</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp</image:loc><image:title>On deck at sunset, Sag Harbor Yacht Club</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-evening-yacht-party-violin-full.webp</image:loc><image:title>Evening yacht party, Sag Harbor Yacht Club</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-full.webp</image:loc><image:title>Corporate event at The Glasshouse, New York City</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp</image:loc><image:title>The bride’s entrance, solo violin</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp</image:loc><image:title>Cocktail hour on a terrace at sunset</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-bday-party-event.webp</image:loc><image:title>Violin at a birthday celebration</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-steinway-piano-manhattan-skyline-full.webp</image:loc><image:title>At the Steinway, Midtown at dusk</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp</image:loc><image:title>Electric violin in a New York loft</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/julie-schatz-steinway-2026.webp</image:loc><image:title>At a white Steinway grand</image:title></image:image><image:image><image:loc>https://julieschatzmusic.com/assets/photos/about/julie-schatz-grand-piano-portrait-full.webp</image:loc><image:title>At a black grand piano</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/met-violin-among-the-sculptures/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-among-sculptures-full.webp</image:loc><image:title>Violin among the sculptures at The Met</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/met-violin-at-the-reflecting-pool/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp</image:loc><image:title>Julie at the edge of the reflecting pool in the Engelhard Court</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/met-violin-between-the-tables/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/met/met-engelhard-court-violin-between-tables-full.webp</image:loc><image:title>Playing between the tables at The Met</image:title></image:image></url>
@@ -1273,7 +1323,6 @@
   <url><loc>https://julieschatzmusic.com/photos/the-grand-before-the-ceremony/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp</image:loc><image:title>Before the ceremony at The Grand</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/the-grand-ceremony-from-the-violin/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp</image:loc><image:title>The ceremony at The Grand</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/il-villaggio-reception-dance-floor/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp</image:loc><image:title>Reception at Il Villaggio, Carlstadt, New Jersey</image:title></image:image></url>
-  <url><loc>https://julieschatzmusic.com/photos/candlewood-inn-ceremony-on-the-lawn/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp</image:loc><image:title>Ceremony at Candlewood Inn, Brookfield, Connecticut</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/candlewood-inn-guests-arriving/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp</image:loc><image:title>Guests arriving at Candlewood Inn</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/sag-harbor-sunset-on-deck/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp</image:loc><image:title>On deck at sunset, Sag Harbor Yacht Club</image:title></image:image></url>
   <url><loc>https://julieschatzmusic.com/photos/sag-harbor-evening-yacht-party/</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://julieschatzmusic.com/assets/photos/private/sag-harbor-yacht-club-evening-yacht-party-violin-full.webp</image:loc><image:title>Evening yacht party, Sag Harbor Yacht Club</image:title></image:image></url>

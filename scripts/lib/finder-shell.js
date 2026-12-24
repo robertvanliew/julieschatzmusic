@@ -82,7 +82,7 @@ ${srcs.map(src => {
 
 const CARDS = [
   ['walking-down-the-aisle-song-finder', 'bride-entrance-solo-violin', 'Walking down the aisle'],
-  ['recessional-song-finder', 'candlewood-inn-ceremony-on-the-lawn', 'The recessional'],
+  ['recessional-song-finder', 'the-grand-ceremony-from-the-violin', 'The recessional'],
   ['first-dance-song-finder', 'cocktail-hour-terrace-sunset', 'First dance'],
   ['parent-dance-song-finder', 'black-grand-piano-portrait', 'Parent dances'],
   ['father-daughter-dance-songs', 'steinway-midtown-at-dusk', 'Father-daughter dance songs'],
