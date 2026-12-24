@@ -108,6 +108,12 @@
 .home .video-caption { display:none; }
 .home .video-about { position:absolute; left:0; right:0; bottom:0; padding:72px 16px 16px; background:linear-gradient(to top, rgba(15,10,26,0.92), rgba(15,10,26,0)); font-family:var(--hm-sans); font-size:14px; line-height:1.45; text-align:left; color:var(--hm-text); pointer-events:none; }
 .home .video-about strong { display:block; margin-bottom:2px; font-size:16px; font-weight:600; color:var(--hm-white); }
+/* each clip's real sound, as on every other clip; the room for it is held before it loads */
+.home .video-card[data-mp4] .video-about { padding-bottom:62px; }
+.home .video-wave { position:absolute; left:16px; right:16px; bottom:12px; display:flex; align-items:center; gap:12px; height:36px; }
+.home .video-wave svg { flex:1; min-width:0; width:100%; height:32px; fill:rgba(244,239,230,0.62); transition:fill 200ms ease; }
+.home .video-wave span { flex:none; font-size:14px; font-variant-numeric:tabular-nums; color:var(--hm-white); }
+.home .video-card:is(:hover, :focus-visible) .video-wave svg { fill:var(--hm-gold); }
 
 /* New single */
 .home .gu-home { padding-top:96px; padding-bottom:96px; }

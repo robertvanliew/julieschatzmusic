@@ -10,6 +10,10 @@
 // data-v-title, data-v-desc, data-v-type, data-v-place, data-v-date and,
 // when someone other than Julie owns the clip, data-v-credit / data-v-rights /
 // data-v-license / data-v-acquire.
+//
+// Clips hosted here carry their real sound as bars, on the card and as the scrub
+// bar, like every other clip on the site (assets/data/clip-waves.json, drawn by
+// scripts/build-clip-waves.js). Clips still on Vimeo have no wave to show.
 (function () {
   'use strict';
 
@@ -71,6 +75,17 @@
     b.addEventListener('click', function () { go(index + dir); });
     return b;
   }
+  var waves = {};
+  function bars(list) {
+    return '<svg viewBox="0 0 ' + list.length * 4 + ' 100" preserveAspectRatio="none" aria-hidden="true">' + list.map(function (h, i) {
+      return '<rect x="' + (i * 4 + 0.75) + '" y="' + (100 - h) / 2 + '" width="2.5" height="' + h + '"/>';
+    }).join('') + '</svg>';
+  }
+  function waveHtml(src) {
+    var list = (waves[src] || {}).w;
+    if (!list || !list.length) { list = []; for (var k = 0; k < 56; k++) list.push(18); }
+    return '<span class="ht-wave">' + bars(list) + '</span><span class="ht-wave ht-wave--done">' + bars(list) + '</span>';
+  }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   var root = el('div', 'ht');
@@ -101,11 +116,29 @@
   panel.id = 'htInfo';
   panel.setAttribute('aria-label', 'About this video');
   panel.innerHTML = '<h2 class="pv-title ht-info-title"></h2><p class="pv-desc" id="htDesc"></p><dl class="pv-facts"></dl>' +
-    '<div class="pv-actions"><a class="pv-license" href="/photo-licensing/#request">Request a license</a>' +
+    '<div class="ht-speed" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="1">Normal</button><button type="button" data-speed="0.75">Slower</button><button type="button" data-speed="0.5">Slow motion</button></div>' +
+    '<div class="pv-actions"><a class="pv-license" href="/photo-licensing/#request">Ask to use this video</a>' +
     '<button type="button" class="pv-btn ht-copy">Copy credit line</button></div>' +
     '<p class="pv-note">Press and editorial use needs written permission and this credit line.</p>';
   var pTitle = panel.querySelector('.ht-info-title'), pDesc = panel.querySelector('#htDesc'),
     pFacts = panel.querySelector('.pv-facts'), pLicense = panel.querySelector('.pv-license'), pCopy = panel.querySelector('.ht-copy');
+  var speedRow = panel.querySelector('.ht-speed'), speeds = speedRow.querySelectorAll('button'), speed = 1;
+  function setSpeed(v) {
+    speed = v;
+    var m = frame.querySelector('video');
+    if (m) m.playbackRate = v;
+    speeds.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.speed === v)); });
+  }
+  speeds.forEach(function (b) { b.addEventListener('click', function () { setSpeed(+b.dataset.speed); }); });
+  // The request form opens over the player; the clip waits and then carries on.
+  pLicense.addEventListener('click', function (e) {
+    if (!window.jsmMediaRequest) return;
+    e.preventDefault();
+    var c = clips[index], m = frame.querySelector('video'), was = m && !m.paused;
+    if (m) m.pause();
+    window.jsmMediaRequest({ kind: 'video', title: c.title, where: [c.type, c.place].filter(Boolean).join(', '), poster: c.poster, by: c.credit,
+      link: 'https://julieschatzmusic.com/#highlights', done: function () { if (was && open && m.isConnected) m.play(); } });
+  });
   var toast = el('div', 'ht-toast');
   toast.setAttribute('role', 'status');
   var hint = el('span', 'ht-hint');
@@ -126,11 +159,13 @@
     return '<dt>' + k + '</dt><dd>' + (href ? '<a href="' + esc(href) + '">' + esc(v) + '</a>' : esc(v)) + '</dd>';
   }
   function paintInfo(c) {
+    var f = waves[c.mp4] || {};
     pTitle.textContent = c.title;
     pDesc.textContent = c.desc;
-    pFacts.innerHTML = row('Event', c.type) + row('Place', c.place) + row('Date', fmtDate(c.date)) +
+    pFacts.innerHTML = row('Who', f.who) + row('What', f.what || c.type) + row('When', f.when || fmtDate(c.date)) + row('Where', f.where || c.place) + row('Length', f.d && clock(f.d)) +
       row('Credit', c.credit) + row('Copyright', c.rights) + row('License', 'Rights managed, permission required', c.license);
     pLicense.href = c.acquire;
+    speedRow.hidden = !c.mp4;
   }
   pCopy.addEventListener('click', function () {
     var c = clips[index];
@@ -161,15 +196,14 @@
   };
   function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
-  function shell(video) {
+  function shell(video, src) {
     var wrap = el('div', 'ht-shell show-ui');
     var brand = el('div', 'ht-brand', '<img src="/assets/email/logo-ivory.png" alt=""><span>Julie Schatz Music</span>');
     var tap = el('div', 'ht-tap');
     var big = el('button', 'ht-big', SHELL_ICON.play);
     var bar = el('div', 'ht-bar');
     var toggle = el('button', 'ht-ctl', SHELL_ICON.pause);
-    var track = el('div', 'ht-track', '<span class="ht-fill"></span>');
-    var fill = track.firstChild;
+    var track = el('div', 'ht-track', waveHtml(src));
     var time = el('span', 'ht-time', '0:00');
     var mute = el('button', 'ht-ctl', SHELL_ICON.sound);
     var full = el('button', 'ht-ctl', SHELL_ICON.full);
@@ -203,18 +237,21 @@
       mute.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
       if (!playing) wrap.classList.add('show-ui');
     }
+    wrap.redraw = function () { track.innerHTML = waveHtml(src); paintTime(); };
     function paintTime() {
       var d = video.duration || 0, f = d ? Math.min(1, video.currentTime / d) : 0;
-      fill.style.transform = 'scaleX(' + f + ')';
+      track.lastChild.style.clipPath = 'inset(0 ' + (100 - f * 100) + '% 0 0)';
       time.textContent = clock(video.currentTime) + ' / ' + clock(d);
       track.setAttribute('aria-valuenow', String(Math.round(f * 100)));
+      track.setAttribute('aria-valuetext', clock(video.currentTime) + ' of ' + clock(d));
     }
+    function loop() { if (!dragging) paintTime(); if (!video.paused && video.isConnected) requestAnimationFrame(loop); }
+    video.addEventListener('play', loop);
     function togglePlay() { if (video.paused || video.ended) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else video.pause(); }
 
     ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach(function (ev) { video.addEventListener(ev, paint); });
     video.addEventListener('playing', function () { wrap.classList.remove('is-waiting'); showUi(); });
     video.addEventListener('waiting', function () { wrap.classList.add('is-waiting'); });
-    video.addEventListener('timeupdate', function () { if (!dragging) paintTime(); });
     video.addEventListener('loadedmetadata', paintTime);
 
     tap.addEventListener('click', function (e) {
@@ -281,7 +318,7 @@
       media.title = c.title;
     }
     frame.appendChild(media);
-    if (c.mp4) { shell(media); var p = media.play(); if (p && p.catch) p.catch(function () {}); }
+    if (c.mp4) { shell(media, c.mp4); setSpeed(speed); var p = media.play(); if (p && p.catch) p.catch(function () {}); }
 
     glow.src = c.poster;
     count.innerHTML = pad(i + 1) + '<small>/ ' + pad(clips.length) + '</small>';
@@ -331,13 +368,24 @@
   cards.forEach(function (card, i) {
     card.addEventListener('click', function () { show(i, card); });
   });
+  fetch('/assets/data/clip-waves.json').then(function (r) { return r.json(); }).then(function (j) {
+    waves = j;
+    cards.forEach(function (card, i) {
+      var w = waves[clips[i].mp4], about = card.querySelector('.video-about');
+      if (!w || !w.w.length || !about) return;
+      var strip = el('span', 'video-wave', bars(w.w) + '<span>' + clock(w.d) + '</span>');
+      strip.setAttribute('aria-hidden', 'true');
+      about.appendChild(strip);
+    });
+    if (open) { var s = frame.querySelector('.ht-shell'); if (s) s.redraw(); paintInfo(clips[index]); }
+  }).catch(function () {});
   close.addEventListener('click', function () { hide(false); });
   // A click on the dark surround closes; clicks on the clip or the controls do not.
   root.addEventListener('click', function (e) { if (e.target === root || e.target === stage || e.target === top || e.target === bottom) hide(false); });
   window.addEventListener('popstate', function () { if (open) hide(true); });
 
   document.addEventListener('keydown', function (e) {
-    if (!open) return;
+    if (!open || document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape') { hide(false); return; }
     if ((e.key === 'i' || e.key === 'I') && !e.metaKey && !e.ctrlKey && !e.altKey) { setInfo(!root.classList.contains('has-info')); return; }
     if (e.key === 'ArrowRight' && e.target.tagName !== 'VIDEO') go(index + 1);

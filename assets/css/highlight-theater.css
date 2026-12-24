@@ -310,15 +310,14 @@ html.ht-lock, html.ht-lock body { overflow: hidden; }
 .ht-ctl[hidden] { display: none; }
 .ht-ctl:focus-visible, .ht-big:focus-visible, .ht-track:focus-visible { outline: 2px solid var(--ht-gold); outline-offset: 2px; }
 .ht-track { position: relative; flex: 1 1 auto; height: 44px; margin: 0 6px; cursor: pointer; touch-action: none; }
-.ht-track::before, .ht-fill { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; }
-.ht-track::before { background: rgba(244, 239, 230, 0.24); }
-.ht-fill { background: linear-gradient(90deg, #a855f7, var(--ht-gold)); transform: scaleX(0); transform-origin: 0 50%; transition: transform 260ms linear; }
-.ht-track.is-dragging .ht-fill { transition: none; }
+.ht-wave { position: absolute; inset: 6px 0; fill: rgba(244, 239, 230, 0.5); }
+.ht-wave svg { display: block; width: 100%; height: 100%; }
+.ht-wave--done { fill: var(--ht-gold); clip-path: inset(0 100% 0 0); }
 .ht-time {
   flex: 0 0 auto;
   margin: 0 4px 0 2px;
   font-family: 'Inter', sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: rgba(244, 239, 230, 0.8);
@@ -408,3 +407,19 @@ html.ht-lock, html.ht-lock body { overflow: hidden; }
   .ht-info, .ht.has-info .ht-info, .ht-toast, .ht-toast.is-on { transform: none; transition: none; }
   .ht-toast.is-on { transform: translate(-50%, 0); }
 }
+
+/* Same finish as the clip player on the other pages */
+.ht-frame { border-radius: 0; }
+.ht-count { font-style: normal; }
+.ht-count small, .ht-hint { font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(244, 239, 230, 0.74); }
+.ht-venue { font-style: normal; }
+.ht-brand span { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ht-big { border-color: rgba(255, 255, 255, 0.85); color: #fff; }
+.ht-info .pv-title { font-style: normal; }
+.ht-speed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0; }
+.ht-speed[hidden] { display: none; }
+.ht-speed span { width: 100%; font-family: 'Inter', sans-serif; font-size: 14px; color: rgba(244, 239, 230, 0.74); }
+.ht-speed button { min-height: 44px; padding: 0 14px; border: 1px solid rgba(244, 239, 230, 0.24); border-radius: 999px; background: none; font: 500 14px/1 'Inter', sans-serif; color: #fff; cursor: pointer; }
+.ht-speed button[aria-pressed="true"] { background: var(--ht-ivory); color: #0f0a1a; }
+.ht-speed button:focus-visible { outline: 2px solid var(--ht-gold); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ht-big:hover { background: #7b2cbf; color: #fff; } }

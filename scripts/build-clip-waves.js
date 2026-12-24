@@ -1,4 +1,4 @@
-// Draws each clip's sound as 56 bars for the scrub bar in assets/js/clip-player.js.
+// Draws each clip's sound as 56 bars for the scrub bars in assets/js/clip-player.js and highlight-theater.js.
 // Run after adding or replacing a clip: node scripts/build-clip-waves.js (needs ffmpeg).
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -7,6 +7,7 @@ const pages = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding:
 const files = new Set();
 for (const p of pages) {
   const h = fs.readFileSync(path.join(ROOT, p), 'utf8');
+  for (const m of h.matchAll(/class="video-card" data-mp4="(\/[^"]+\.mp4)"/g)) files.add(m[1]); // homepage highlights
   if (!h.includes('/assets/js/clip-player.js')) continue;
   for (const m of h.matchAll(/<video[^>]* controls[\s\S]*?<\/video>/g)) for (const s of m[0].matchAll(/src="(\/[^"]+\.mp4)"/g)) files.add(s[1]);
 }
