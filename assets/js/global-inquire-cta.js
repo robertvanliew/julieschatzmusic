@@ -43,6 +43,14 @@
     document.head.appendChild(askScript);
   }
 
+  // Cards that lead to another page open a preview first (assets/js/page-preview.js).
+  if (!document.querySelector('script[src*="page-preview.js"]')) {
+    var peekScript = document.createElement('script');
+    peekScript.src = '/assets/js/page-preview.js';
+    peekScript.defer = true;
+    document.head.appendChild(peekScript);
+  }
+
   // Gold "Check your date" button at the right end of the desktop nav (styled
   // in nav-dropdown.css, shown at 1280px+). The homepage skips it: its hero
   // already carries the same button. The inquiry pop-up opens it in place.

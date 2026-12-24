@@ -766,7 +766,7 @@
 <link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>
 <link rel="preconnect" href="https://embed.music.apple.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Spotify iframe API - defer fully so it doesn't compete with critical render -->
 <script src="https://open.spotify.com/embed/iframe-api/v1" defer></script>
 <style>
@@ -4630,6 +4630,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <link rel="stylesheet" href="/assets/css/get-up.css">
 <link rel="stylesheet" href="/assets/css/photo-viewer.css">
 <link rel="stylesheet" href="/assets/css/highlight-theater.css">
+<link rel="stylesheet" href="/assets/css/page-preview.css">
+<link rel="stylesheet" href="/assets/css/home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -4910,7 +4912,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 }
 </script>
 </head>
-<body>
+<body class="home">
 <canvas id="shader-bg"></canvas>
 <script defer src="/assets/js/shader.js"></script>
 <div class="page">
@@ -5195,6 +5197,128 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
     <p class="trust-strip__names"><span class="n">Featured by Ninja Tune</span> <span class="sep" aria-hidden="true">·</span> <span class="n">Roland Artist</span> <span class="sep" aria-hidden="true">·</span> <span class="n">Splice contributor</span> <span class="sep" aria-hidden="true">·</span> <span class="n">The Bash Best of 2025</span></p>
   </div>
 </section>
+<section id="chooser" class="vertical-chooser" aria-label="Choose your event type">
+  <h2 class="editorial-h2">What are you planning?</h2>
+  <div class="vertical-chooser-inner">
+    <a href="/weddings/" class="vchoose">
+      <span class="vchoose__photo"><img data-protect src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 378px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></span>
+      <span class="vchoose__kicker">Weddings <span class="vchoose__price">From $725</span></span>
+      <span class="vchoose__title">Ceremony, cocktail hour, reception.</span>
+      <span class="vchoose__body">From classical to the song you actually want. 255-song repertoire. Mile-band pricing from Brooklyn.</span>
+    </a>
+    <a href="/corporate-events/" class="vchoose" data-s9-home>
+      <span class="vchoose__photo"><img data-protect src="/assets/met/met-engelhard-court-violin-among-sculptures-640.webp" srcset="/assets/met/met-engelhard-court-violin-among-sculptures-480.webp 480w, /assets/met/met-engelhard-court-violin-among-sculptures-640.webp 640w, /assets/met/met-engelhard-court-violin-among-sculptures-720.webp 720w" sizes="(max-width: 760px) 92vw, 378px" alt="Julie Schatz in a burgundy top and sparkling black trousers playing violin between marble and bronze sculptures and green-draped cocktail tables in the Engelhard Court at The Metropolitan Museum of Art" width="640" height="800" loading="lazy" decoding="async"></span>
+      <span class="vchoose__kicker">Corporate events <span class="vchoose__price">From $1,200</span></span>
+      <span class="vchoose__title">Live music built around your brand moment.</span>
+      <span class="vchoose__body">Original music scored to your brand moment, performed live. Product launches, galas, holiday parties and conferences.</span>
+    </a>
+    <a href="/private-events/" class="vchoose">
+      <span class="vchoose__photo"><picture><source type="image/webp" srcset="/assets/photos/julie-schatz-bday-party-event.webp"><img data-protect src="/assets/photos/julie-schatz-bday-party-event.webp" alt="Julie Schatz playing violin at a birthday party" loading="lazy" decoding="async" style="object-position:center 20%;"></picture></span>
+      <span class="vchoose__kicker">Private events <span class="vchoose__price">From $725</span></span>
+      <span class="vchoose__title">The part of the night people talk about on the way home.</span>
+      <span class="vchoose__body">Milestone birthdays, mitzvahs, anniversaries and celebrations at home, at the club, or on the water.</span>
+    </a>
+  </div>
+</section>
+<section class="seasonal-card" data-brief-seasonal aria-label="Holiday bookings">
+  <p class="seasonal-card__title">Holiday parties and New Year's Eve</p>
+  <p class="seasonal-card__links">
+    <a href="/corporate-events/holiday-parties/">Corporate holiday parties</a>
+    <a href="/private-events/holiday-parties/">Christmas and holiday parties</a>
+    <a href="/new-years-eve-violinist-nyc/">New Year's Eve</a>
+  </p>
+</section>
+<!-- PERFORMANCE HIGHLIGHTS -->
+<section id="highlights" class="highlights-section">
+  <div class="highlights-container">
+    <div class="highlights-heading">
+      <h2 class="editorial-h2">Performance Highlights</h2>
+    </div>
+    <div class="carousel-wrap">
+      <button class="carousel-arrow carousel-arrow-desktop" id="carouselPrev" aria-label="Previous">&#8249;</button>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/the-grand-1.mp4" data-poster="/assets/highlights/clips/the-grand-1-poster.jpg" data-v-title="Wedding ceremony violin at The Grand" data-v-desc="Julie Schatz in a long red dress playing electric violin in a white and gold room at The Grand, crystal sconces on the wall and her speaker on a stand beside her, before a wedding ceremony." data-v-type="Wedding ceremony" data-v-place="The Grand, Totowa, New Jersey" data-v-date="2026-11" aria-label="Play video: Wedding ceremony violin at The Grand">
+            <img src="/assets/highlights/clips/the-grand-1-poster.jpg" alt="Julie Schatz in a long red dress playing electric violin in a white and gold room at The Grand, crystal sconces on the wall and her speaker on a stand beside her, before a wedding ceremony." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">The Grand</span>
+            <span class="video-about"><strong>Wedding ceremony violin at The Grand</strong>The Grand, Totowa, New Jersey</span>
+          </button>
+          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/sag-harbor-yacht-club-1.mp4" data-poster="/assets/highlights/clips/sag-harbor-yacht-club-1-poster.jpg" data-v-title="Electric violin at sunset, Sag Harbor Yacht Club" data-v-desc="Julie Schatz in a blue satin dress playing a black electric violin on the deck of a yacht at sunset, the open bay behind her, at Sag Harbor Yacht Club." data-v-type="Yacht party" data-v-place="Sag Harbor Yacht Club, Sag Harbor, New York" aria-label="Play video: Electric violin at sunset, Sag Harbor Yacht Club">
+            <img src="/assets/highlights/clips/sag-harbor-yacht-club-1-poster.jpg" alt="Julie Schatz in a blue satin dress playing a black electric violin on the deck of a yacht at sunset, the open bay behind her, at Sag Harbor Yacht Club." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">Sag Harbor Yacht Club</span>
+            <span class="video-about"><strong>Electric violin at sunset, Sag Harbor Yacht Club</strong>Sag Harbor Yacht Club, Sag Harbor, New York</span>
+          </button>
+          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/the-glasshouse.mp4" data-poster="/assets/highlights/clips/the-glasshouse-poster.jpg" data-v-title="Corporate event violin at The Glasshouse" data-v-desc="Julie Schatz playing violin as she moves among guests at a corporate event in a bright, modern room at The Glasshouse in New York City." data-v-type="Corporate event" data-v-place="The Glasshouse, New York City" aria-label="Play video: Corporate event violin at The Glasshouse">
+            <img src="/assets/highlights/clips/the-glasshouse-poster.jpg" alt="Julie Schatz playing violin as she moves among guests at a corporate event in a bright, modern room at The Glasshouse in New York City." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">The Glasshouse</span>
+            <span class="video-about"><strong>Corporate event violin at The Glasshouse</strong>The Glasshouse, New York City</span>
+          </button>
+          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/il-villaggio.mp4" data-poster="/assets/highlights/clips/il-villaggio-poster.jpg" data-v-title="Live violin on the dance floor at Il Villaggio" data-v-desc="Julie Schatz in a black dress playing violin on a dance floor washed in pink and violet light, guests dancing around her, at a wedding reception at Il Villaggio in Carlstadt, New Jersey." data-v-type="Wedding reception" data-v-place="Il Villaggio, Carlstadt, New Jersey" data-v-date="2026-09" aria-label="Play video: Live violin on the dance floor at Il Villaggio">
+            <img src="/assets/highlights/clips/il-villaggio-poster.jpg" alt="Julie Schatz in a black dress playing violin on a dance floor washed in pink and violet light, guests dancing around her, at a wedding reception at Il Villaggio in Carlstadt, New Jersey." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">Il Villaggio</span>
+            <span class="video-about"><strong>Live violin on the dance floor at Il Villaggio</strong>Il Villaggio, Carlstadt, New Jersey</span>
+          </button>
+          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/the-grand-2.mp4" data-poster="/assets/highlights/clips/the-grand-2-poster.jpg" data-v-title="Wedding processional violin at The Grand" data-v-desc="A wedding ceremony at The Grand seen from the guests' seats, the couple and officiant beneath crystal chandeliers while Julie Schatz plays violin for the processional." data-v-type="Wedding ceremony" data-v-place="The Grand, Totowa, New Jersey" data-v-date="2026-11" aria-label="Play video: Wedding processional violin at The Grand">
+            <img src="/assets/highlights/clips/the-grand-2-poster.jpg" alt="A wedding ceremony at The Grand seen from the guests' seats, the couple and officiant beneath crystal chandeliers while Julie Schatz plays violin for the processional." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">The Grand</span>
+            <span class="video-about"><strong>Wedding processional violin at The Grand</strong>The Grand, Totowa, New Jersey</span>
+          </button>
+          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/sag-harbor-yacht-club-2.mp4" data-poster="/assets/highlights/clips/sag-harbor-yacht-club-2-poster.jpg" data-v-title="Evening yacht party violin, Sag Harbor Yacht Club" data-v-desc="Julie Schatz playing electric violin on the deck of a yacht after dark, candlelit tables and the lights of the harbor behind her, at Sag Harbor Yacht Club." data-v-type="Yacht party" data-v-place="Sag Harbor Yacht Club, Sag Harbor, New York" aria-label="Play video: Evening yacht party violin, Sag Harbor Yacht Club">
+            <img src="/assets/highlights/clips/sag-harbor-yacht-club-2-poster.jpg" alt="Julie Schatz playing electric violin on the deck of a yacht after dark, candlelit tables and the lights of the harbor behind her, at Sag Harbor Yacht Club." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">Sag Harbor Yacht Club</span>
+            <span class="video-about"><strong>Evening yacht party violin, Sag Harbor Yacht Club</strong>Sag Harbor Yacht Club, Sag Harbor, New York</span>
+          </button>
+          <button type="button" class="video-card" data-mp4="/assets/blog/candlewood-inn/clip-4542.mp4" data-poster="/assets/blog/candlewood-inn/clip-4542-poster.jpg" data-v-title="Wedding ceremony violin at Candlewood Inn" data-v-desc="Julie Schatz in a sheer black dress playing violin on the lawn outside the round white ballroom at Candlewood Inn in Brookfield, Connecticut, during a summer wedding ceremony." data-v-type="Wedding ceremony" data-v-place="Candlewood Inn, Brookfield, Connecticut" data-v-date="2026-07" aria-label="Play video: Wedding ceremony violin at Candlewood Inn">
+            <img src="/assets/blog/candlewood-inn/clip-4542-poster.jpg" alt="Julie Schatz in a sheer black dress playing violin on the lawn outside the round white ballroom at Candlewood Inn in Brookfield, Connecticut, during a summer wedding ceremony." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-caption">Candlewood Inn</span>
+            <span class="video-about"><strong>Wedding ceremony violin at Candlewood Inn</strong>Candlewood Inn, Brookfield, Connecticut</span>
+          </button>
+          <button type="button" class="video-card" data-vimeo="1075415415" data-v-title="Violin for the bride's walk down the aisle" data-v-desc="Julie Schatz playing violin beside a wall of stained glass in a chapel as the bride walks down the aisle toward the wedding party." data-v-type="Wedding ceremony" data-v-date="2025-04" aria-label="Play video: Violin for the bride's walk down the aisle">
+            <img src="/assets/highlights/1075415415.jpg" alt="Julie Schatz playing violin beside a wall of stained glass in a chapel as the bride walks down the aisle toward the wedding party." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-about"><strong>Violin for the bride's walk down the aisle</strong>Wedding ceremony</span>
+          </button>
+          <button type="button" class="video-card" data-vimeo="1057963862" data-v-title="Club violin with a DJ" data-v-desc="Julie Schatz playing a black electric violin lined with LED light in a packed, dark nightclub, performing over a DJ's set." data-v-type="Club night" data-v-date="2025-02" aria-label="Play video: Club violin with a DJ">
+            <img src="/assets/highlights/1057963862.jpg" alt="Julie Schatz playing a black electric violin lined with LED light in a packed, dark nightclub, performing over a DJ's set." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-about"><strong>Club violin with a DJ</strong>Club night</span>
+          </button>
+          <button type="button" class="video-card" data-vimeo="1057967144" data-v-title="Cocktail hour violin in Times Square" data-v-desc="Julie Schatz in a blush dress playing electric violin among guests during a cocktail hour at a venue in Times Square, balloons and a lit bar behind her." data-v-type="Cocktail hour" data-v-place="Times Square, New York City" data-v-date="2025-02" aria-label="Play video: Cocktail hour violin in Times Square">
+            <img src="/assets/highlights/1057967144.jpg" alt="Julie Schatz in a blush dress playing electric violin among guests during a cocktail hour at a venue in Times Square, balloons and a lit bar behind her." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-about"><strong>Cocktail hour violin in Times Square</strong>Times Square, New York City</span>
+          </button>
+          <button type="button" class="video-card" data-vimeo="1057964770" data-v-title="Hotel piano lounge, with Tiffany Haddish" data-v-desc="Julie Schatz playing piano in a hotel lounge while Tiffany Haddish leans in beside her for an impromptu feature." data-v-type="Piano lounge" data-v-place="Hotel piano lounge" data-v-date="2025-02" aria-label="Play video: Hotel piano lounge, with Tiffany Haddish">
+            <img src="/assets/highlights/1057964770.jpg" alt="Julie Schatz playing piano in a hotel lounge while Tiffany Haddish leans in beside her for an impromptu feature." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-about"><strong>Hotel piano lounge, with Tiffany Haddish</strong>Hotel piano lounge</span>
+          </button>
+          <button type="button" class="video-card" data-vimeo="1057966752" data-v-title="Outdoor wedding ceremony violin" data-v-desc="Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue." data-v-type="Wedding ceremony" data-v-date="2025-02" aria-label="Play video: Outdoor wedding ceremony violin">
+            <img src="/assets/highlights/1057966752.jpg" alt="Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue." loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-about"><strong>Outdoor wedding ceremony violin</strong>Wedding ceremony</span>
+          </button>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-desktop" id="carouselNext" aria-label="Next">&#8250;</button>
+      <div class="carousel-mobile-nav">
+        <button class="carousel-arrow" id="carouselPrevMobile" aria-label="Previous">&#8249;</button>
+        <button class="carousel-arrow" id="carouselNextMobile" aria-label="Next">&#8250;</button>
+      </div>
+    </div>
+    <div class="highlights-cta">
+      <button class="highlights-cta-btn" id="highlightsInquiryBtn">Request a quote</button>
+    </div>
+  </div>
+</section>
+
 <!-- NEW RELEASE: Get Up (assets/css/get-up.css, assets/js/get-up.js) -->
 <div class="gu-home">
 <section class="gu-card" data-gu-card id="get-up" aria-labelledby="gu-title">
@@ -5224,86 +5348,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 </section>
 </div>
-<!-- PERFORMANCE HIGHLIGHTS -->
-<section id="highlights" class="highlights-section">
-  <div class="highlights-container">
-    <div class="highlights-heading">
-      <span class="editorial-kicker">Live &amp; In Studio</span>
-      <h2 class="editorial-h2">Performance Highlights</h2>
-    </div>
-    <div class="carousel-wrap">
-      <button class="carousel-arrow carousel-arrow-desktop" id="carouselPrev" aria-label="Previous">&#8249;</button>
-      <div class="carousel-viewport">
-        <div class="carousel-track" id="carouselTrack">
-          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/the-grand-1.mp4" data-poster="/assets/highlights/clips/the-grand-1-poster.jpg" data-v-title="Wedding ceremony violin at The Grand" data-v-desc="Julie Schatz in a long red dress playing electric violin in a white and gold room at The Grand, crystal sconces on the wall and her speaker on a stand beside her, before a wedding ceremony." data-v-type="Wedding ceremony" data-v-place="The Grand, Totowa, New Jersey" data-v-date="2026-11" aria-label="Play video: Wedding ceremony violin at The Grand">
-            <img src="/assets/highlights/clips/the-grand-1-poster.jpg" alt="Julie Schatz in a long red dress playing electric violin in a white and gold room at The Grand, crystal sconces on the wall and her speaker on a stand beside her, before a wedding ceremony." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">The Grand</span>
-          </button>
-          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/sag-harbor-yacht-club-1.mp4" data-poster="/assets/highlights/clips/sag-harbor-yacht-club-1-poster.jpg" data-v-title="Electric violin at sunset, Sag Harbor Yacht Club" data-v-desc="Julie Schatz in a blue satin dress playing a black electric violin on the deck of a yacht at sunset, the open bay behind her, at Sag Harbor Yacht Club." data-v-type="Yacht party" data-v-place="Sag Harbor Yacht Club, Sag Harbor, New York" aria-label="Play video: Electric violin at sunset, Sag Harbor Yacht Club">
-            <img src="/assets/highlights/clips/sag-harbor-yacht-club-1-poster.jpg" alt="Julie Schatz in a blue satin dress playing a black electric violin on the deck of a yacht at sunset, the open bay behind her, at Sag Harbor Yacht Club." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">Sag Harbor Yacht Club</span>
-          </button>
-          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/the-glasshouse.mp4" data-poster="/assets/highlights/clips/the-glasshouse-poster.jpg" data-v-title="Corporate event violin at The Glasshouse" data-v-desc="Julie Schatz playing violin as she moves among guests at a corporate event in a bright, modern room at The Glasshouse in New York City." data-v-type="Corporate event" data-v-place="The Glasshouse, New York City" aria-label="Play video: Corporate event violin at The Glasshouse">
-            <img src="/assets/highlights/clips/the-glasshouse-poster.jpg" alt="Julie Schatz playing violin as she moves among guests at a corporate event in a bright, modern room at The Glasshouse in New York City." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">The Glasshouse</span>
-          </button>
-          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/il-villaggio.mp4" data-poster="/assets/highlights/clips/il-villaggio-poster.jpg" data-v-title="Live violin on the dance floor at Il Villaggio" data-v-desc="Julie Schatz in a black dress playing violin on a dance floor washed in pink and violet light, guests dancing around her, at a wedding reception at Il Villaggio in Carlstadt, New Jersey." data-v-type="Wedding reception" data-v-place="Il Villaggio, Carlstadt, New Jersey" data-v-date="2026-09" aria-label="Play video: Live violin on the dance floor at Il Villaggio">
-            <img src="/assets/highlights/clips/il-villaggio-poster.jpg" alt="Julie Schatz in a black dress playing violin on a dance floor washed in pink and violet light, guests dancing around her, at a wedding reception at Il Villaggio in Carlstadt, New Jersey." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">Il Villaggio</span>
-          </button>
-          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/the-grand-2.mp4" data-poster="/assets/highlights/clips/the-grand-2-poster.jpg" data-v-title="Wedding processional violin at The Grand" data-v-desc="A wedding ceremony at The Grand seen from the guests' seats, the couple and officiant beneath crystal chandeliers while Julie Schatz plays violin for the processional." data-v-type="Wedding ceremony" data-v-place="The Grand, Totowa, New Jersey" data-v-date="2026-11" aria-label="Play video: Wedding processional violin at The Grand">
-            <img src="/assets/highlights/clips/the-grand-2-poster.jpg" alt="A wedding ceremony at The Grand seen from the guests' seats, the couple and officiant beneath crystal chandeliers while Julie Schatz plays violin for the processional." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">The Grand</span>
-          </button>
-          <button type="button" class="video-card" data-mp4="/assets/highlights/clips/sag-harbor-yacht-club-2.mp4" data-poster="/assets/highlights/clips/sag-harbor-yacht-club-2-poster.jpg" data-v-title="Evening yacht party violin, Sag Harbor Yacht Club" data-v-desc="Julie Schatz playing electric violin on the deck of a yacht after dark, candlelit tables and the lights of the harbor behind her, at Sag Harbor Yacht Club." data-v-type="Yacht party" data-v-place="Sag Harbor Yacht Club, Sag Harbor, New York" aria-label="Play video: Evening yacht party violin, Sag Harbor Yacht Club">
-            <img src="/assets/highlights/clips/sag-harbor-yacht-club-2-poster.jpg" alt="Julie Schatz playing electric violin on the deck of a yacht after dark, candlelit tables and the lights of the harbor behind her, at Sag Harbor Yacht Club." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">Sag Harbor Yacht Club</span>
-          </button>
-          <button type="button" class="video-card" data-mp4="/assets/blog/candlewood-inn/clip-4542.mp4" data-poster="/assets/blog/candlewood-inn/clip-4542-poster.jpg" data-v-title="Wedding ceremony violin at Candlewood Inn" data-v-desc="Julie Schatz in a sheer black dress playing violin on the lawn outside the round white ballroom at Candlewood Inn in Brookfield, Connecticut, during a summer wedding ceremony." data-v-type="Wedding ceremony" data-v-place="Candlewood Inn, Brookfield, Connecticut" data-v-date="2026-07" aria-label="Play video: Wedding ceremony violin at Candlewood Inn">
-            <img src="/assets/blog/candlewood-inn/clip-4542-poster.jpg" alt="Julie Schatz in a sheer black dress playing violin on the lawn outside the round white ballroom at Candlewood Inn in Brookfield, Connecticut, during a summer wedding ceremony." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-caption">Candlewood Inn</span>
-          </button>
-          <button type="button" class="video-card" data-vimeo="1075415415" data-v-title="Violin for the bride's walk down the aisle" data-v-desc="Julie Schatz playing violin beside a wall of stained glass in a chapel as the bride walks down the aisle toward the wedding party." data-v-type="Wedding ceremony" data-v-date="2025-04" aria-label="Play video: Violin for the bride's walk down the aisle">
-            <img src="/assets/highlights/1075415415.jpg" alt="Julie Schatz playing violin beside a wall of stained glass in a chapel as the bride walks down the aisle toward the wedding party." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
-          <button type="button" class="video-card" data-vimeo="1057963862" data-v-title="Club violin with a DJ" data-v-desc="Julie Schatz playing a black electric violin lined with LED light in a packed, dark nightclub, performing over a DJ's set." data-v-type="Club night" data-v-date="2025-02" aria-label="Play video: Club violin with a DJ">
-            <img src="/assets/highlights/1057963862.jpg" alt="Julie Schatz playing a black electric violin lined with LED light in a packed, dark nightclub, performing over a DJ's set." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
-          <button type="button" class="video-card" data-vimeo="1057967144" data-v-title="Cocktail hour violin in Times Square" data-v-desc="Julie Schatz in a blush dress playing electric violin among guests during a cocktail hour at a venue in Times Square, balloons and a lit bar behind her." data-v-type="Cocktail hour" data-v-place="Times Square, New York City" data-v-date="2025-02" aria-label="Play video: Cocktail hour violin in Times Square">
-            <img src="/assets/highlights/1057967144.jpg" alt="Julie Schatz in a blush dress playing electric violin among guests during a cocktail hour at a venue in Times Square, balloons and a lit bar behind her." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
-          <button type="button" class="video-card" data-vimeo="1057964770" data-v-title="Hotel piano lounge, with Tiffany Haddish" data-v-desc="Julie Schatz playing piano in a hotel lounge while Tiffany Haddish leans in beside her for an impromptu feature." data-v-type="Piano lounge" data-v-place="Hotel piano lounge" data-v-date="2025-02" aria-label="Play video: Hotel piano lounge, with Tiffany Haddish">
-            <img src="/assets/highlights/1057964770.jpg" alt="Julie Schatz playing piano in a hotel lounge while Tiffany Haddish leans in beside her for an impromptu feature." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
-          <button type="button" class="video-card" data-vimeo="1057966752" data-v-title="Outdoor wedding ceremony violin" data-v-desc="Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue." data-v-type="Wedding ceremony" data-v-date="2025-02" aria-label="Play video: Outdoor wedding ceremony violin">
-            <img src="/assets/highlights/1057966752.jpg" alt="Julie Schatz playing violin outdoors under a clear blue sky, trees and her speaker beside her, during a wedding ceremony at an estate venue." loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
-        </div>
-      </div>
-      <button class="carousel-arrow carousel-arrow-desktop" id="carouselNext" aria-label="Next">&#8250;</button>
-      <div class="carousel-mobile-nav">
-        <button class="carousel-arrow" id="carouselPrevMobile" aria-label="Previous">&#8249;</button>
-        <button class="carousel-arrow" id="carouselNextMobile" aria-label="Next">&#8250;</button>
-      </div>
-    </div>
-    <div class="highlights-cta">
-      <button class="highlights-cta-btn" id="highlightsInquiryBtn">Request A Quote</button>
-    </div>
-  </div>
-</section>
-
 <!-- VideoObject schema for the Performance Highlights, enables video
      thumbnails in Google search results and inclusion in Bing Video Search.
      Each entry uses the existing /assets/highlights/<id>.jpg as thumbnailUrl
@@ -5655,40 +5699,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 </script>
 
 <!-- Three-vertical chooser (primary conversion fork per Julie's site-update-spec) -->
-<section id="chooser" class="vertical-chooser" aria-label="Choose your event type">
-  <div class="vertical-chooser-inner">
-    <a href="/corporate-events/" class="vchoose" data-s9-home>
-      <span class="vchoose__photo"><picture><source type="image/webp" srcset="/assets/photos/julie-schatz-blacksteinway-nyc.webp"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz at a Steinway with the Manhattan skyline behind her" loading="lazy" decoding="async" style="object-position:center 30%;"></picture></span>
-      <span class="vchoose__kicker">Corporate Events</span>
-      <span class="vchoose__title">Live music built around your brand moment.</span>
-      <span class="vchoose__body">Original music scored to your brand moment, performed live. Product launches, galas, holiday parties and conferences.</span>
-      <span class="vchoose__arrow">See corporate →</span>
-    </a>
-    <a href="/private-events/" class="vchoose">
-      <span class="vchoose__photo"><picture><source type="image/webp" srcset="/assets/photos/julie-schatz-bday-party-event.webp"><img data-protect src="/assets/photos/julie-schatz-bday-party-event.webp" alt="Julie Schatz playing violin at a birthday party" loading="lazy" decoding="async" style="object-position:center 20%;"></picture></span>
-      <span class="vchoose__kicker">Private Events <span class="vchoose__price">From $725</span></span>
-      <span class="vchoose__title">The part of the night people talk about on the way home.</span>
-      <span class="vchoose__body">Milestone birthdays, mitzvahs, anniversaries and celebrations at home, at the club, or on the water.</span>
-      <span class="vchoose__arrow">See private →</span>
-    </a>
-    <a href="/weddings/" class="vchoose">
-      <span class="vchoose__photo"><picture><source type="image/webp" srcset="/assets/photos/julie-schatz-wedding-cocktail-hour-event.webp"><img data-protect src="/assets/photos/julie-schatz-wedding-cocktail-hour-event.webp" alt="Julie Schatz playing violin at an outdoor wedding cocktail hour" loading="lazy" decoding="async" style="object-position:center 20%;"></picture></span>
-      <span class="vchoose__kicker">Weddings <span class="vchoose__price">From $725</span></span>
-      <span class="vchoose__title">Ceremony, cocktail hour, reception.</span>
-      <span class="vchoose__body">From classical to the song you actually want. 255-song repertoire. Mile-band pricing from Brooklyn.</span>
-      <span class="vchoose__arrow">See weddings →</span>
-    </a>
-  </div>
-</section>
-<section class="seasonal-card" data-brief-seasonal aria-label="Holiday bookings">
-  <span class="seasonal-card__kicker">New Year's Eve 2026 and holiday 2027</span>
-  <p class="seasonal-card__title">Holiday parties and New Year's Eve</p>
-  <p class="seasonal-card__links">
-    <a href="/corporate-events/holiday-parties/">Corporate holiday parties</a>
-    <a href="/private-events/holiday-parties/">Christmas and holiday parties</a>
-    <a href="/new-years-eve-violinist-nyc/">New Year's Eve</a>
-  </p>
-</section>
 <style>
 /* Same stacking rule as .vertical-chooser: must sit above the fixed #shader-bg canvas. */
 .seasonal-card { position: relative; z-index: 10; max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; }
@@ -5824,7 +5834,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   <div class="testimonials-container">
     <div class="testimonials-heading">
       <div class="testimonials-heading-text">
-        <span class="editorial-kicker">Reviews</span>
         <h2 class="editorial-h2">In Their Words</h2>
       </div>
     </div>
@@ -5919,6 +5928,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       </div>
     </div>
     <div class="testimonials-dots" id="testimonialsDots" aria-label="Testimonial pagination"></div>
+    <div class="home-proof">
     <p class="google-reviews-link" data-gbp-reviews><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener">Read our Google reviews</a></p>
     <a class="bash-credential" href="https://www.thebash.com/violin/julie-schatz-music" target="_blank" rel="noopener">
       <img src="/assets/badges/best-of-2025.svg" alt="The Bash, Best Of 2025" width="120" height="120" loading="lazy" decoding="async">
@@ -5926,49 +5936,49 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         <span class="bash-credential-label">Certified by The Bash</span>
         <span class="bash-credential-name">Best of 2025</span>
       </div>
-    </a>>
+    </a>
+    </div>
   </div>
 </section>
 
 <section id="venues" class="venues-section" aria-label="Featured venues and service regions">
   <div class="venues-container">
     <div class="venues-heading">
-      <span class="editorial-kicker">Where Julie Plays</span>
       <h2 class="editorial-h2">Featured Venues &amp; Regions</h2>
-      <p>A selection of venues Julie has performed at across the New York tri-state. See the <a href="/venues/" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(244,239,230,0.45);text-underline-offset:3px;">full list of 47 venues</a> or browse by region below.</p>
+      <p>A selection of venues Julie has performed at across the New York tri-state. See the <a href="/venues/">full list of 47 venues</a> or browse by region below.</p>
     </div>
     <div class="venues-layout">
       <div class="venues-col">
         <h3>Featured Venues</h3>
-        <ul class="venues-list">
-          <li><a href="/wedding-violinist-oheka-castle/">Oheka Castle<span class="venues-list__city">Huntington, NY</span></a></li>
-          <li><a href="/wedding-violinist-tappan-hill-mansion/">Tappan Hill Mansion<span class="venues-list__city">Tarrytown, NY</span></a></li>
-          <li><a href="/wedding-violinist-pendry-natirar/">Pendry Natirar<span class="venues-list__city">Peapack, NJ</span></a></li>
-          <li><a href="/wedding-violinist-blue-hill-at-stone-barns/">Blue Hill at Stone Barns<span class="venues-list__city">Pocantico Hills, NY</span></a></li>
-          <li><a href="/wedding-violinist-gotham-hall/">Gotham Hall<span class="venues-list__city">New York, NY</span></a></li>
-          <li><a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel<span class="venues-list__city">Brooklyn, NY</span></a></li>
-          <li><a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate &amp; Garden<span class="venues-list__city">East Brunswick, NJ</span></a></li>
-          <li><a href="/wedding-violinist-capitale/">Capitale<span class="venues-list__city">New York, NY</span></a></li>
-          <li><a href="/wedding-violinist-the-garden-city-hotel/">The Garden City Hotel<span class="venues-list__city">Garden City, NY</span></a></li>
-          <li><a href="/wedding-violinist-falkirk-estate/">Falkirk Estate<span class="venues-list__city">Central Valley, NY</span></a></li>
+        <ul class="venues-list" data-peek-group>
+          <li><a data-peek href="/wedding-violinist-oheka-castle/">Oheka Castle<span class="venues-list__city">Huntington, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-tappan-hill-mansion/">Tappan Hill Mansion<span class="venues-list__city">Tarrytown, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-pendry-natirar/">Pendry Natirar<span class="venues-list__city">Peapack, NJ</span></a></li>
+          <li><a data-peek href="/wedding-violinist-blue-hill-at-stone-barns/">Blue Hill at Stone Barns<span class="venues-list__city">Pocantico Hills, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-gotham-hall/">Gotham Hall<span class="venues-list__city">New York, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel<span class="venues-list__city">Brooklyn, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate &amp; Garden<span class="venues-list__city">East Brunswick, NJ</span></a></li>
+          <li><a data-peek href="/wedding-violinist-capitale/">Capitale<span class="venues-list__city">New York, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-the-garden-city-hotel/">The Garden City Hotel<span class="venues-list__city">Garden City, NY</span></a></li>
+          <li><a data-peek href="/wedding-violinist-falkirk-estate/">Falkirk Estate<span class="venues-list__city">Central Valley, NY</span></a></li>
         </ul>
       </div>
       <div class="venues-col">
         <h3>By Region</h3>
-        <div class="regions-grid">
-          <a href="/wedding-violinist-nyc/">NYC</a>
-          <a href="/wedding-violinist-long-island/">Long Island</a>
-          <a href="/wedding-violinist-westchester/">Westchester</a>
-          <a href="/wedding-violinist-hudson-valley/">Hudson Valley</a>
-          <a href="/wedding-violinist-northern-nj/">Northern NJ</a>
-          <a href="/wedding-violinist-central-nj-shore/">Central NJ &amp; Shore</a>
-          <a href="/wedding-violinist-connecticut/">Fairfield County, CT</a>
+        <div class="regions-grid" data-peek-group>
+          <a data-peek href="/wedding-violinist-nyc/">NYC</a>
+          <a data-peek href="/wedding-violinist-long-island/">Long Island</a>
+          <a data-peek href="/wedding-violinist-westchester/">Westchester</a>
+          <a data-peek href="/wedding-violinist-hudson-valley/">Hudson Valley</a>
+          <a data-peek href="/wedding-violinist-northern-nj/">Northern NJ</a>
+          <a data-peek href="/wedding-violinist-central-nj-shore/">Central NJ &amp; Shore</a>
+          <a data-peek href="/wedding-violinist-connecticut/">Fairfield County, CT</a>
           <a href="/venues/">All Venues</a>
         </div>
       </div>
     </div>
     <div class="venues-cta">
-      <a href="/venues/">Browse the Full Venue List</a>
+      <a href="/venues/">Browse the full venue list</a>
     </div>
   </div>
 </section>
@@ -6015,7 +6025,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <section id="events" class="events-section">
   <div class="events-container">
     <div class="events-heading">
-      <span class="editorial-kicker">Calendar</span>
       <h2 class="editorial-h2">Upcoming Events</h2>
     </div>
     <div class="events-grid">
@@ -6061,7 +6070,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       <p class="dc-alt">Prefer to talk? <a href="sms:+16313659554">Text Julie</a> or <a href="/corporate-events/#request-call">book a 15-minute call</a>.</p>
     </div>
     <div class="events-cta">
-      <button class="events-cta-btn" id="eventsInquiryBtn">Request A Booking</button>
+      <button class="events-cta-btn" id="eventsInquiryBtn">Request a booking</button>
     </div>
   </div>
 </section>
@@ -6290,7 +6299,6 @@ window.addEventListener('load', function () {
 <section id="brands" class="brands-section">
   <div class="brands-container">
     <div class="brands-heading">
-      <span class="editorial-kicker">Featured &amp; Endorsed</span>
       <h2>The Tools She Plays.<br>The Companies She Plays For.</h2>
     </div>
     <div class="brands-row">
@@ -6323,10 +6331,9 @@ window.addEventListener('load', function () {
 <section id="listen" class="music-section">
   <div class="music-container">
     <div class="music-heading">
-      <span class="editorial-kicker">Listen</span>
       <h2 class="editorial-h2">Latest Tracks</h2>
+      <p data-brief-link>Want this live at your event? See <a href="/electric-violinist-nyc/">electric violinist for hire</a> or <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire in NYC and Long Island</a>.</p>
     </div>
-    <p data-brief-link style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);max-width:66ch;margin:0 auto 26px;text-align:center;">Want this live at your event? See <a href="/electric-violinist-nyc/" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">electric violinist for hire</a> or <a href="/jazz-violinist-nyc-long-island/" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">jazz violinist for hire in NYC and Long Island</a>.</p>
     <div class="music-player">
       <ol class="track-list" id="trackList">
 
@@ -6623,14 +6630,14 @@ window.addEventListener('load', function () {
   </div>
 </section>
 
+<div class="home-pair">
 <!-- FIRST DANCE SONG FINDER - PROMO -->
 <section id="first-dance-promo" class="first-dance-promo" aria-label="First Dance Song Finder">
   <div class="first-dance-promo__container">
     <div class="first-dance-promo__inner">
-      <span class="editorial-kicker">A Tool for Couples</span>
       <h2 class="editorial-h2">Stuck on your first dance song?</h2>
       <p>Take our 60-second quiz and get three personalized picks with reasoning for each. Built for couples planning their wedding.</p>
-      <a href="/first-dance-song-finder/" class="first-dance-promo__cta">Find your song →</a>
+      <a href="/first-dance-song-finder/" class="first-dance-promo__cta">Find your song</a>
     </div>
   </div>
 </section>
@@ -6638,7 +6645,7 @@ window.addEventListener('load', function () {
 <!-- Corporate proof block - corporate has equal weight with weddings -->
 <section id="corporate-callout" class="corporate-callout-section" aria-label="Corporate and private events">
   <div class="corporate-callout-inner">
-    <h2 class="editorial-h2" style="font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 22px;">Also playing corporate galas, brand activations, and private client events.</h2>
+    <h2 class="editorial-h2">Also playing corporate galas, brand activations, and private client events.</h2>
     <p class="corporate-callout-body">Same artist, different room. Solo violin for cocktail arrivals, jazz piano for seated dinner, and hybrid DJ + live violin for after-dinner dancing. One load-in, one contact for the coordinator. NDAs signed same-day; certificate of insurance issued within 48 hours.</p>
     <ul class="corporate-callout-trusted" aria-label="Recent credits and partners">
       <li>Ninja Tune</li>
@@ -6659,6 +6666,7 @@ window.addEventListener('load', function () {
     </div>
   </div>
 </section>
+</div>
 <style>
 .corporate-callout-section {
   /* Same as .vertical-chooser - must sit above the fixed #shader-bg canvas
@@ -6708,7 +6716,6 @@ window.addEventListener('load', function () {
 <section id="faq" class="faq-section" aria-label="Frequently asked questions">
   <div class="faq-container">
     <div class="faq-heading">
-      <span class="editorial-kicker">Frequently Asked</span>
       <h2 class="editorial-h2">Questions &amp; Answers</h2>
     </div>
     <div class="faq-list">
@@ -6767,7 +6774,7 @@ window.addEventListener('load', function () {
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "dateModified": "2026-08-12",
+  "dateModified": "2026-12-23",
   "mainEntity": [
     {
       "@type": "Question",
