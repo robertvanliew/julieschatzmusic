@@ -433,3 +433,14 @@
   .home .ts-disc-label { animation:none; }
   .home .pk-key { transition:none; }
 }
+/* Phone slideshow: slides are exactly as wide as the row (100vw also counts a
+   scrollbar, so each slide drifted further); photos run edge to edge with one
+   even wash at the bottom, under the name. */
+@media (max-width:900px) {
+  .home .marquee-section { min-height:min(96vw,520px); }
+  .home .mphoto { width:100% !important; flex:0 0 100% !important; }
+  .home .marquee-section::after { content:none; }
+  .home .marquee-section::before { top:auto; left:0; right:0; bottom:0; width:auto; height:50%; background:linear-gradient(to top, rgba(15,10,26,0.7), rgba(15,10,26,0)); }
+  .home .marquee-arrow { border-color:rgba(255,255,255,0.6); color:#fff; }
+}
+@media (min-width:600px) and (max-width:900px) { .home .marquee-section { height:82vw; min-height:0; max-height:700px; } }
