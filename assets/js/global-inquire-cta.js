@@ -35,6 +35,13 @@
     protectScript.defer = true;
     document.head.appendChild(protectScript);
   }
+  // Position bar under rows that swipe sideways on phones (assets/js/swipe-bar.js).
+  if (!document.querySelector('script[src*="swipe-bar.js"]')) {
+    var swipeScript = document.createElement('script');
+    swipeScript.src = '/assets/js/swipe-bar.js';
+    swipeScript.async = true;
+    document.head.appendChild(swipeScript);
+  }
   // "Ask to use this video or photo" pop-up (assets/js/media-request.js).
   if (!document.querySelector('script[src*="media-request.js"]')) {
     var askScript = document.createElement('script');
