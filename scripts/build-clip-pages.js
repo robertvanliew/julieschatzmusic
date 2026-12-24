@@ -166,6 +166,7 @@ ${others.map((c) => `      <li><a href="/videos/${c.slug}/">${esc(c.h1)}</a></li
 @media (max-width:760px) { .clip-layout { grid-template-columns:minmax(0, 1fr); gap:24px; } .clip-figure video { max-height:none; max-width:420px; margin:0 auto; } }
 </style>
 <link rel="stylesheet" href="/assets/css/inner-page.css">
+<link rel="stylesheet" href="/assets/css/clip-player.css">
 `;
 
   const iTitle = tpl.indexOf('<title>');
@@ -176,7 +177,7 @@ ${others.map((c) => `      <li><a href="/videos/${c.slug}/">${esc(c.h1)}</a></li
   const iMainEnd = tpl.indexOf('</main>') + '</main>'.length;
   if ([iTitle, iFonts, iPageCss, iHeadEnd, iMain, iMainEnd].some((i) => i < 0) || iPageCss < iFonts) throw new Error('template changed');
 
-  return tpl.slice(0, iTitle) + head + '\n' + tpl.slice(iFonts, iPageCss) + css + tpl.slice(iHeadEnd, iMain) + main + tpl.slice(iMainEnd);
+  return tpl.slice(0, iTitle) + head + '\n' + tpl.slice(iFonts, iPageCss) + css + tpl.slice(iHeadEnd, iMain) + main + tpl.slice(iMainEnd).replace('</body>', '<script src="/assets/js/clip-player.js" defer></script>\n</body>');
 }
 
 const tpl = fs.readFileSync(path.join(ROOT, 'photo-licensing.html'), 'utf8').replace(/\r\n/g, '\n');
