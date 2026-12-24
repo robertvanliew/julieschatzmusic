@@ -12,7 +12,7 @@
   window.jsmPeek = true;
   var CARDS = '.mp-related a, a.vchoose, a[data-peek]';
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var pages = {}, dialog, group = [], at = 0, opener, leaving = false, turn = 0;
+  var pages = {}, dialog, group = [], at = 0, opener, leaving = false, turn = 0, shown;
   var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>';
   var GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6h-2V7.4l-4.8 4.8-1.4-1.4L16.6 6H14zM10 20H4v-6h2v2.6l4.8-4.8 1.4 1.4L7.4 18H10z"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 5.3 8.3 6.7l5.3 5.3-5.3 5.3 1.4 1.4 6.7-6.7z"/></svg>';
@@ -63,7 +63,7 @@
     dialog = el('dialog', 'peek');
     dialog.setAttribute('aria-labelledby', 'peekTitle');
     dialog.innerHTML =
-      '<div class="peek__media"><div class="peek__stage"></div><div class="peek__thumbs"></div></div>' +
+      '<div class="peek__media"><div class="peek__glow" aria-hidden="true"></div><div class="peek__stage"></div><div class="peek__thumbs"></div></div>' +
       '<div class="peek__side"><div class="peek__top"><button type="button" class="peek__step peek__prev" aria-label="Previous page">' + ARROW + '</button><button type="button" class="peek__step peek__next" aria-label="Next page">' + ARROW + '</button><span class="peek__count" aria-live="polite"></span></div>' +
       '<div class="peek__text" tabindex="-1"><h2 id="peekTitle"></h2><p class="peek__lead"></p><dl class="peek__facts"></dl><div class="peek__jump"><h3>Go straight to</h3><div></div></div></div>' +
       '<div class="peek__foot"><a class="peek__go"><span>Open the full page</span>' + GO + '</a><a class="peek__date" href="/#inquire">Check your date</a></div></div>' +
@@ -103,19 +103,36 @@
       n.poster = p.src; n.src = p.video; n.setAttribute('aria-label', p.alt);
     } else {
       n = document.createElement('img');
-      n.sizes = '(max-width: 760px) 100vw, 480px';
+      n.sizes = '(max-width: 760px) 100vw, 960px';
       if (p.srcset) n.srcset = p.srcset;
       n.src = p.src; n.alt = p.alt;
     }
     n.setAttribute('data-protect', '');
     box.replaceChildren(n);
+    dialog.querySelector('.peek__glow').style.backgroundImage = p.src ? 'url("' + p.src + '")' : '';
+  }
+  // Nothing in the preview should need scrolling: use smaller text first, then
+  // leave out whole sentences and facts from the end (the full page has them all).
+  function fit(page) {
+    var box = dialog.querySelector('.peek__text'), lead = dialog.querySelector('.peek__lead'), facts = dialog.querySelector('.peek__facts');
+    var said = page.lead.replace(/([\w)]{4}[.!?])\s+(?=[A-Z])/g, '$1\n').split('\n');
+    function over() { return box.scrollHeight > box.clientHeight + 1; }
+    dialog.classList.remove('is-snug');
+    lead.textContent = page.lead;
+    facts.replaceChildren.apply(facts, page.facts.map(function (f) {
+      var d = el('div'); d.append(el('dt', '', f[0]), el('dd', '', f[1])); return d;
+    }));
+    if (over()) dialog.classList.add('is-snug');
+    while (over() && said.length > 1) { said.pop(); lead.textContent = said.join(' '); }
+    while (over() && facts.children.length > 1) facts.lastChild.remove();
   }
   function fill(card, page) {
     var q = function (s) { return dialog.querySelector(s); }, path = card.pathname, pic = card.querySelector('img');
     var photos = page && page.photos.length ? page.photos : pic ? [{ src: pic.currentSrc || pic.src, alt: pic.alt }] : [];
     dialog.classList.toggle('is-loading', !page);
     q('#peekTitle').textContent = page ? page.title : text(card.querySelector('.vchoose__title, span')) || text(card);
-    q('.peek__lead').textContent = page ? page.lead : '';
+    q('.peek__lead').textContent = '';
+    shown = page;
     q('.peek__count').textContent = group.length > 1 ? (at + 1) + ' of ' + group.length : '';
     dialog.querySelectorAll('.peek__step').forEach(function (b) { b.hidden = group.length < 2; });
     q('.peek__go').href = path;
@@ -130,12 +147,11 @@
       });
       return b;
     }));
-    q('.peek__facts').replaceChildren.apply(q('.peek__facts'), (page ? page.facts : []).map(function (f) {
-      var d = el('div'); d.append(el('dt', '', f[0]), el('dd', '', f[1])); return d;
-    }));
+    q('.peek__facts').replaceChildren();
     var links = page ? page.links : [];
     q('.peek__jump').hidden = !links.length;
     q('.peek__jump div').replaceChildren.apply(q('.peek__jump div'), links.map(function (l) { var a = el('a', '', l[0]); a.href = l[1]; return a; }));
+    if (page) fit(page);
     q('.peek__text').scrollTop = 0; dialog.scrollTop = 0;
   }
   function show() {
@@ -174,6 +190,7 @@
   // The phone's Back button closes the preview instead of leaving the page.
   function close() { if (history.state && history.state.peek) history.back(); else shut(); }
   window.addEventListener('popstate', shut);
+  window.addEventListener('resize', function () { if (dialog && dialog.open && shown) fit(shown); });
   if (history.state && history.state.peek) history.replaceState(null, '');
 
   document.addEventListener('click', function (e) {
