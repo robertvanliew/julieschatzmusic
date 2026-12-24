@@ -85,31 +85,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
-
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
   width: 100%;
@@ -248,7 +223,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -380,6 +354,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 <link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -551,53 +526,110 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <main class="region-main">
-    <span class="kicker">NYC Wedding Receptions · DJ + Live Violin</span>
-    <h1>Wedding DJ NYC, with Live Violin Over the Tracks</h1>
-    <p><strong>Reception packages from $3,500</strong>, all five boroughs. Julie Schatz is a NYC wedding DJ with a differentiator most couples don't know exists: <strong>live violin layered over the DJ set</strong>. A house drop with acoustic violin cutting through the mix. A hip-hop instrumental with real strings on top. A first-dance track with the vocal melody played live by memory instead of just recording playback. This is the hybrid DJ + live violinist experience: one artist, one load-in, unique to a small handful of musicians in NY. Julie's Soul Shades remix work has been <a href="https://soundcloud.com/ninjatune">featured by Ninja Tune</a> (10M+ combined views across TikTok and Instagram), so the DJ side isn't a hobby; it's her actual production practice, running through her own custom sets.</p>
-    <div class="region-rule"></div>
-
-    <section class="pv-strip" aria-labelledby="pvStrip">
-      <h2 class="pv-strip__h" id="pvStrip">From recent events</h2>
-      <p class="pv-strip__lede">Select a photo to see it full size.</p>
-      <div class="pv-grid pv-grid--3">
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/weddings/">Weddings</a><span aria-hidden="true">/</span><span aria-current="page">Wedding DJ NYC</span></nav>
+        <h1>Wedding DJ NYC, with Live Violin Over the Tracks</h1>
+      </div>
+      <div class="mp-media">
         <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="Julie at the edge of the reflecting pool in the Engelhard Court" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-violin-at-the-reflecting-pool/">
-          <button type="button" class="pv-open" aria-label="View larger with photo details: Julie at the edge of the reflecting pool in the Engelhard Court"><img src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp" srcset="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-480.webp 480w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp 640w" sizes="(max-width: 760px) 46vw, 280px" alt="Julie Schatz, her back to the camera in a burgundy top, plays violin at the rim of the reflecting pool while guests drift between marble and bronze sculptures under the court's glass roof" width="640" height="800" loading="lazy" decoding="async"></button>
-          <figcaption>Julie at the edge of the reflecting pool in the Engelhard Court. Photo: DJ DX</figcaption>
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Julie at the edge of the reflecting pool in the Engelhard Court"><img src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp" srcset="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-480.webp 480w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp 640w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 556px" alt="Julie Schatz, her back to the camera in a burgundy top, plays violin at the rim of the reflecting pool while guests drift between marble and bronze sculptures under the court's glass roof" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"></button>
+          <figcaption>By the reflecting pool at The Met. Photo: DJ DX</figcaption>
         </figure>
+        <div class="mp-thumbs">
         <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Reception at Il Villaggio, Carlstadt, New Jersey" data-pv-type="Wedding reception" data-pv-place="Il Villaggio, Carlstadt, New Jersey" data-pv-date="2026-09" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/il-villaggio-reception-dance-floor/">
-          <button type="button" class="pv-open" aria-label="View larger with photo details: Reception at Il Villaggio, Carlstadt, New Jersey"><img src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" loading="lazy" decoding="async"></button>
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Reception at Il Villaggio, Carlstadt, New Jersey"><img src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" loading="lazy" decoding="async"></button>
           <figcaption>Reception at Il Villaggio, Carlstadt, New Jersey</figcaption>
         </figure>
         <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
-          <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
           <figcaption>Cocktail hour on a terrace at sunset</figcaption>
         </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-blacksteinway-nyc.webp" data-pv-w="1200" data-pv-h="1490" data-pv-title="At the Steinway, Midtown at dusk" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/steinway-midtown-at-dusk/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: At the Steinway, Midtown at dusk"><img src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"></button>
+        <figcaption>At the Steinway, Midtown at dusk</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p><strong>Reception packages from $3,500</strong>, all five boroughs. Julie Schatz is a NYC wedding DJ with a differentiator most couples don't know exists: <strong>live violin layered over the DJ set</strong>. A house drop with acoustic violin cutting through the mix. A hip-hop instrumental with real strings on top. A first-dance track with the vocal melody played live by memory instead of just recording playback. This is the hybrid DJ + live violinist experience: one artist, one load-in, unique to a small handful of musicians in NY. Julie's Soul Shades remix work has been <a href="https://soundcloud.com/ninjatune">featured by Ninja Tune</a> (10M+ combined views across TikTok and Instagram), so the DJ side isn't a hobby; it's her actual production practice, running through her own custom sets.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire">Check your date</a></div>
+        <dl class="mp-facts">
+          <div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="mp-row">
+      <h2>What makes this a hybrid DJ set, not just a wedding DJ</h2>
+      <div>
+        <p>Standard wedding DJs press play. This is the same DJ set energy (full crowd control, floor-filler transitions, requested tracks), but with a live violinist (Julie) playing improvised melodies, riffs, and vocal-line lead parts over the tracks in real time. It's a moment you can point cameras at. Guests take out phones. The reception has a live performance built into it without giving up the reliable dance-floor energy of a real DJ set. Every set is custom-arranged based on the couple's playlist preferences: house, hip-hop, R&amp;B, pop, afro house, and jazz all work. This is the same live-violin-over-tracks approach Julie developed as half of Soul Shades (the duo behind the viral Nimino × Sting mashup), refined for weddings and private events.</p>
       </div>
     </section>
 
-    <h2>What makes this a hybrid DJ set, not just a wedding DJ</h2>
-    <p>Standard wedding DJs press play. This is the same DJ set energy (full crowd control, floor-filler transitions, requested tracks), but with a live violinist (Julie) playing improvised melodies, riffs, and vocal-line lead parts over the tracks in real time. It's a moment you can point cameras at. Guests take out phones. The reception has a live performance built into it without giving up the reliable dance-floor energy of a real DJ set. Every set is custom-arranged based on the couple's playlist preferences: house, hip-hop, R&amp;B, pop, afro house, and jazz all work. This is the same live-violin-over-tracks approach Julie developed as half of Soul Shades (the duo behind the viral Nimino × Sting mashup), refined for weddings and private events.</p>
+    <section class="mp-row" id="nyc-specific-logistics">
+      <h2>NYC-specific logistics</h2>
+      <div>
+        <p>The rig is designed for NYC venue reality: shared service entrances, elevator-only access to rooftops and lofts, and venue amplified-sound curfews. Load-in fits in a single Uber XL run: DJ controller, monitor, portable amp, electric violin, wireless mic, and full PA if the venue doesn't provide one. Setup is 45–60 minutes for the hybrid DJ + violin rig (longer than solo violin because of the DJ side). Ideal reception format is a 3-hour Essential set, though 4-hour and 5-hour options are available for longer receptions and afterparties. Julie also plays weddings solo violin for the ceremony and jazz piano for cocktail hour, so one artist can cover the entire event day.</p>
+      </div>
+    </section>
 
-    <h2>NYC-specific logistics</h2>
-    <p>The rig is designed for NYC venue reality: shared service entrances, elevator-only access to rooftops and lofts, and venue amplified-sound curfews. Load-in fits in a single Uber XL run: DJ controller, monitor, portable amp, electric violin, wireless mic, and full PA if the venue doesn't provide one. Setup is 45–60 minutes for the hybrid DJ + violin rig (longer than solo violin because of the DJ side). Ideal reception format is a 3-hour Essential set, though 4-hour and 5-hour options are available for longer receptions and afterparties. Julie also plays weddings solo violin for the ceremony and jazz piano for cocktail hour, so one artist can cover the entire event day.</p>
+    <section class="mp-row" id="common-questions-about-nyc-wedding-dj">
+      <h2>Common questions about NYC wedding DJ bookings</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>How much does a NYC wedding DJ cost?</h3></summary>
+            <p>Julie's hybrid DJ + live violin reception experience starts at <strong>$3,500</strong>, quoted by hours, venue and scope. Longer receptions and afterparties are at zone-based per-hour add-on rates. Full-day coverage (solo violin ceremony + jazz piano cocktail hour + hybrid DJ + violin reception) is available as a single-artist package for couples who want the entire music day handled by one performer. All five boroughs plus Hoboken and Jersey City are in the NYC zone with travel included. <a href="/wedding-violinist-pricing/">See full pricing</a></p>
+          </details>
+          <details>
+            <summary><h3>What genres can the DJ set cover?</h3></summary>
+            <p>House, hip-hop, R&amp;B, afro house, pop, jazz, indie, and dance-floor classics. Julie is a producer as well as a performer. Her Soul Shades project (with <a href="https://djdxmusic.com/">DJ DX</a>) has been featured by Ninja Tune with over 10 million cross-platform views. The DJ side of her practice isn't rented equipment and stock playlists; it's a real production catalog. Couples send a playlist reference or a Spotify shortlist during the booking process, and the set is arranged around that specific taste, with the live violin layered in on moments that fit.</p>
+          </details>
+          <details>
+            <summary><h3>What's the difference between "DJ with live violin" and just a regular DJ?</h3></summary>
+            <p>A regular DJ mixes tracks. The live-violin-over-tracks hybrid adds a real performance layer on top: melody lines played live by memory over the vocal, improvised riffs on drops, and vocal-style lead parts on ballads and first dances. Guests see a musician performing in real time, not just a DJ pressing play. It's the kind of moment couples want photos and video of, and it differs from a standard reception because it's actually a performance, not just a playlist. Julie has been running this hybrid format since forming Soul Shades with producer DJ DX.</p>
+          </details>
+          <details>
+            <summary><h3>Can one artist DJ the reception and play violin for the ceremony?</h3></summary>
+            <p>Yes, the most efficient booking pattern for NYC weddings. Solo violin for the ceremony (prelude, processional, recessional). Switch to jazz piano for cocktail hour at the same venue. Then load in the DJ rig and run the hybrid DJ + live violin set for the reception. One artist, one point of contact for the coordinator, one invoice instead of three separate ensembles. Full-day single-artist pricing is quoted directly at the time of inquiry.</p>
+          </details>
+          <details>
+            <summary><h3>Do you bring your own PA and DJ equipment?</h3></summary>
+            <p>Yes. Every NYC hybrid DJ booking includes the full rig: professional DJ controller and monitor, portable full-range PA with subwoofer for reception dance floors, wireless mics for toasts and speeches, electric violin with in-ear monitoring, and a wired XLR backline for venues that need to feed into a house system. The whole setup fits in a single Uber XL load-in run, which matters for Manhattan venues with shared service entrances and elevator-only access. Setup is 45–60 minutes from arrival to first track ready.</p>
+          </details>
+          <details>
+            <summary><h3>Can you learn our first dance song and play violin over the DJ track?</h3></summary>
+            <p>Yes, this is one of the most-booked custom moments. Julie learns the couple's first-dance song and performs the vocal-line melody live on violin over the DJ playback (either the original recording or a custom instrumental version prepared in advance). The result is a first dance that's part live performance and part original recording: the emotional weight of a real performance without giving up the version of the song the couple actually chose. Custom first-dance arrangements are +$200 per song and are set up during the booking process.</p>
+          </details>
+          <details>
+            <summary><h3>Is this the same as the DJ DX × Julie duo booking?</h3></summary>
+            <p>Related but not identical. <a href="/dj-violin-duo-nyc/">DJ DX × Julie</a> is the duo booking where DJ DX runs the DJ set while Julie performs live violin (and sometimes keyboard) on top, working as a two-person unit. The hybrid DJ + live violin booking on this page is Julie handling both the DJ role and the live violin role herself as a single artist. Duo bookings are music-forward with more dynamic range; solo hybrid bookings are lighter on rider and cost.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-    <h2>Common questions about NYC wedding DJ bookings</h2>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a NYC wedding DJ cost?</h3>
-    <p>Julie's hybrid DJ + live violin reception experience starts at <strong>$3,500</strong>, quoted by hours, venue and scope. Longer receptions and afterparties are at zone-based per-hour add-on rates. Full-day coverage (solo violin ceremony + jazz piano cocktail hour + hybrid DJ + violin reception) is available as a single-artist package for couples who want the entire music day handled by one performer. All five boroughs plus Hoboken and Jersey City are in the NYC zone with travel included. <a href="/wedding-violinist-pricing/">See full pricing →</a></p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What genres can the DJ set cover?</h3>
-    <p>House, hip-hop, R&amp;B, afro house, pop, jazz, indie, and dance-floor classics. Julie is a producer as well as a performer. Her Soul Shades project (with <a href="https://djdxmusic.com/">DJ DX</a>) has been featured by Ninja Tune with over 10 million cross-platform views. The DJ side of her practice isn't rented equipment and stock playlists; it's a real production catalog. Couples send a playlist reference or a Spotify shortlist during the booking process, and the set is arranged around that specific taste, with the live violin layered in on moments that fit.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What's the difference between "DJ with live violin" and just a regular DJ?</h3>
-    <p>A regular DJ mixes tracks. The live-violin-over-tracks hybrid adds a real performance layer on top: melody lines played live by memory over the vocal, improvised riffs on drops, and vocal-style lead parts on ballads and first dances. Guests see a musician performing in real time, not just a DJ pressing play. It's the kind of moment couples want photos and video of, and it differs from a standard reception because it's actually a performance, not just a playlist. Julie has been running this hybrid format since forming Soul Shades with producer DJ DX.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can one artist DJ the reception and play violin for the ceremony?</h3>
-    <p>Yes, the most efficient booking pattern for NYC weddings. Solo violin for the ceremony (prelude, processional, recessional). Switch to jazz piano for cocktail hour at the same venue. Then load in the DJ rig and run the hybrid DJ + live violin set for the reception. One artist, one point of contact for the coordinator, one invoice instead of three separate ensembles. Full-day single-artist pricing is quoted directly at the time of inquiry.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you bring your own PA and DJ equipment?</h3>
-    <p>Yes. Every NYC hybrid DJ booking includes the full rig: professional DJ controller and monitor, portable full-range PA with subwoofer for reception dance floors, wireless mics for toasts and speeches, electric violin with in-ear monitoring, and a wired XLR backline for venues that need to feed into a house system. The whole setup fits in a single Uber XL load-in run, which matters for Manhattan venues with shared service entrances and elevator-only access. Setup is 45–60 minutes from arrival to first track ready.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you learn our first dance song and play violin over the DJ track?</h3>
-    <p>Yes, this is one of the most-booked custom moments. Julie learns the couple's first-dance song and performs the vocal-line melody live on violin over the DJ playback (either the original recording or a custom instrumental version prepared in advance). The result is a first dance that's part live performance and part original recording: the emotional weight of a real performance without giving up the version of the song the couple actually chose. Custom first-dance arrangements are +$200 per song and are set up during the booking process.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Is this the same as the DJ DX × Julie duo booking?</h3>
-    <p>Related but not identical. <a href="/dj-violin-duo-nyc/">DJ DX × Julie</a> is the duo booking where DJ DX runs the DJ set while Julie performs live violin (and sometimes keyboard) on top, working as a two-person unit. The hybrid DJ + live violin booking on this page is Julie handling both the DJ role and the live violin role herself as a single artist. Duo bookings are music-forward with more dynamic range; solo hybrid bookings are lighter on rider and cost.</p>
+    <section class="mp-row">
+      <h2>Ready to inquire about a NYC date?</h2>
+      <div>
+        <p>Send a few details about your event and Julie will respond within 24 hours.</p>
+        <a class="mp-button" href="/#inquire">Submit an Inquiry</a>
+      </div>
+    </section>
 
+    <section class="mp-row" data-phase5-crosslinks>
+      <h2>The same DJ and violin set for NYC holiday parties and launches.</h2>
+      <div>
+        <p>A company holiday party or a brand launch wants a full dance floor as much as a reception does, and the DJ with live violin set is built for both. Julie also brings it to milestone birthdays and anniversaries around the city. Planners who handle weddings and corporate work can book every event with one contact and one contract.</p>
+        <p><a href="/corporate-events/">Corporate events</a>, <a href="/private-events/">Private events</a>, <a href="/hamptons-yacht-events/">Hamptons + yacht</a></p>
+      </div>
+    </section>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -613,25 +645,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       ]
     }
     </script>
-
-
-    <div class="region-cta">
-      <h2>Ready to inquire about a NYC date?</h2>
-      <p>Send a few details about your event and Julie will respond within 24 hours.</p>
-      <a href="/#inquire">Submit an Inquiry</a>
-    </div>
-  
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
-    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">The same DJ and violin set for NYC holiday parties and launches.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">A company holiday party or a brand launch wants a full dance floor as much as a reception does, and the DJ with live violin set is built for both. Julie also brings it to milestone birthdays and anniversaries around the city. Planners who handle weddings and corporate work can book every event with one contact and one contract.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
-    </div>
-  </section>
-
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/wedding-violinist-new-jersey/"><img data-protect src="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-480.webp 480w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp 640w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her" width="640" height="800" loading="lazy" decoding="async"><span>Wedding violinist in New Jersey</span></a>
+        <a href="/corporate-events/"><img data-protect src="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp" srcset="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-480.webp 480w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp 640w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a white top playing violin in the foreground of a bright, modern event space at The Glasshouse in New York City as guests with name badges mingle and take photos" width="640" height="800" loading="lazy" decoding="async"><span>Corporate events</span></a>
+      </div>
+    </section>
 </main>
 
   <footer class="site-footer">

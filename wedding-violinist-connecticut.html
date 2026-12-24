@@ -101,31 +101,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
-
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
   width: 100%;
@@ -264,7 +239,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -370,41 +344,6 @@ body.nav-drawer-open { overflow: hidden; }
 }
 
 /* TL;DR block: AI-citation-friendly summary at top of page */
-.tldr {
-  max-width: 780px;
-  margin: 24px 0 40px;
-  padding: 26px 32px 28px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.06) 0%, rgba(15, 10, 26, 0.5) 100%);
-  border: 1px solid var(--hairline-strong);
-  border-left: 3px solid rgba(168, 85, 247, 0.7);
-  border-radius: 3px;
-  text-align: left;
-}
-.tldr .tldr__label {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: var(--ivory);
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  border-radius: 999px;
-}
-.tldr .tldr__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tldr .tldr__list li {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
-  color: var(--ivory-dim);
-  padding-left: 18px;
-  position: relative;
-}
-.tldr .tldr__list li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: rgba(168, 85, 247, 0.9); }
-.tldr .tldr__list li strong { color: var(--ivory); font-weight: 500; }
-@media (max-width: 640px) { .tldr { padding: 22px 22px 24px; } .tldr .tldr__list li { font-size: 15px; } }
 
 </style>
 <!-- Plausible Analytics: privacy-friendly, no cookie banner required.
@@ -434,7 +373,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 <link rel="stylesheet" href="/assets/css/photo-viewer.css">
-<link rel="stylesheet" href="/assets/css/fact-panel.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -663,45 +602,66 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <main class="region-main">
-    <span class="kicker">Fairfield County, Connecticut Weddings &amp; Events</span>
-    <h1>Wedding Violinist and Wedding Musicians in Connecticut</h1>
-    <p>Julie Schatz performs Fairfield County weddings from Brooklyn studio base, covering Greenwich, Stamford, Westport, New Canaan, Darien, Norwalk, Westport, and Fairfield for ceremonies, cocktail hours, and private events. Travel to lower Fairfield County is a routine same-day round trip; bookings further into Connecticut (Candlewood Inn in Brookfield, the Litchfield Hills, the shoreline past New Haven, Mystic) are also covered with custom-quoted travel.</p>
-
-    <aside class="tldr" role="note" aria-label="Quick answer summary">
-      <span class="tldr__label">Fast Answer: Connecticut</span>
-      <ul class="tldr__list">
-        <li><strong>Coverage:</strong> Fairfield County (Greenwich, Stamford, Norwalk, Westport, Fairfield) · Litchfield County · inland CT venues (Brookfield, Danbury, New Haven area).</li>
-        <li><strong>Travel zones from Brooklyn:</strong> Zone 2 (+$100) for Greenwich · Zone 3 (+$200) for mid-Fairfield County · Zone 4 (custom) for Litchfield, Candlewood Inn, and inland CT.</li>
-        <li><strong>Ceremony pricing:</strong> from <strong>$825</strong> (Zone 2, Greenwich) · <strong>$925</strong> (Zone 3, including Stamford and Westport) · custom quote for Zone 4.</li>
-        <li><strong>Frequent CT venues:</strong> Candlewood Inn (Brookfield), Greenwich estates, Fairfield County country clubs, boutique CT wedding venues.</li>
-        <li><strong>Recent CT ceremony:</strong> July 2026 solo violin at Candlewood Inn. See the <a href="/blog/wedding-violinist-candlewood-inn-ct/" style="color:#fff;text-underline-offset:3px;">blog post with video clips</a>.</li>
-        <li><strong>Response:</strong> typically within 24 hours; peak wedding season (May–October) books 6–12 months out.</li>
-      </ul>
-    </aside>
-
-    <div class="region-rule"></div>
-    <section class="pv-strip" aria-labelledby="pvStrip">
-      <h2 class="pv-strip__h" id="pvStrip">A ceremony at Candlewood Inn</h2>
-      <p class="pv-strip__lede">July 2026, Brookfield, Connecticut. Select a photo to see it full size.</p>
-      <div class="pv-grid pv-grid--3">
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/weddings/">Weddings</a><span aria-hidden="true">/</span><span aria-current="page">Connecticut</span></nav>
+        <h1>Wedding Violinist and Wedding Musicians in Connecticut</h1>
+      </div>
+      <div class="mp-media">
         <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Ceremony at Candlewood Inn, Brookfield, Connecticut" data-pv-type="Wedding ceremony" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-date="2026-07" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/candlewood-inn-ceremony-on-the-lawn/">
-          <button type="button" class="pv-open" aria-label="View larger with photo details: Ceremony at Candlewood Inn, Brookfield, Connecticut"><img src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="640" height="800" loading="lazy" decoding="async"></button>
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Ceremony at Candlewood Inn, Brookfield, Connecticut"><img src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-720.webp 720w" sizes="(max-width: 760px) 92vw, 556px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"></button>
           <figcaption>Ceremony at Candlewood Inn, Brookfield, Connecticut</figcaption>
         </figure>
+        <div class="mp-thumbs">
         <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Guests arriving at Candlewood Inn" data-pv-type="Wedding ceremony" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-date="2026-07" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/candlewood-inn-guests-arriving/">
-          <button type="button" class="pv-open" aria-label="View larger with photo details: Guests arriving at Candlewood Inn"><img src="/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz playing electric violin on the stone path outside Candlewood Inn in Brookfield, Connecticut, as wedding guests in suits and dresses gather on the lawn behind her" width="640" height="800" loading="lazy" decoding="async"></button>
-          <figcaption>Guests arriving at Candlewood Inn</figcaption>
+          <button type="button" class="pv-open" aria-label="View larger with photo details: Guests arriving at Candlewood Inn"><img src="/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-640.webp 640w, /assets/photos/weddings/candlewood-inn-wedding-guests-arriving-violin-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz playing electric violin on the stone path outside Candlewood Inn in Brookfield, Connecticut, as wedding guests in suits and dresses gather on the lawn behind her" width="640" height="800" loading="lazy" decoding="async"></button>
+          <figcaption>Guests arriving at Candlewood Inn, Connecticut</figcaption>
         </figure>
         <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp" data-pv-w="720" data-pv-h="880" data-pv-title="The bride’s entrance, solo violin" data-pv-type="Wedding ceremony, bride’s entrance" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/bride-entrance-solo-violin/">
-          <button type="button" class="pv-open" aria-label="View larger with photo details: The bride’s entrance, solo violin"><img src="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp" srcset="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-480.webp 480w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz playing solo violin in the foreground as the bride, in a white gown, walks the garden aisle on her partner’s arm toward a white colonnaded terrace at Candlewood Inn in Brookfield, Connecticut" width="640" height="800" loading="lazy" decoding="async"></button>
-          <figcaption>The bride’s entrance, solo violin</figcaption>
+          <button type="button" class="pv-open" aria-label="View larger with photo details: The bride’s entrance, solo violin"><img src="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp" srcset="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-480.webp 480w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp 640w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-704.webp 704w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz playing solo violin in the foreground as the bride, in a white gown, walks the garden aisle on her partner’s arm toward a white colonnaded terrace at Candlewood Inn in Brookfield, Connecticut" width="640" height="800" loading="lazy" decoding="async"></button>
+          <figcaption>The bride’s entrance at Candlewood Inn, Connecticut</figcaption>
         </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Cocktail hour on a terrace at sunset</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p>Julie Schatz performs Fairfield County weddings from Brooklyn studio base, covering Greenwich, Stamford, Westport, New Canaan, Darien, Norwalk, Westport, and Fairfield for ceremonies, cocktail hours, and private events. Travel to lower Fairfield County is a routine same-day round trip; bookings further into Connecticut (Candlewood Inn in Brookfield, the Litchfield Hills, the shoreline past New Haven, Mystic) are also covered with custom-quoted travel.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire">Check your date</a><a class="mp-link" href="#prices">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Coverage</dt><dd>Fairfield County (Greenwich, Stamford, Norwalk, Westport, Fairfield); Litchfield County; inland CT venues (Brookfield, Danbury, New Haven area)</dd></div>
+          <div><dt>Travel zones from Brooklyn</dt><dd>Zone 2 (+$100) for Greenwich; Zone 3 (+$200) for mid-Fairfield County; Zone 4 (custom) for Litchfield, Candlewood Inn, and inland CT</dd></div>
+          <div><dt>Frequent CT venues</dt><dd>Candlewood Inn (Brookfield), Greenwich estates, Fairfield County country clubs, boutique CT wedding venues</dd></div>
+          <div><dt>Recent CT ceremony</dt><dd>July 2026 solo violin at Candlewood Inn. See the <a href="/blog/wedding-violinist-candlewood-inn-ct/" style="color:#fff;text-underline-offset:3px;">blog post with video clips</a></dd></div>
+          <div><dt>Response</dt><dd>Typically within 24 hours; peak wedding season (May–October) books 6–12 months out</dd></div>
+        </dl>
+      </div>
+    </div>
+    <nav class="mp-bar" aria-label="On this page"><a href="#prices">Prices</a><a href="#watch-the-ceremony">Video</a><a href="#wedding-musicians-in-connecticut-four-ways">Formats</a><a href="#logistics-for-ct-weddings">Logistics</a><a href="#about-julie">About Julie</a><a href="#common-questions-about-connecticut-bookings">Questions</a></nav>
+
+    <section class="mp-row" id="prices">
+      <h2>Connecticut prices</h2>
+      <div>
+        <div class="mp-table"><table class="mp-rates" aria-label="Wedding prices by travel zone">
+          <thead><tr><th scope="col">Service</th><th scope="col">Zone 2<br><small>20 to 40 miles</small></th><th scope="col">Zone 3<br><small>40 to 60 miles</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Ceremony</strong><span>Solo violin</span></th><td>$825</td><td>$925</td></tr>
+            <tr><th scope="row"><strong>Ceremony and cocktail hour</strong><span>Solo violin, most booked</span></th><td>$1,350</td><td>$1,450</td></tr>
+            <tr><th scope="row"><strong>Full day</strong><span>Solo violin</span></th><td>$2,250</td><td>$2,350</td></tr>
+            <tr><th scope="row"><strong>Soul Shades duo</strong><span>Violin and piano, ceremony</span></th><td>$2,975</td><td>Quoted</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mp-note">Zones are measured in miles from Brooklyn. DJ and live violin starts at $3,500. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
       </div>
     </section>
 
-    <h2>Watch the ceremony</h2>
-    <div class="clip-grid clip-grid--pair">
+    <section class="mp-row" id="watch-the-ceremony">
+      <h2>Watch the ceremony</h2>
+      <div>
+        <div class="clip-grid">
         <figure>
           <video controls playsinline preload="none" controlslist="nodownload" poster="/assets/blog/bride-aisle/bride-aisle-poster.jpg" aria-label="Julie Schatz, solo violinist, playing the bride’s entrance at Candlewood Inn, Brookfield, Connecticut"><source src="/assets/blog/bride-aisle/bride-aisle.mp4" type="video/mp4"></video>
           <figcaption>The bride’s entrance, Candlewood Inn</figcaption>
@@ -711,43 +671,109 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <figcaption>Violin at Candlewood Inn, Brookfield</figcaption>
         </figure>
     </div>
+      </div>
+    </section>
 
-    <h2 data-formats-block>Wedding musicians in Connecticut: four ways to book</h2>
-    <p>If you are comparing wedding musicians in Connecticut, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
-    <ul style="margin:0 0 18px 1.2em;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(17px, 1.4vw, 20px);line-height:1.65;color:var(--ivory-dim);max-width:64ch;">
-      <li><strong style="color:#fff;font-weight:400;">Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
-      <li><strong style="color:#fff;font-weight:400;">Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
-      <li><strong style="color:#fff;font-weight:400;">Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
-      <li><strong style="color:#fff;font-weight:400;">DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
-    </ul>
-    <p>Julie played a July 2026 ceremony at Candlewood Inn in Brookfield. You can read about it in <a href="/blog/wedding-violinist-candlewood-inn-ct/">the Candlewood Inn wedding write-up</a>. The <a href="/venues/">venues page</a> has the full list. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="wedding-musicians-in-connecticut-four-ways">
+      <h2 data-formats-block>Wedding musicians in Connecticut: four ways to book</h2>
+      <div>
+        <p>If you are comparing wedding musicians in Connecticut, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
+        <ul class="mp-list">
+          <li><strong>Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
+          <li><strong>Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
+          <li><strong>Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
+          <li><strong>DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
+        </ul>
+        <p>Julie played a July 2026 ceremony at Candlewood Inn in Brookfield. You can read about it in <a href="/blog/wedding-violinist-candlewood-inn-ct/">the Candlewood Inn wedding write-up</a>. The <a href="/venues/">venues page</a> has the full list. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>What CT couples are asking for right now</h2>
+      <div>
+        <p>What Connecticut couples are asking for right now: a refined classical and jazz repertoire for ceremonies in stately venues, with one or two contemporary surprises for the recessional or first dance. Custom arrangements outside the existing repertoire are an add-on (+$200 per song) and especially popular for CT bookings; couples often have a specific song from their relationship history they want reimagined for solo violin or piano.</p>
+      </div>
+    </section>
 
-    <h2>What CT couples are asking for right now</h2>
-    <p>What Connecticut couples are asking for right now: a refined classical and jazz repertoire for ceremonies in stately venues, with one or two contemporary surprises for the recessional or first dance. Custom arrangements outside the existing repertoire are an add-on (+$200 per song) and especially popular for CT bookings; couples often have a specific song from their relationship history they want reimagined for solo violin or piano.</p>
+    <section class="mp-row" id="logistics-for-ct-weddings">
+      <h2>Logistics for CT weddings</h2>
+      <div>
+        <p>Connecticut venues skew historic: 18th-century inns, mid-century country clubs, restored barns, and shoreline estates. Most have in-house pianos (typically uprights, occasionally a baby grand), so cocktail-hour piano sets often happen on the venue's instrument with a same-day tuning. For ceremonies, the acoustic violin reads beautifully in stone-and-wood spaces. Outdoor ceremonies on shoreline lawns and Litchfield estate gardens are common; weather contingency for the keyboard rig is part of every booking conversation.</p>
+      </div>
+    </section>
 
-    <h2>Logistics for CT weddings</h2>
-    <p>Connecticut venues skew historic: 18th-century inns, mid-century country clubs, restored barns, and shoreline estates. Most have in-house pianos (typically uprights, occasionally a baby grand), so cocktail-hour piano sets often happen on the venue's instrument with a same-day tuning. For ceremonies, the acoustic violin reads beautifully in stone-and-wood spaces. Outdoor ceremonies on shoreline lawns and Litchfield estate gardens are common; weather contingency for the keyboard rig is part of every booking conversation.</p>
+    <section class="mp-row" id="about-julie">
+      <h2>About Julie Schatz</h2>
+      <div>
+        <dl class="mp-facts"><div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
+          <div><dt>Studied</dt><dd>Bachelor’s degree in jazz theory and performance, SUNY New Paltz</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+          <div><dt>Listen</dt><dd><a href="https://open.spotify.com/artist/5mCOW7fUfkmr8KoxRxI90O" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/artist/julie-schatz/1541144774" rel="noopener">Apple Music</a></dd></div>
+          <div><dt>Records</dt><dd><a href="https://musicbrainz.org/artist/efbf3af5-4da0-418a-b788-8e24a7069147" rel="noopener">MusicBrainz</a>, <a href="https://isni.org/isni/0000000523977604" rel="noopener">ISNI 0000 0005 2397 7604</a></dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <h2>Common questions about Connecticut bookings</h2>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a wedding violinist cost for a Connecticut wedding?</h3>
-    <p>Pricing is zone-based. Greenwich is Zone 2: wedding ceremony $825, ceremony + cocktail $1,350, full-day soloist (ceremony + cocktail + dinner) $2,250. Stamford, Westport, New Canaan and Darien are Zone 3: ceremony $925, ceremony + cocktail $1,450, full-day soloist $2,350. The Soul Shades violin-and-piano duo starts at $2,875 (NYC) / $2,975 (Greenwich/zone) for ceremony, or $3,825 / $3,925 for ceremony + cocktail. The <a href="https://djdxmusic.com/">DJ DX</a> × Julie duo (DJ + live violin) starts at $3,500. The shoreline past New Haven, Mystic, the eastern shoreline, and the Litchfield Hills are custom-quoted based on venue distance. <a href="/wedding-violinist-pricing/">See full rate sheet →</a></p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you play at Greenwich and Westport weddings?</h3>
-    <p>The Greenwich/Westport shoreline is a regular part of the calendar, with bookings at private estates, country clubs, and shoreline boutique hotels. Travel from Brooklyn is roughly 60–75 minutes by car. A ceremony is $825 in Greenwich and $925 in Stamford, Westport, New Canaan and Darien, with travel already included.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you charge a travel fee for Connecticut weddings?</h3>
-    <p>Travel is already built into the price. Greenwich is Zone 2, with a flat $100 included. Stamford, Westport, New Canaan and Darien are Zone 3, with a flat $200 included. For events farther into Connecticut (the Litchfield Hills, the eastern shoreline past New Haven, Mystic, Hartford), the booking is custom-quoted based on venue distance. Please confirm the venue address at the time of inquiry so the quote reflects the correct zone.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How far in advance should we book a CT wedding violinist?</h3>
-    <p>For Saturday weddings in peak season (May–October) at popular Connecticut estate venues and shoreline properties, 6–12 months out is typical. Off-season bookings, weeknight events, and intimate ceremonies often work on shorter timelines.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you learn a custom song for our CT ceremony or first dance?</h3>
-    <p>Almost always, yes. Custom arrangements are especially popular with Connecticut couples: pop, R&amp;B, indie, and classical songs reimagined for solo violin or piano. Every booking includes up to 3 song requests from the existing repertoire; custom arrangements outside the repertoire are an add-on (+$200 per song). An instrumental-only version of a repertoire song is +$125, or both for +$300. Send the song reference as early as possible so there's time to prepare a proper arrangement.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you bring your own sound system / PA?</h3>
-    <p>Yes. For ceremonies in CT's stone-and-wood spaces, acoustic violin often carries the room without amplification. For larger venues, outdoor lawns, and shoreline ceremonies, a low-profile, high-fidelity PA is included along with wireless lavalier mics for officiants and vows when needed. Most CT venues have an in-house piano (typically upright, occasionally a baby grand), so cocktail-hour piano sets often happen on the venue's instrument with a same-day tuning.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What Connecticut venues has Julie performed at?</h3>
-    <p>Confirmed Connecticut bookings include Candlewood Inn in Brookfield, a lakefront venue popular for outdoor ceremonies and waterfront cocktail hours. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>, and new Connecticut venues are added as the calendar fills. If your Fairfield County or further-CT venue is not on the list, send an inquiry; Julie regularly performs at first-time venues throughout the state.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What wedding musicians can we book in Connecticut?</h3>
-    <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="common-questions-about-connecticut-bookings">
+      <h2>Common questions about Connecticut bookings</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>How much does a wedding violinist cost for a Connecticut wedding?</h3></summary>
+            <p>Pricing is zone-based. Greenwich is Zone 2: wedding ceremony $825, ceremony + cocktail $1,350, full-day soloist (ceremony + cocktail + dinner) $2,250. Stamford, Westport, New Canaan and Darien are Zone 3: ceremony $925, ceremony + cocktail $1,450, full-day soloist $2,350. The Soul Shades violin-and-piano duo starts at $2,875 (NYC) / $2,975 (Greenwich/zone) for ceremony, or $3,825 / $3,925 for ceremony + cocktail. The <a href="https://djdxmusic.com/">DJ DX</a> × Julie duo (DJ + live violin) starts at $3,500. The shoreline past New Haven, Mystic, the eastern shoreline, and the Litchfield Hills are custom-quoted based on venue distance. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+          </details>
+          <details>
+            <summary><h3>Do you play at Greenwich and Westport weddings?</h3></summary>
+            <p>The Greenwich/Westport shoreline is a regular part of the calendar, with bookings at private estates, country clubs, and shoreline boutique hotels. Travel from Brooklyn is roughly 60–75 minutes by car. A ceremony is $825 in Greenwich and $925 in Stamford, Westport, New Canaan and Darien, with travel already included.</p>
+          </details>
+          <details>
+            <summary><h3>Do you charge a travel fee for Connecticut weddings?</h3></summary>
+            <p>Travel is already built into the price. Greenwich is Zone 2, with a flat $100 included. Stamford, Westport, New Canaan and Darien are Zone 3, with a flat $200 included. For events farther into Connecticut (the Litchfield Hills, the eastern shoreline past New Haven, Mystic, Hartford), the booking is custom-quoted based on venue distance. Please confirm the venue address at the time of inquiry so the quote reflects the correct zone.</p>
+          </details>
+          <details>
+            <summary><h3>How far in advance should we book a CT wedding violinist?</h3></summary>
+            <p>For Saturday weddings in peak season (May–October) at popular Connecticut estate venues and shoreline properties, 6–12 months out is typical. Off-season bookings, weeknight events, and intimate ceremonies often work on shorter timelines.</p>
+          </details>
+          <details>
+            <summary><h3>Can you learn a custom song for our CT ceremony or first dance?</h3></summary>
+            <p>Almost always, yes. Custom arrangements are especially popular with Connecticut couples: pop, R&amp;B, indie, and classical songs reimagined for solo violin or piano. Every booking includes up to 3 song requests from the existing repertoire; custom arrangements outside the repertoire are an add-on (+$200 per song). An instrumental-only version of a repertoire song is +$125, or both for +$300. Send the song reference as early as possible so there's time to prepare a proper arrangement.</p>
+          </details>
+          <details>
+            <summary><h3>Do you bring your own sound system / PA?</h3></summary>
+            <p>Yes. For ceremonies in CT's stone-and-wood spaces, acoustic violin often carries the room without amplification. For larger venues, outdoor lawns, and shoreline ceremonies, a low-profile, high-fidelity PA is included along with wireless lavalier mics for officiants and vows when needed. Most CT venues have an in-house piano (typically upright, occasionally a baby grand), so cocktail-hour piano sets often happen on the venue's instrument with a same-day tuning.</p>
+          </details>
+          <details>
+            <summary><h3>What Connecticut venues has Julie performed at?</h3></summary>
+            <p>Confirmed Connecticut bookings include Candlewood Inn in Brookfield, a lakefront venue popular for outdoor ceremonies and waterfront cocktail hours. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>, and new Connecticut venues are added as the calendar fills. If your Fairfield County or further-CT venue is not on the list, send an inquiry; Julie regularly performs at first-time venues throughout the state.</p>
+          </details>
+          <details>
+            <summary><h3>What wedding musicians can we book in Connecticut?</h3></summary>
+            <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+          </details>
+        </div>
+        <p class="mp-note" data-gbp-reviews><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener">Read our Google reviews</a></p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>Ready to inquire about a CT date?</h2>
+      <div>
+        <p>Send a few details about your event and Julie will respond within 24 hours.</p>
+        <a class="mp-button" href="/#inquire">Submit an Inquiry</a>
+      </div>
+    </section>
 
+    <section class="mp-row" data-phase5-crosslinks>
+      <h2>Live violin and piano for Connecticut private parties and client dinners.</h2>
+      <div>
+        <p>Greenwich and Westport estates host plenty of parties besides weddings. Julie plays milestone birthdays, anniversaries and client dinners along the Connecticut shoreline, with instrumental violin or piano kept low enough for conversation. If your firm books a company event as well as a wedding, one contact and one contract covers both.</p>
+        <p><a href="/corporate-events/">Corporate events</a>, <a href="/private-events/">Private events</a>, <a href="/hamptons-yacht-events/">Hamptons + yacht</a></p>
+      </div>
+    </section>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -763,27 +789,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       ]
     }
     </script>
-
-
-    <p data-gbp-reviews style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);text-align:center;margin:28px auto;"><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">Read our Google reviews</a></p>
-
-    <div class="region-cta">
-      <h2>Ready to inquire about a CT date?</h2>
-      <p>Send a few details about your event and Julie will respond within 24 hours.</p>
-      <a href="/#inquire">Submit an Inquiry</a>
-    </div>
-  
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
-    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">Live violin and piano for Connecticut private parties and client dinners.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">Greenwich and Westport estates host plenty of parties besides weddings. Julie plays milestone birthdays, anniversaries and client dinners along the Connecticut shoreline, with instrumental violin or piano kept low enough for conversation. If your firm books a company event as well as a wedding, one contact and one contract covers both.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
-    </div>
-  </section>
-
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/wedding-pianist-nj-nyc/"><img data-protect src="/assets/photos/julie-schatz-steinway-2026.webp" alt="Julie Schatz in a short black dress seated at a white Steinway grand piano on a dark set, a small table lamp glowing beside her" width="1200" height="1586" loading="lazy" decoding="async"><span>Wedding pianist</span></a>
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+        <a href="/weddings/"><img data-protect src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"><span>Weddings</span></a>
+      </div>
+    </section>
 </main>
 
   <footer class="site-footer">

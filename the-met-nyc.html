@@ -187,38 +187,7 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:13px; letter-spacing:0.35em; text-transform:uppercase; color:rgba(255,255,255,0.95); text-decoration:none; transition:color 0.3s ease; }
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 8px; text-wrap:pretty; }
-main.region-main h3 { font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-soft); margin:28px 0 14px; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; }
-main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
 /* Venue list, clean, scannable, two columns on desktop */
-.venue-section { margin-top:36px; padding-top:32px; border-top:1px solid var(--hairline); }
-.venue-section:first-of-type { margin-top:48px; }
-.venue-section h2 { margin-top:0 !important; margin-bottom:6px !important; }
-.venue-sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:18px; color:var(--ivory-soft); margin-bottom:22px; }
-.venue-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px 36px; }
-.venue-list li { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(17px,1.35vw,19px); line-height:1.4; color:var(--ivory); padding:6px 0; border-bottom:1px solid var(--hairline); }
-.venue-list .venue-city { display:block; font-style:italic; font-weight:300; font-size:14px; color:var(--ivory-soft); margin-top:2px; letter-spacing:0.02em; }
-.venue-list a { color:inherit; text-decoration:underline; text-decoration-color:rgba(212,184,114,0.4); text-underline-offset:4px; transition:color 0.3s ease, text-decoration-color 0.3s ease; }
-.venue-list a:hover { color:#d4b872; text-decoration-color:#d4b872; }
-.venue-list a:focus-visible { outline:2px solid #d4b872; outline-offset:3px; }
-@media (max-width:680px) { .venue-list { grid-template-columns:1fr; gap:8px 0; } }
-
-.region-cta { margin-top:80px; padding:48px 32px; background:rgba(15,10,26,0.55); border:1px solid var(--hairline-strong); border-radius:8px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.hero-actions { margin:8px 0 8px; }
-.cta-primary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:14px 30px; font-family:'Inter',sans-serif; font-size:15px; font-weight:500; color:#fff; background:linear-gradient(90deg,#7B2CBF,#9333ea); border:0; border-radius:999px; text-decoration:none; box-shadow:0 10px 22px -12px rgba(0,0,0,0.75); transition:background 0.2s ease; cursor:pointer; }
-.cta-primary:hover { background:linear-gradient(90deg,#6a24a8,#8b2fe0); }
-.cta-primary:focus-visible { outline:2px solid #d4b872; outline-offset:3px; }
 
 .site-footer { width:100%; padding:96px 48px 48px; position:relative; z-index:10; background:transparent; border-top:1px solid var(--hairline); margin-top:auto; }
 .footer-container { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:44px; text-align:center; }
@@ -255,7 +224,6 @@ main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration
 @media (min-width:769px) and (max-width:1024px) { .site-footer .footer-sitemap { grid-template-columns:repeat(3, minmax(0,1fr)); } }
 
 @media (max-width:768px) {
-  main.region-main { padding:140px 24px 80px; }
   nav.site-nav { position:relative; padding:14px 16px; justify-content:center; }
   .nav-logo { display:none; }
   .nav-links { position:relative; left:auto; transform:none; gap:8px 14px; flex-wrap:wrap; justify-content:center; width:100%; padding:0; }
@@ -353,6 +321,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/lead-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 <link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 <style>
 /* Shared by the release and event pages: plain labels, no tracked capitals. */
 main.region-main h3 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:22px; letter-spacing:0; text-transform:none; color:var(--ivory); margin:28px 0 8px; }
@@ -566,46 +535,67 @@ figcaption a:focus-visible { outline:2px solid #d4b872; outline-offset:2px; }
     </div>
   </div>
 
-  <main class="region-main">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/venues/">Venues</a><span aria-hidden="true">/</span><span aria-current="page">The Met</span></nav>
-    <h1>Violinist at The Met, Charles Engelhard Court</h1>
-    <p>On December 16, 2026, Julie played live violin for <strong>Baron Capital's holiday party</strong> at <strong>The Metropolitan Museum of Art</strong>. The party took over the Charles Engelhard Court, the skylit sculpture hall at the heart of the American Wing, and Julie performed as Soul Shades with DJ DX. The booking came through Scarlett Entertainment.</p>
-    <p><a href="/#inquire" class="cta-primary" style="text-decoration:none">Check your date</a></p>
-
-    <div class="split">
-      <figure class="pv-figure" data-pv-group="met" data-pv-full="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="Julie at the edge of the reflecting pool in the Engelhard Court" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-violin-at-the-reflecting-pool/">
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/venues/">Venues</a><span aria-hidden="true">/</span><span aria-current="page">The Met</span></nav>
+        <h1>Violinist at The Met, Charles Engelhard Court</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="met" data-pv-full="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="Julie at the edge of the reflecting pool in the Engelhard Court" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-violin-at-the-reflecting-pool/">
         <button type="button" class="pv-open" aria-label="View larger with photo details: Julie at the edge of the reflecting pool in the Engelhard Court"><img src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-1200.webp" alt="Julie Schatz, her back to the camera in a burgundy top, plays violin at the rim of the reflecting pool while guests drift between marble and bronze sculptures under the court's glass roof" width="1200" height="1500" fetchpriority="high" decoding="async"></button>
-        <figcaption>Julie at the edge of the reflecting pool in the Engelhard Court. Photo: DJ DX</figcaption>
+        <figcaption>By the reflecting pool at The Met. Photo: DJ DX</figcaption>
       </figure>
-      <figure class="pv-figure" data-pv-group="met" data-pv-full="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="The party under Saint-Gaudens’ gilded Diana" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-party-under-diana/">
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="met" data-pv-full="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="The party under Saint-Gaudens’ gilded Diana" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-party-under-diana/">
         <button type="button" class="pv-open" aria-label="View larger with photo details: The party under Saint-Gaudens’ gilded Diana"><img src="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-1200.webp" alt="Guests gathered beneath the gilded Diana on her column, with the lit classical facade of the American Wing behind them and the fountain pool in front" width="1200" height="1500" loading="lazy" decoding="async"></button>
-        <figcaption>The party under Saint-Gaudens’ gilded Diana. Photo: DJ DX</figcaption>
+        <figcaption>The party under the gilded Diana at The Met. Photo: DJ DX</figcaption>
       </figure>
-    </div>
-
-    <h2>Violin that moves with the room</h2>
-    <p>A sculpture court is not a ballroom. Guests stand and walk between marble and bronze, so music from one corner never reaches everyone. Julie played on her feet and kept moving: around the rim of the pool, between the sculpture plinths and past the lounge tables, so the violin found guests wherever they were. DJ DX held the groove from his booth under the Tiffany loggia, across the water, and the two played as one set.</p>
-
-    <div class="split split-wide">
-      <figure class="pv-figure" data-pv-group="met" data-pv-courtesy="Scarlett Entertainment" data-pv-full="/assets/met/met-violin-beside-the-dj-booth-full.webp" data-pv-w="2062" data-pv-h="1563" data-pv-title="Julie's violin next to DJ DX's decks at The Met" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Julie's violin next to DJ DX's decks at The Met"><img src="/assets/met/met-violin-beside-the-dj-booth-1200.webp" srcset="/assets/met/met-violin-beside-the-dj-booth-640.webp 640w, /assets/met/met-violin-beside-the-dj-booth-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 400px" alt="A violin raised at the edge of the reflecting pool: Julie Schatz plays a few steps from DJ DX at his white booth, under hanging lanterns and a stained glass landscape window in The Met's American Wing" width="1200" height="910" loading="lazy" decoding="async"></button>
+        <figure class="pv-figure" data-pv-group="met" data-pv-courtesy="Scarlett Entertainment" data-pv-full="/assets/met/met-violin-beside-the-dj-booth-full.webp" data-pv-w="2062" data-pv-h="1563" data-pv-title="Julie's violin next to DJ DX's decks at The Met" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Julie's violin next to DJ DX's decks at The Met"><img src="/assets/met/met-violin-beside-the-dj-booth-1200.webp" srcset="/assets/met/met-violin-beside-the-dj-booth-640.webp 640w, /assets/met/met-violin-beside-the-dj-booth-1200.webp 1200w" sizes="(max-width: 760px) 30vw, 175px" alt="A violin raised at the edge of the reflecting pool: Julie Schatz plays a few steps from DJ DX at his white booth, under hanging lanterns and a stained glass landscape window in The Met's American Wing" width="1200" height="910" loading="lazy" decoding="async"></button>
         <figcaption>Violin and decks side by side beneath the Tiffany loggia: Julie with DJ DX. Photo courtesy of Scarlett Entertainment</figcaption>
       </figure>
-      <figure class="pv-figure" data-pv-group="met" data-pv-courtesy="Scarlett Entertainment" data-pv-full="/assets/met/met-engelhard-court-before-the-party-full.webp" data-pv-w="2370" data-pv-h="1484" data-pv-title="The Engelhard Court before the guests arrived" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: The Engelhard Court before the guests arrived"><img src="/assets/met/met-engelhard-court-before-the-party-1200.webp" srcset="/assets/met/met-engelhard-court-before-the-party-640.webp 640w, /assets/met/met-engelhard-court-before-the-party-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 400px" alt="The room the violin would fill: the Engelhard Court before the doors opened, round tables dressed in deep green standing among white marble and dark bronze sculptures, Diana gleaming on her column and the old stone facade glowing under the skylight" width="1200" height="752" loading="lazy" decoding="async"></button>
+        <figure class="pv-figure" data-pv-group="met" data-pv-courtesy="Scarlett Entertainment" data-pv-full="/assets/met/met-engelhard-court-before-the-party-full.webp" data-pv-w="2370" data-pv-h="1484" data-pv-title="The Engelhard Court before the guests arrived" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: The Engelhard Court before the guests arrived"><img src="/assets/met/met-engelhard-court-before-the-party-1200.webp" srcset="/assets/met/met-engelhard-court-before-the-party-640.webp 640w, /assets/met/met-engelhard-court-before-the-party-1200.webp 1200w" sizes="(max-width: 760px) 30vw, 175px" alt="The room the violin would fill: the Engelhard Court before the doors opened, round tables dressed in deep green standing among white marble and dark bronze sculptures, Diana gleaming on her column and the old stone facade glowing under the skylight" width="1200" height="752" loading="lazy" decoding="async"></button>
         <figcaption>Before the first note: the court, set and waiting for the party. Photo courtesy of Scarlett Entertainment</figcaption>
       </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p>On December 16, 2026, Julie played live violin for <strong>Baron Capital's holiday party</strong> at <strong>The Metropolitan Museum of Art</strong>. The party took over the Charles Engelhard Court, the skylit sculpture hall at the heart of the American Wing, and Julie performed as Soul Shades with DJ DX. The booking came through Scarlett Entertainment.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire">Check your date</a></div>
+        <dl class="mp-facts">
+          <div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+        </dl>
+      </div>
     </div>
 
-    <h2>What the client said</h2>
-    <figure class="met-quote">
+    <section class="mp-row">
+      <h2>Violin that moves with the room</h2>
+      <div>
+        <p>A sculpture court is not a ballroom. Guests stand and walk between marble and bronze, so music from one corner never reaches everyone. Julie played on her feet and kept moving: around the rim of the pool, between the sculpture plinths and past the lounge tables, so the violin found guests wherever they were. DJ DX held the groove from his booth under the Tiffany loggia, across the water, and the two played as one set.</p>
+      </div>
+    </section>
+
+    <section class="mp-row">
+      <h2>What the client said</h2>
+      <div>
+        <figure class="mp-quote">
       <blockquote><p>“[Our client] said you were the perfect fit for The Met and made a point of mentioning how lovely you both were and how sharp you looked.”</p></blockquote>
       <figcaption>Camille Baron, Scarlett Entertainment. Passed on after the party. This was a DJ and live violin booking with DJ DX, so “you both” means Julie and DJ DX.</figcaption>
     </figure>
-    <p>DJ DX and Julie tell the story from the booth's side too: read <a href="https://soulshadesmusic.com/events/live-violin-the-met-engelhard-court">the duo's account of the night</a> on the Soul Shades site.</p>
+        <p>DJ DX and Julie tell the story from the booth's side too: read <a href="https://soulshadesmusic.com/events/live-violin-the-met-engelhard-court">the duo's account of the night</a> on the Soul Shades site.</p>
+      </div>
+    </section>
 
-    <h2>From the night</h2>
-    <div class="media-grid">
+    <section class="mp-row" id="from-the-night">
+      <h2>From the night</h2>
+      <div>
+        <div class="clip-grid">
       <figure>
         <video controls playsinline preload="none" poster="/assets/met/met-engelhard-court-julie-schatz-violin-poster.jpg" aria-label="Julie Schatz, violinist, at the reflecting pool during Baron Capital's holiday party at The Met"><source src="/assets/met/met-engelhard-court-julie-schatz-violin.mp4" type="video/mp4"></video>
         <figcaption>Julie on violin beside the reflecting pool. <a href="/videos/met-violin-at-the-reflecting-pool/">Watch on its own page</a></figcaption>
@@ -619,17 +609,33 @@ figcaption a:focus-visible { outline:2px solid #d4b872; outline-offset:2px; }
         <figcaption>Among the guests. <a href="/videos/met-violin-among-the-guests/">Watch on its own page</a></figcaption>
       </figure>
     </div>
+      </div>
+    </section>
 
-    <h2>Booking music for a party at The Met, or any museum?</h2>
-    <p>Every museum sets its own rules for load-in, volume and how close a performer may stand to the art, and the evening's schedule tends to bend around speeches. Julie sorts all of that out with the venue's events team and your planner. Planning a company party, a gala or a private event in a landmark room? Send the date and the venue, and Julie will reply within 24 hours.</p>
-    <ul class="page-links">
-      <li><a href="/corporate-events/holiday-parties/">Corporate holiday parties</a></li>
-      <li><a href="/corporate-events/">Corporate events</a></li>
-      <li><a href="/dj-violin-duo-nyc/">DJ and live violin duo</a></li>
-      <li><a href="/venues/">All venues</a></li>
-    </ul>
-    <p><a href="/#inquire" class="cta-primary" style="text-decoration:none">Check your date</a></p>
-  </main>
+    <section class="mp-row">
+      <h2>Booking music for a party at The Met, or any museum?</h2>
+      <div>
+        <p>Every museum sets its own rules for load-in, volume and how close a performer may stand to the art, and the evening's schedule tends to bend around speeches. Julie sorts all of that out with the venue's events team and your planner. Planning a company party, a gala or a private event in a landmark room? Send the date and the venue, and Julie will reply within 24 hours.</p>
+        <ul class="mp-list">
+          <li><a href="/corporate-events/holiday-parties/">Corporate holiday parties</a></li>
+          <li><a href="/corporate-events/">Corporate events</a></li>
+          <li><a href="/dj-violin-duo-nyc/">DJ and live violin duo</a></li>
+          <li><a href="/venues/">All venues</a></li>
+        </ul>
+        <p><a href="/#inquire" class="mp-button">Check your date</a></p>
+      </div>
+    </section>
+
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/corporate-events/"><img data-protect src="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp" srcset="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-480.webp 480w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp 640w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a white top playing violin in the foreground of a bright, modern event space at The Glasshouse in New York City as guests with name badges mingle and take photos" width="640" height="800" loading="lazy" decoding="async"><span>Corporate events</span></a>
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+        <a href="/private-events/"><img data-protect src="/assets/photos/julie-schatz-bday-party-event.webp" alt="Julie Schatz in a sequined silver dress playing violin on a pink monogrammed dance floor at a birthday party, two performers in white feathered showgirl costumes behind her" width="1029" height="1528" loading="lazy" decoding="async"><span>Private events</span></a>
+      </div>
+    </section>
+</main>
 
   <footer class="site-footer">
     <div class="footer-container">

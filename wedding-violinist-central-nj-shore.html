@@ -117,31 +117,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
-
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
   width: 100%;
@@ -280,7 +255,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -386,41 +360,6 @@ body.nav-drawer-open { overflow: hidden; }
 }
 
 /* TL;DR block: AI-citation-friendly summary at top of page */
-.tldr {
-  max-width: 780px;
-  margin: 24px 0 40px;
-  padding: 26px 32px 28px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.06) 0%, rgba(15, 10, 26, 0.5) 100%);
-  border: 1px solid var(--hairline-strong);
-  border-left: 3px solid rgba(168, 85, 247, 0.7);
-  border-radius: 3px;
-  text-align: left;
-}
-.tldr .tldr__label {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: var(--ivory);
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  border-radius: 999px;
-}
-.tldr .tldr__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tldr .tldr__list li {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
-  color: var(--ivory-dim);
-  padding-left: 18px;
-  position: relative;
-}
-.tldr .tldr__list li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: rgba(168, 85, 247, 0.9); }
-.tldr .tldr__list li strong { color: var(--ivory); font-weight: 500; }
-@media (max-width: 640px) { .tldr { padding: 22px 22px 24px; } .tldr .tldr__list li { font-size: 15px; } }
 
 </style>
 <!-- Plausible Analytics: privacy-friendly, no cookie banner required.
@@ -449,6 +388,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <script src="/assets/js/meta-conversions.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -509,60 +450,162 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <main class="region-main">
-    <span class="kicker">Central NJ &amp; Jersey Shore Weddings</span>
-    <h1>Wedding Musicians in Central New Jersey and at the Jersey Shore</h1>
-    <p>Julie Schatz performs Central New Jersey and Jersey Shore weddings from Brooklyn studio base, covering Monmouth, Middlesex, and Ocean Counties for ceremonies, cocktail hours, and private events. Featured venues include Shadowbrook at Shrewsbury, The Gramercy at Lakeside Manor in Hazlet, and The Wave Resort in Long Branch, with regular bookings at venues across Asbury Park, Red Bank, Freehold, and the surrounding shore towns.</p>
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/weddings/">Weddings</a><span aria-hidden="true">/</span><span aria-current="page">Central NJ and the Shore</span></nav>
+        <h1>Wedding Musicians in Central New Jersey and at the Jersey Shore</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 556px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"></button>
+        <figcaption>Cocktail hour on a terrace at sunset</figcaption>
+      </figure>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="The ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-ceremony-from-the-violin/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: The ceremony at The Grand"><img src="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-480.webp 480w, /assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-640.webp 640w, /assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="A wedding ceremony at The Grand in Totowa, New Jersey, seen from where Julie Schatz stands playing violin: guests seated in rows face the couple and officiant at an ivory altar under crystal chandeliers" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>The ceremony at The Grand, Totowa NJ</figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Before the ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-before-the-ceremony/">
+            <button type="button" class="pv-open" aria-label="View larger with photo details: Before the ceremony at The Grand"><img src="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-480.webp 480w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp 640w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her" width="640" height="800" loading="lazy" decoding="async"></button>
+            <figcaption>Before the ceremony at The Grand, Totowa NJ</figcaption>
+          </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-blacksteinway-nyc.webp" data-pv-w="1200" data-pv-h="1490" data-pv-title="At the Steinway, Midtown at dusk" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/steinway-midtown-at-dusk/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: At the Steinway, Midtown at dusk"><img src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"></button>
+        <figcaption>At the Steinway, Midtown at dusk</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p>Julie Schatz performs Central New Jersey and Jersey Shore weddings from Brooklyn studio base, covering Monmouth, Middlesex, and Ocean Counties for ceremonies, cocktail hours, and private events. Featured venues include Shadowbrook at Shrewsbury, The Gramercy at Lakeside Manor in Hazlet, and The Wave Resort in Long Branch, with regular bookings at venues across Asbury Park, Red Bank, Freehold, and the surrounding shore towns.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire">Check your date</a><a class="mp-link" href="#prices">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Coverage</dt><dd>Monmouth, Middlesex, and Ocean Counties: Asbury Park, Spring Lake, Long Branch, Hazlet, Freehold, Point Pleasant, and the shore towns</dd></div>
+          <div><dt>Travel zones</dt><dd>Zone 3 for Central NJ, Princeton and the Jersey Shore, with the flat $200 travel add-on already in the prices. Cape May and South Jersey are typically custom-quoted</dd></div>
+          <div><dt>Beach ceremonies</dt><dd>Regular part of summer bookings. Acoustic violin handles wind well; keyboard rig needs tent, gazebo, or porch for shade and weather protection</dd></div>
+          <div><dt>Frequent Central NJ venues</dt><dd>Shadowbrook at Shrewsbury, The Wave Resort (Long Branch), The Gramercy at Lakeside Manor (Hazlet), Asbury Park venues</dd></div>
+          <div><dt>Response</dt><dd>Typically within 24 hours; summer shore dates book 6–12 months ahead</dd></div>
+        </dl>
+      </div>
+    </div>
+    <nav class="mp-bar" aria-label="On this page"><a href="#prices">Prices</a><a href="#wedding-musicians-in-central-new-jersey">Formats</a><a href="#logistics-for-central-nj-and-shore">Logistics</a><a href="#about-julie">About Julie</a><a href="#common-questions-about-central-nj-and">Questions</a></nav>
 
-    <aside class="tldr" role="note" aria-label="Quick answer summary">
-      <span class="tldr__label">Fast Answer: Central NJ & Shore</span>
-      <ul class="tldr__list">
-        <li><strong>Coverage:</strong> Monmouth, Middlesex, and Ocean Counties: Asbury Park, Spring Lake, Long Branch, Hazlet, Freehold, Point Pleasant, and the shore towns.</li>
-        <li><strong>Travel zones:</strong> Zone 3 for Central NJ, Princeton and the Jersey Shore, with the flat $200 travel add-on already in the prices. Cape May and South Jersey are typically custom-quoted.</li>
-        <li><strong>Ceremony pricing:</strong> <strong>$925</strong>. Ceremony + cocktail: <strong>$1,450</strong>. Full-day soloist: <strong>$2,350</strong>.</li>
-        <li><strong>Beach ceremonies:</strong> regular part of summer bookings. Acoustic violin handles wind well; keyboard rig needs tent, gazebo, or porch for shade and weather protection.</li>
-        <li><strong>Frequent Central NJ venues:</strong> Shadowbrook at Shrewsbury, The Wave Resort (Long Branch), The Gramercy at Lakeside Manor (Hazlet), Asbury Park venues.</li>
-        <li><strong>Response:</strong> typically within 24 hours; summer shore dates book 6–12 months ahead.</li>
-      </ul>
-    </aside>
+    <section class="mp-row" id="prices">
+      <h2>Central NJ and Shore prices</h2>
+      <div>
+        <div class="mp-table"><table class="mp-rates" aria-label="Wedding prices by travel zone">
+          <thead><tr><th scope="col">Service</th><th scope="col">Zone 3<br><small>40 to 60 miles</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Ceremony</strong><span>Solo violin</span></th><td>$925</td></tr>
+            <tr><th scope="row"><strong>Ceremony and cocktail hour</strong><span>Solo violin, most booked</span></th><td>$1,450</td></tr>
+            <tr><th scope="row"><strong>Full day</strong><span>Solo violin</span></th><td>$2,350</td></tr>
+            <tr><th scope="row"><strong>Soul Shades duo</strong><span>Violin and piano, ceremony</span></th><td>Quoted</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mp-note">Zones are measured in miles from Brooklyn. DJ and live violin starts at $3,500. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+      </div>
+    </section>
 
-    <div class="region-rule"></div>
-    <h2 data-formats-block>Wedding musicians in Central New Jersey: four ways to book</h2>
-    <p>If you are comparing wedding musicians in Central New Jersey, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
-    <ul style="margin:0 0 18px 1.2em;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(17px, 1.4vw, 20px);line-height:1.65;color:var(--ivory-dim);max-width:64ch;">
-      <li><strong style="color:#fff;font-weight:400;">Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
-      <li><strong style="color:#fff;font-weight:400;">Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
-      <li><strong style="color:#fff;font-weight:400;">Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
-      <li><strong style="color:#fff;font-weight:400;">DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
-    </ul>
-    <p>Julie has played <a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate</a> in East Brunswick. This page covers Central NJ and the Shore. For the whole state, see <a href="/wedding-violinist-new-jersey/">wedding violinist in New Jersey</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="wedding-musicians-in-central-new-jersey">
+      <h2 data-formats-block>Wedding musicians in Central New Jersey: four ways to book</h2>
+      <div>
+        <p>If you are comparing wedding musicians in Central New Jersey, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
+        <ul class="mp-list">
+          <li><strong>Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
+          <li><strong>Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
+          <li><strong>Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
+          <li><strong>DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
+        </ul>
+        <p>Julie has played <a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate</a> in East Brunswick. This page covers Central NJ and the Shore. For the whole state, see <a href="/wedding-violinist-new-jersey/">wedding violinist in New Jersey</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>What Central NJ and Shore couples are asking for right now</h2>
+      <div>
+        <p>Shore weddings often have a different feel than city or country club weddings. Outdoor beach and beachfront ceremonies, hotel waterfront ballrooms, and warm-weather Sunday-afternoon receptions are all on the regular calendar. Music tends toward classical for the processional (Canon in D, A Thousand Years arranged for solo violin) and then opens up at cocktail hour to jazz standards, contemporary R&amp;B reimagined for the room, and beachy-mood pieces like Better Together or Here Comes the Sun on solo violin. The most-booked Central NJ configuration is solo violin for the ceremony plus jazz piano for cocktail hour, with a DJ taking the reception. Long Branch and Asbury Park hotel ballrooms also book the Soul Shades violin-and-piano duo when couples want the fuller sound throughout the day.</p>
+      </div>
+    </section>
 
-    <h2>What Central NJ and Shore couples are asking for right now</h2>
-    <p>Shore weddings often have a different feel than city or country club weddings. Outdoor beach and beachfront ceremonies, hotel waterfront ballrooms, and warm-weather Sunday-afternoon receptions are all on the regular calendar. Music tends toward classical for the processional (Canon in D, A Thousand Years arranged for solo violin) and then opens up at cocktail hour to jazz standards, contemporary R&amp;B reimagined for the room, and beachy-mood pieces like Better Together or Here Comes the Sun on solo violin. The most-booked Central NJ configuration is solo violin for the ceremony plus jazz piano for cocktail hour, with a DJ taking the reception. Long Branch and Asbury Park hotel ballrooms also book the Soul Shades violin-and-piano duo when couples want the fuller sound throughout the day.</p>
+    <section class="mp-row" id="logistics-for-central-nj-and-shore">
+      <h2>Logistics for Central NJ and Shore weddings</h2>
+      <div>
+        <p>Central NJ and Shore venues are quoted at Zone 2 tier for venues within roughly 60 minutes of Brooklyn (Hazlet, Shrewsbury, Asbury Park, Long Branch) and custom-quoted for further-south destinations (Cape May, LBI). Travel timing is built around weekend Garden State Parkway traffic. Most Shore hotel ballrooms and reception venues have established music coordinator workflows and indoor house sound, but Julie brings her own portable PA for outdoor beach ceremonies, where wind and surf noise often require amplification even for smaller guest counts. Wireless lavalier mics for officiants and vows are included on request.</p>
+      </div>
+    </section>
 
-    <h2>Logistics for Central NJ and Shore weddings</h2>
-    <p>Central NJ and Shore venues are quoted at Zone 2 tier for venues within roughly 60 minutes of Brooklyn (Hazlet, Shrewsbury, Asbury Park, Long Branch) and custom-quoted for further-south destinations (Cape May, LBI). Travel timing is built around weekend Garden State Parkway traffic. Most Shore hotel ballrooms and reception venues have established music coordinator workflows and indoor house sound, but Julie brings her own portable PA for outdoor beach ceremonies, where wind and surf noise often require amplification even for smaller guest counts. Wireless lavalier mics for officiants and vows are included on request.</p>
+    <section class="mp-row" id="about-julie">
+      <h2>About Julie Schatz</h2>
+      <div>
+        <dl class="mp-facts"><div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
+          <div><dt>Studied</dt><dd>Bachelor’s degree in jazz theory and performance, SUNY New Paltz</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+          <div><dt>Listen</dt><dd><a href="https://open.spotify.com/artist/5mCOW7fUfkmr8KoxRxI90O" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/artist/julie-schatz/1541144774" rel="noopener">Apple Music</a></dd></div>
+          <div><dt>Records</dt><dd><a href="https://musicbrainz.org/artist/efbf3af5-4da0-418a-b788-8e24a7069147" rel="noopener">MusicBrainz</a>, <a href="https://isni.org/isni/0000000523977604" rel="noopener">ISNI 0000 0005 2397 7604</a></dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <h2>Common questions about Central NJ and Shore bookings</h2>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a Central NJ or Jersey Shore wedding violinist cost?</h3>
-    <p>Venues within roughly 60 minutes of Brooklyn (Hazlet, Shrewsbury, Asbury Park, Long Branch, Red Bank, Freehold) are in Zone 3: solo violin ceremony coverage is $925, ceremony + cocktail $1,450, full-day soloist $2,350. Further-south destinations (Spring Lake, LBI, Cape May) are custom-quoted with travel time factored in. The Soul Shades violin-and-piano duo is also available. <a href="/wedding-violinist-pricing/">See full rate sheet →</a></p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What Central NJ and Shore venues has Julie performed at?</h3>
-    <p>Shadowbrook at Shrewsbury, The Gramercy at Lakeside Manor in Hazlet, and The Wave Resort in Long Branch, with additional bookings in Asbury Park and Freehold. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>, and new Shore venues are added as the calendar fills.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you play a beach or oceanfront ceremony?</h3>
-    <p>Yes. Beach ceremonies are part of the regular calendar, particularly at Long Branch, Asbury Park, and Spring Lake. The battery-powered amp is part of standard setup for any beach or oceanfront ceremony because of wind and surf noise; acoustic violin alone does not carry reliably outdoors near the water. Wireless lavalier mics for officiants and vows are included on request, and the rain plan is coordinated with the venue's tent or backup indoor space ahead of the date.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you travel down to Cape May, LBI, or further-south Shore venues?</h3>
-    <p>Yes. Cape May, LBI, and Atlantic City destinations are custom-quoted with travel time, lodging if needed, and any equipment shipping factored into the package. For peak-season Saturdays at popular Shore venues, 6 to 12 months out is typical; LBI and Cape May summer Saturdays book the earliest.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can one musician cover both ceremony and cocktail hour at a Shore venue?</h3>
-    <p>That is the most-booked Shore configuration. Solo violin for the outdoor or beachfront ceremony, then a reset to jazz piano or violin-and-keyboard for the indoor cocktail hour at the hotel or banquet space. One musician means one load-in, one point of contact for the venue coordinator, and one combined fee.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How far in advance should we book a Shore wedding violinist?</h3>
-    <p>For Saturday weddings in peak season (May through October) at popular Shore venues, 6 to 12 months out is typical. Off-season Shore weddings (March, April, November) can often book on shorter timelines, sometimes 3 to 6 weeks. Sunday and weekday Shore weddings tend to have more flexibility on the calendar.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you also cover Northern New Jersey?</h3>
-    <p>Yes. Northern NJ (Bergen, Hudson, Essex, Morris, Somerset, and Union Counties) has its own dedicated page with venue list and pricing notes. See the <a href="/wedding-violinist-northern-nj/">Northern NJ page</a>, or send a quick inquiry with your specific venue.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What wedding musicians can we book in Central New Jersey?</h3>
-    <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="common-questions-about-central-nj-and">
+      <h2>Common questions about Central NJ and Shore bookings</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>How much does a Central NJ or Jersey Shore wedding violinist cost?</h3></summary>
+            <p>Venues within roughly 60 minutes of Brooklyn (Hazlet, Shrewsbury, Asbury Park, Long Branch, Red Bank, Freehold) are in Zone 3: solo violin ceremony coverage is $925, ceremony + cocktail $1,450, full-day soloist $2,350. Further-south destinations (Spring Lake, LBI, Cape May) are custom-quoted with travel time factored in. The Soul Shades violin-and-piano duo is also available. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+          </details>
+          <details>
+            <summary><h3>What Central NJ and Shore venues has Julie performed at?</h3></summary>
+            <p>Shadowbrook at Shrewsbury, The Gramercy at Lakeside Manor in Hazlet, and The Wave Resort in Long Branch, with additional bookings in Asbury Park and Freehold. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>, and new Shore venues are added as the calendar fills.</p>
+          </details>
+          <details>
+            <summary><h3>Can you play a beach or oceanfront ceremony?</h3></summary>
+            <p>Yes. Beach ceremonies are part of the regular calendar, particularly at Long Branch, Asbury Park, and Spring Lake. The battery-powered amp is part of standard setup for any beach or oceanfront ceremony because of wind and surf noise; acoustic violin alone does not carry reliably outdoors near the water. Wireless lavalier mics for officiants and vows are included on request, and the rain plan is coordinated with the venue's tent or backup indoor space ahead of the date.</p>
+          </details>
+          <details>
+            <summary><h3>Do you travel down to Cape May, LBI, or further-south Shore venues?</h3></summary>
+            <p>Yes. Cape May, LBI, and Atlantic City destinations are custom-quoted with travel time, lodging if needed, and any equipment shipping factored into the package. For peak-season Saturdays at popular Shore venues, 6 to 12 months out is typical; LBI and Cape May summer Saturdays book the earliest.</p>
+          </details>
+          <details>
+            <summary><h3>Can one musician cover both ceremony and cocktail hour at a Shore venue?</h3></summary>
+            <p>That is the most-booked Shore configuration. Solo violin for the outdoor or beachfront ceremony, then a reset to jazz piano or violin-and-keyboard for the indoor cocktail hour at the hotel or banquet space. One musician means one load-in, one point of contact for the venue coordinator, and one combined fee.</p>
+          </details>
+          <details>
+            <summary><h3>How far in advance should we book a Shore wedding violinist?</h3></summary>
+            <p>For Saturday weddings in peak season (May through October) at popular Shore venues, 6 to 12 months out is typical. Off-season Shore weddings (March, April, November) can often book on shorter timelines, sometimes 3 to 6 weeks. Sunday and weekday Shore weddings tend to have more flexibility on the calendar.</p>
+          </details>
+          <details>
+            <summary><h3>Do you also cover Northern New Jersey?</h3></summary>
+            <p>Yes. Northern NJ (Bergen, Hudson, Essex, Morris, Somerset, and Union Counties) has its own dedicated page with venue list and pricing notes. See the <a href="/wedding-violinist-northern-nj/">Northern NJ page</a>, or send a quick inquiry with your specific venue.</p>
+          </details>
+          <details>
+            <summary><h3>What wedding musicians can we book in Central New Jersey?</h3></summary>
+            <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+          </details>
+        </div>
+        <p class="mp-note" data-gbp-reviews><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener">Read our Google reviews</a></p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>Ready to inquire about a Shore wedding date?</h2>
+      <div>
+        <p>Send a few details about your venue, date, and event and Julie will respond within 24 hours.</p>
+        <a class="mp-button" href="/#inquire">Submit an Inquiry</a>
+      </div>
+    </section>
 
+    <section class="mp-row" data-phase5-crosslinks>
+      <h2>Company dinners and private parties from Princeton to Asbury Park.</h2>
+      <div>
+        <p>Shore hotels and Princeton estates book more than weddings. Julie plays company dinners, milestone birthdays and anniversaries from Princeton to Asbury Park, with the same portable PA she brings to beach ceremonies. Quiet violin or piano suits a client dinner; the DJ with live violin set suits a party that wants to dance.</p>
+        <p><a href="/corporate-events/">Corporate events</a>, <a href="/private-events/">Private events</a>, <a href="/hamptons-yacht-events/">Hamptons + yacht</a></p>
+      </div>
+    </section>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -579,27 +622,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       ]
     }
     </script>
-
-
-    <p data-gbp-reviews style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);text-align:center;margin:28px auto;"><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">Read our Google reviews</a></p>
-
-    <div class="region-cta">
-      <h2>Ready to inquire about a Shore wedding date?</h2>
-      <p>Send a few details about your venue, date, and event and Julie will respond within 24 hours.</p>
-      <a href="/#inquire">Submit an Inquiry</a>
-    </div>
-  
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
-    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">Company dinners and private parties from Princeton to Asbury Park.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">Shore hotels and Princeton estates book more than weddings. Julie plays company dinners, milestone birthdays and anniversaries from Princeton to Asbury Park, with the same portable PA she brings to beach ceremonies. Quiet violin or piano suits a client dinner; the DJ with live violin set suits a party that wants to dance.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
-    </div>
-  </section>
-
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/wedding-violinist-new-jersey/"><img data-protect src="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-480.webp 480w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp 640w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her" width="640" height="800" loading="lazy" decoding="async"><span>Wedding violinist in New Jersey</span></a>
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/wedding-pianist-nj-nyc/"><img data-protect src="/assets/photos/julie-schatz-steinway-2026.webp" alt="Julie Schatz in a short black dress seated at a white Steinway grand piano on a dark set, a small table lamp glowing beside her" width="1200" height="1586" loading="lazy" decoding="async"><span>Wedding pianist</span></a>
+        <a href="/wedding-dj-nyc/"><img data-protect src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" loading="lazy" decoding="async"><span>Wedding DJ with live violin</span></a>
+      </div>
+    </section>
 </main>
 
   <footer class="site-footer">
@@ -714,5 +745,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
+<script src="/assets/js/photo-viewer.js" defer></script>
 </body>
 </html>

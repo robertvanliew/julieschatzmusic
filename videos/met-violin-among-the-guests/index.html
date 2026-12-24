@@ -288,7 +288,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
-<link rel="stylesheet" href="/assets/css/photo-viewer.css">
 <style>
 /* Shared by the release and event pages: plain labels, no tracked capitals. */
 main.region-main h3 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:22px; letter-spacing:0; text-transform:none; color:var(--ivory); margin:28px 0 8px; }
@@ -315,18 +314,12 @@ main.region-main h3 { font-family:'Playfair Display',serif; font-style:italic; f
 .media-grid video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:12px; border:1px solid var(--hairline); background:#0b0714; }
 .hero-figure img { display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--hairline); }
 figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; color:var(--ivory-soft); margin-top:8px; }
-/* Landscape photos from the client: a 4:3 frame keeps Julie and the booth in view. */
-.split-wide .pv-open { aspect-ratio:4/3; }
-.met-quote { margin:8px 0 24px; padding:4px 0 4px 24px; border-left:1px solid #d4b872; }
-.met-quote blockquote p { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(22px, 2.2vw, 28px); line-height:1.4; color:var(--ivory); max-width:40ch; margin:0 0 12px; }
-.met-quote figcaption { font-size:14px; max-width:60ch; }
-figcaption a { color:var(--ivory-dim); text-decoration:underline; text-decoration-color:rgba(212,184,114,0.4); text-underline-offset:3px; }
-figcaption a:focus-visible { outline:2px solid #d4b872; outline-offset:2px; }
 .split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:start; margin:12px 0 8px; }
 .region-main .gu-card { margin:0 -48px; }
 @media (max-width:1000px) { .region-main .gu-card { margin:0; } }
 @media (max-width:680px) { .facts { grid-template-columns:1fr; } .media-grid { grid-template-columns:1fr 1fr; } .split { grid-template-columns:1fr; } }
 </style>
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
 <style>
 .clip-main h1 { font-size:clamp(36px, 4.6vw, 56px) !important; }
 .clip-layout { display:grid; grid-template-columns:minmax(0, 360px) minmax(0, 1fr); gap:40px; align-items:start; margin:8px 0 8px; }
@@ -335,6 +328,7 @@ figcaption a:focus-visible { outline:2px solid #d4b872; outline-offset:2px; }
 .clip-text p:first-child { margin-top:0; }
 @media (max-width:760px) { .clip-layout { grid-template-columns:minmax(0, 1fr); gap:24px; } .clip-figure video { max-height:none; max-width:420px; margin:0 auto; } }
 </style>
+<link rel="stylesheet" href="/assets/css/inner-page.css">
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -525,7 +519,6 @@ figcaption a:focus-visible { outline:2px solid #d4b872; outline-offset:2px; }
 })();
 </script>
 
-<script src="/assets/js/photo-viewer.js" defer></script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
 </body>

@@ -156,7 +156,8 @@ ${others.map((c) => `      <li><a href="/videos/${c.slug}/">${esc(c.h1)}</a></li
     </ul>
   </main>`;
 
-  const css = `<style>
+  const css = `<link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<style>
 .clip-main h1 { font-size:clamp(36px, 4.6vw, 56px) !important; }
 .clip-layout { display:grid; grid-template-columns:minmax(0, 360px) minmax(0, 1fr); gap:40px; align-items:start; margin:8px 0 8px; }
 .clip-figure { margin:0; min-width:0; }
@@ -164,20 +165,21 @@ ${others.map((c) => `      <li><a href="/videos/${c.slug}/">${esc(c.h1)}</a></li
 .clip-text p:first-child { margin-top:0; }
 @media (max-width:760px) { .clip-layout { grid-template-columns:minmax(0, 1fr); gap:24px; } .clip-figure video { max-height:none; max-width:420px; margin:0 auto; } }
 </style>
+<link rel="stylesheet" href="/assets/css/inner-page.css">
 `;
 
   const iTitle = tpl.indexOf('<title>');
   const iFonts = tpl.indexOf('<link rel="preconnect" href="https://fonts.googleapis.com"');
-  const iLastLd = tpl.lastIndexOf('<script type="application/ld+json">');
+  const iPageCss = tpl.indexOf('<style>\n.lic-rules');
   const iHeadEnd = tpl.indexOf('</head>');
   const iMain = tpl.indexOf('<main class="region-main">');
   const iMainEnd = tpl.indexOf('</main>') + '</main>'.length;
-  if ([iTitle, iFonts, iLastLd, iHeadEnd, iMain, iMainEnd].some((i) => i < 0) || iLastLd < iFonts) throw new Error('template changed');
+  if ([iTitle, iFonts, iPageCss, iHeadEnd, iMain, iMainEnd].some((i) => i < 0) || iPageCss < iFonts) throw new Error('template changed');
 
-  return tpl.slice(0, iTitle) + head + '\n' + tpl.slice(iFonts, iLastLd) + css + tpl.slice(iHeadEnd, iMain) + main + tpl.slice(iMainEnd);
+  return tpl.slice(0, iTitle) + head + '\n' + tpl.slice(iFonts, iPageCss) + css + tpl.slice(iHeadEnd, iMain) + main + tpl.slice(iMainEnd);
 }
 
-const tpl = fs.readFileSync(path.join(ROOT, 'the-met-nyc.html'), 'utf8').replace(/\r\n/g, '\n');
+const tpl = fs.readFileSync(path.join(ROOT, 'photo-licensing.html'), 'utf8').replace(/\r\n/g, '\n');
 for (const clip of CLIPS) {
   const dir = path.join(ROOT, 'videos', clip.slug);
   fs.mkdirSync(dir, { recursive: true });

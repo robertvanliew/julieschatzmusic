@@ -117,31 +117,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
-
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
   width: 100%;
@@ -280,7 +255,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -386,41 +360,6 @@ body.nav-drawer-open { overflow: hidden; }
 }
 
 /* TL;DR block: AI-citation-friendly summary at top of page */
-.tldr {
-  max-width: 780px;
-  margin: 24px 0 40px;
-  padding: 26px 32px 28px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.06) 0%, rgba(15, 10, 26, 0.5) 100%);
-  border: 1px solid var(--hairline-strong);
-  border-left: 3px solid rgba(168, 85, 247, 0.7);
-  border-radius: 3px;
-  text-align: left;
-}
-.tldr .tldr__label {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: var(--ivory);
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  border-radius: 999px;
-}
-.tldr .tldr__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tldr .tldr__list li {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
-  color: var(--ivory-dim);
-  padding-left: 18px;
-  position: relative;
-}
-.tldr .tldr__list li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: rgba(168, 85, 247, 0.9); }
-.tldr .tldr__list li strong { color: var(--ivory); font-weight: 500; }
-@media (max-width: 640px) { .tldr { padding: 22px 22px 24px; } .tldr .tldr__list li { font-size: 15px; } }
 
 </style>
 <!-- Plausible Analytics: privacy-friendly, no cookie banner required.
@@ -449,6 +388,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <script src="/assets/js/meta-conversions.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -509,60 +450,162 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <main class="region-main">
-    <span class="kicker">Hudson Valley Weddings &amp; Events</span>
-    <h1>Wedding Violinist and Wedding Musicians in the Hudson Valley</h1>
-    <p>Julie Schatz performs Hudson Valley weddings from Brooklyn studio base, covering Orange, Putnam, Dutchess, and Ulster Counties along the Hudson corridor. Featured venues include Falkirk Estate in Central Valley. The Hudson Valley region runs the full range from intimate barn weddings and farm-to-table estates to grand mansion ceremonies, and Julie's setup adapts to each: classical and cinematic-modern solo violin for outdoor ceremonies, jazz piano or violin-and-keyboard for indoor cocktail hours.</p>
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/weddings/">Weddings</a><span aria-hidden="true">/</span><span aria-current="page">Hudson Valley</span></nav>
+        <h1>Wedding Violinist and Wedding Musicians in the Hudson Valley</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 556px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"></button>
+        <figcaption>Cocktail hour on a terrace at sunset</figcaption>
+      </figure>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-blacksteinway-nyc.webp" data-pv-w="1200" data-pv-h="1490" data-pv-title="At the Steinway, Midtown at dusk" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/steinway-midtown-at-dusk/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: At the Steinway, Midtown at dusk"><img src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"></button>
+        <figcaption>At the Steinway, Midtown at dusk</figcaption>
+      </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Ceremony at Candlewood Inn, Brookfield, Connecticut" data-pv-type="Wedding ceremony" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-date="2026-07" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/candlewood-inn-ceremony-on-the-lawn/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Ceremony at Candlewood Inn, Brookfield, Connecticut"><img src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Ceremony at Candlewood Inn, Brookfield, Connecticut</figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Electric violin in a New York loft" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/electric-violin-new-york-loft/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Electric violin in a New York loft"><img src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"></button>
+        <figcaption>Electric violin in a New York loft</figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p>Julie Schatz performs Hudson Valley weddings from Brooklyn studio base, covering Orange, Putnam, Dutchess, and Ulster Counties along the Hudson corridor. Featured venues include Falkirk Estate in Central Valley. The Hudson Valley region runs the full range from intimate barn weddings and farm-to-table estates to grand mansion ceremonies, and Julie's setup adapts to each: classical and cinematic-modern solo violin for outdoor ceremonies, jazz piano or violin-and-keyboard for indoor cocktail hours.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire">Check your date</a><a class="mp-link" href="#prices">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Coverage</dt><dd>Orange, Dutchess, Ulster, Rockland, Sullivan, and Columbia Counties: Cold Spring, Rhinebeck, Hudson, Beacon, Garrison, New Paltz</dd></div>
+          <div><dt>Travel zones</dt><dd>Zone 2 for close-in venues (Pocantico Hills, Garrison); Zone 3 for mid-Hudson (Falkirk Estate, Central Valley); Zone 4 (60+ mi, custom-quoted) for deep Hudson Valley</dd></div>
+          <div><dt>Frequent Hudson Valley venues</dt><dd>Falkirk Estate (Central Valley), Astor Court, historic Hudson Valley estates</dd></div>
+          <div><dt>Overnight logistics</dt><dd>Factored into Zone 3–4 quotes for evening receptions when same-day return isn't practical</dd></div>
+          <div><dt>Response</dt><dd>Typically within 24 hours; fall foliage dates (Sept–Oct) book 9–12 months out</dd></div>
+        </dl>
+      </div>
+    </div>
+    <nav class="mp-bar" aria-label="On this page"><a href="#prices">Prices</a><a href="#wedding-musicians-in-the-hudson-valley">Formats</a><a href="#logistics-for-hudson-valley-weddings">Logistics</a><a href="#about-julie">About Julie</a><a href="#common-questions-about-hudson-valley-bookings">Questions</a></nav>
 
-    <aside class="tldr" role="note" aria-label="Quick answer summary">
-      <span class="tldr__label">Fast Answer: Hudson Valley</span>
-      <ul class="tldr__list">
-        <li><strong>Coverage:</strong> Orange, Dutchess, Ulster, Rockland, Sullivan, and Columbia Counties: Cold Spring, Rhinebeck, Hudson, Beacon, Garrison, New Paltz.</li>
-        <li><strong>Travel zones:</strong> Zone 2 for close-in venues (Pocantico Hills, Garrison) · Zone 3 for mid-Hudson (Falkirk Estate, Central Valley) · Zone 4 (60+ mi, custom-quoted) for deep Hudson Valley.</li>
-        <li><strong>Ceremony pricing:</strong> from <strong>$825</strong> in Zone 2 · <strong>$925</strong> in Zone 3 (Falkirk Estate and similar) · custom quote for Zone 4.</li>
-        <li><strong>Frequent Hudson Valley venues:</strong> Falkirk Estate (Central Valley), Astor Court, historic Hudson Valley estates.</li>
-        <li><strong>Overnight logistics:</strong> factored into Zone 3–4 quotes for evening receptions when same-day return isn't practical.</li>
-        <li><strong>Response:</strong> typically within 24 hours; fall foliage dates (Sept–Oct) book 9–12 months out.</li>
-      </ul>
-    </aside>
+    <section class="mp-row" id="prices">
+      <h2>Hudson Valley prices</h2>
+      <div>
+        <div class="mp-table"><table class="mp-rates" aria-label="Wedding prices by travel zone">
+          <thead><tr><th scope="col">Service</th><th scope="col">Zone 2<br><small>20 to 40 miles</small></th><th scope="col">Zone 3<br><small>40 to 60 miles</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Ceremony</strong><span>Solo violin</span></th><td>$825</td><td>$925</td></tr>
+            <tr><th scope="row"><strong>Ceremony and cocktail hour</strong><span>Solo violin, most booked</span></th><td>$1,350</td><td>$1,450</td></tr>
+            <tr><th scope="row"><strong>Full day</strong><span>Solo violin</span></th><td>$2,250</td><td>$2,350</td></tr>
+            <tr><th scope="row"><strong>Soul Shades duo</strong><span>Violin and piano, ceremony</span></th><td>$2,975</td><td>Quoted</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mp-note">Zones are measured in miles from Brooklyn. DJ and live violin starts at $3,500. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+      </div>
+    </section>
 
-    <div class="region-rule"></div>
-    <h2 data-formats-block>Wedding musicians in the Hudson Valley: four ways to book</h2>
-    <p>If you are comparing wedding musicians in the Hudson Valley, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
-    <ul style="margin:0 0 18px 1.2em;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(17px, 1.4vw, 20px);line-height:1.65;color:var(--ivory-dim);max-width:64ch;">
-      <li><strong style="color:#fff;font-weight:400;">Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
-      <li><strong style="color:#fff;font-weight:400;">Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
-      <li><strong style="color:#fff;font-weight:400;">Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
-      <li><strong style="color:#fff;font-weight:400;">DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
-    </ul>
-    <p>Julie has played <a href="/wedding-violinist-falkirk-estate/">Falkirk Estate</a> in Central Valley. For Tarrytown, Pocantico Hills and the rest of the county to the south, see <a href="/wedding-violinist-westchester/">wedding musicians in Westchester</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="wedding-musicians-in-the-hudson-valley">
+      <h2 data-formats-block>Wedding musicians in the Hudson Valley: four ways to book</h2>
+      <div>
+        <p>If you are comparing wedding musicians in the Hudson Valley, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
+        <ul class="mp-list">
+          <li><strong>Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
+          <li><strong>Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
+          <li><strong>Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
+          <li><strong>DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
+        </ul>
+        <p>Julie has played <a href="/wedding-violinist-falkirk-estate/">Falkirk Estate</a> in Central Valley. For Tarrytown, Pocantico Hills and the rest of the county to the south, see <a href="/wedding-violinist-westchester/">wedding musicians in Westchester</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>What Hudson Valley couples are asking for right now</h2>
+      <div>
+        <p>Hudson Valley weddings often feel more intimate than Manhattan or Westchester weddings. Many couples are coming up from the city for a destination feel, and the music tends to match: classical processionals (Canon in D, Air on the G String) paired with personal, cinematic bride's entrances (A Thousand Years, Holocene, Iris arranged for solo violin), then jazz piano standards for a Hudson-view cocktail hour. Barn and farm venues favor an acoustic, unplugged sound where the violin carries on its own. Larger estate weddings with bigger guest counts move into the same configuration Julie books across Westchester: solo violin for the ceremony, jazz piano for cocktail hour, then handing off to a band or DJ for the reception.</p>
+      </div>
+    </section>
 
-    <h2>What Hudson Valley couples are asking for right now</h2>
-    <p>Hudson Valley weddings often feel more intimate than Manhattan or Westchester weddings. Many couples are coming up from the city for a destination feel, and the music tends to match: classical processionals (Canon in D, Air on the G String) paired with personal, cinematic bride's entrances (A Thousand Years, Holocene, Iris arranged for solo violin), then jazz piano standards for a Hudson-view cocktail hour. Barn and farm venues favor an acoustic, unplugged sound where the violin carries on its own. Larger estate weddings with bigger guest counts move into the same configuration Julie books across Westchester: solo violin for the ceremony, jazz piano for cocktail hour, then handing off to a band or DJ for the reception.</p>
+    <section class="mp-row" id="logistics-for-hudson-valley-weddings">
+      <h2>Logistics for Hudson Valley weddings</h2>
+      <div>
+        <p>Hudson Valley venues are custom-quoted because travel time varies significantly between Pocantico Hills (close, similar to Westchester pricing) and Hudson or Rhinebeck (90 to 120 minutes from Brooklyn). Arrival timing is built around the Saw Mill or Taconic and the venue's coordinator schedule; for Saturday weddings, Julie typically arrives the morning of and stays through cocktail hour, with overnight lodging factored in for weddings further north that run into the evening. Many Hudson Valley venues are outdoor or semi-outdoor; the battery-powered amp is part of standard setup for any ceremony above about 80 guests, and wireless lavalier mics for officiants and vows are included on request.</p>
+      </div>
+    </section>
 
-    <h2>Logistics for Hudson Valley weddings</h2>
-    <p>Hudson Valley venues are custom-quoted because travel time varies significantly between Pocantico Hills (close, similar to Westchester pricing) and Hudson or Rhinebeck (90 to 120 minutes from Brooklyn). Arrival timing is built around the Saw Mill or Taconic and the venue's coordinator schedule; for Saturday weddings, Julie typically arrives the morning of and stays through cocktail hour, with overnight lodging factored in for weddings further north that run into the evening. Many Hudson Valley venues are outdoor or semi-outdoor; the battery-powered amp is part of standard setup for any ceremony above about 80 guests, and wireless lavalier mics for officiants and vows are included on request.</p>
+    <section class="mp-row" id="about-julie">
+      <h2>About Julie Schatz</h2>
+      <div>
+        <dl class="mp-facts"><div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
+          <div><dt>Studied</dt><dd>Bachelor’s degree in jazz theory and performance, SUNY New Paltz</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+          <div><dt>Listen</dt><dd><a href="https://open.spotify.com/artist/5mCOW7fUfkmr8KoxRxI90O" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/artist/julie-schatz/1541144774" rel="noopener">Apple Music</a></dd></div>
+          <div><dt>Records</dt><dd><a href="https://musicbrainz.org/artist/efbf3af5-4da0-418a-b788-8e24a7069147" rel="noopener">MusicBrainz</a>, <a href="https://isni.org/isni/0000000523977604" rel="noopener">ISNI 0000 0005 2397 7604</a></dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <h2>Common questions about Hudson Valley bookings</h2>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a Hudson Valley wedding violinist cost?</h3>
-    <p>Hudson Valley venues are custom-quoted based on distance from Brooklyn. Venues close to Westchester (Pocantico Hills, Garrison) are priced at Zone 2 tier starting at $825 for solo violin ceremony coverage. Venues further north (Beacon, Hudson, Rhinebeck, Cold Spring, New Paltz) are quoted with travel time and any required lodging factored in. The Soul Shades violin-and-piano duo and full-day soloist packages are also available for Hudson Valley dates. <a href="/wedding-violinist-pricing/">See full rate sheet →</a></p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What Hudson Valley venues has Julie performed at?</h3>
-    <p>Hudson Valley performances include Falkirk Estate in Central Valley (Orange County) and Blue Hill at Stone Barns in Pocantico Hills. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>, and new Hudson Valley venues are added as the calendar fills. If your venue is not listed, send an inquiry; Julie regularly performs at first-time venues throughout the region.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you play an outdoor ceremony at a Hudson Valley estate or farm?</h3>
-    <p>Yes. Outdoor Hudson Valley ceremonies are the most common configuration. Acoustic violin carries cleanly outdoors for ceremonies under about 80 guests; for larger ceremonies or windy hilltop sites, the battery-powered amp is part of standard setup. Wireless lavalier mics for officiants and vows are included on request. For ceremonies under a tree canopy or in an open field, the rain plan is coordinated with the venue's tent or backup indoor space.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you stay overnight for Hudson Valley weddings?</h3>
-    <p>For weddings north of Beacon or any wedding running past 9 PM, overnight lodging is typically factored into the quote. Most couples either book Julie a room at the venue (if rooms are available on-site) or at a nearby inn. This avoids late-night driving back to Brooklyn and keeps Julie fresh for any morning-after brunch coverage.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can one musician cover ceremony plus cocktail hour at a Hudson Valley estate?</h3>
-    <p>Yes, and this is the most-booked Hudson Valley configuration. Solo violin for the outdoor ceremony, then a reset to jazz piano or violin-and-keyboard for cocktail hour in a barn, tent, or estate indoor space. One musician means one load-in, one point of contact for the venue coordinator, and one combined fee.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How far in advance should we book a Hudson Valley wedding violinist?</h3>
-    <p>For Saturday weddings in peak season (May through October), 6 to 12 months out is typical, especially for popular fall foliage dates in September and October when Hudson Valley demand spikes. Off-season dates, Sunday weddings, and weeknight ceremonies often book on much shorter timelines. The earlier the inquiry, the more flexibility on custom song arrangements.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you also cover Westchester County?</h3>
-    <p>Yes. Westchester is the next zone south. See the <a href="/wedding-violinist-westchester/">Westchester County page</a> for more on those venues and pricing, or send a quick inquiry with your specific location and Julie will reply with the right zone tier.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What wedding musicians can we book in the Hudson Valley?</h3>
-    <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="common-questions-about-hudson-valley-bookings">
+      <h2>Common questions about Hudson Valley bookings</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>How much does a Hudson Valley wedding violinist cost?</h3></summary>
+            <p>Hudson Valley venues are custom-quoted based on distance from Brooklyn. Venues close to Westchester (Pocantico Hills, Garrison) are priced at Zone 2 tier starting at $825 for solo violin ceremony coverage. Venues further north (Beacon, Hudson, Rhinebeck, Cold Spring, New Paltz) are quoted with travel time and any required lodging factored in. The Soul Shades violin-and-piano duo and full-day soloist packages are also available for Hudson Valley dates. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+          </details>
+          <details>
+            <summary><h3>What Hudson Valley venues has Julie performed at?</h3></summary>
+            <p>Hudson Valley performances include Falkirk Estate in Central Valley (Orange County) and Blue Hill at Stone Barns in Pocantico Hills. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>, and new Hudson Valley venues are added as the calendar fills. If your venue is not listed, send an inquiry; Julie regularly performs at first-time venues throughout the region.</p>
+          </details>
+          <details>
+            <summary><h3>Can you play an outdoor ceremony at a Hudson Valley estate or farm?</h3></summary>
+            <p>Yes. Outdoor Hudson Valley ceremonies are the most common configuration. Acoustic violin carries cleanly outdoors for ceremonies under about 80 guests; for larger ceremonies or windy hilltop sites, the battery-powered amp is part of standard setup. Wireless lavalier mics for officiants and vows are included on request. For ceremonies under a tree canopy or in an open field, the rain plan is coordinated with the venue's tent or backup indoor space.</p>
+          </details>
+          <details>
+            <summary><h3>Do you stay overnight for Hudson Valley weddings?</h3></summary>
+            <p>For weddings north of Beacon or any wedding running past 9 PM, overnight lodging is typically factored into the quote. Most couples either book Julie a room at the venue (if rooms are available on-site) or at a nearby inn. This avoids late-night driving back to Brooklyn and keeps Julie fresh for any morning-after brunch coverage.</p>
+          </details>
+          <details>
+            <summary><h3>Can one musician cover ceremony plus cocktail hour at a Hudson Valley estate?</h3></summary>
+            <p>Yes, and this is the most-booked Hudson Valley configuration. Solo violin for the outdoor ceremony, then a reset to jazz piano or violin-and-keyboard for cocktail hour in a barn, tent, or estate indoor space. One musician means one load-in, one point of contact for the venue coordinator, and one combined fee.</p>
+          </details>
+          <details>
+            <summary><h3>How far in advance should we book a Hudson Valley wedding violinist?</h3></summary>
+            <p>For Saturday weddings in peak season (May through October), 6 to 12 months out is typical, especially for popular fall foliage dates in September and October when Hudson Valley demand spikes. Off-season dates, Sunday weddings, and weeknight ceremonies often book on much shorter timelines. The earlier the inquiry, the more flexibility on custom song arrangements.</p>
+          </details>
+          <details>
+            <summary><h3>Do you also cover Westchester County?</h3></summary>
+            <p>Yes. Westchester is the next zone south. See the <a href="/wedding-violinist-westchester/">Westchester County page</a> for more on those venues and pricing, or send a quick inquiry with your specific location and Julie will reply with the right zone tier.</p>
+          </details>
+          <details>
+            <summary><h3>What wedding musicians can we book in the Hudson Valley?</h3></summary>
+            <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+          </details>
+        </div>
+        <p class="mp-note" data-gbp-reviews><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener">Read our Google reviews</a></p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>Ready to inquire about a Hudson Valley date?</h2>
+      <div>
+        <p>Send a few details about your venue, date, and event and Julie will respond within 24 hours.</p>
+        <a class="mp-button" href="/#inquire">Submit an Inquiry</a>
+      </div>
+    </section>
 
+    <section class="mp-row" data-phase5-crosslinks>
+      <h2>Hudson Valley anniversaries, birthdays and company dinners.</h2>
+      <div>
+        <p>In the Hudson Valley, Julie also plays anniversaries, milestone birthdays and company dinners from Putnam County up to Ulster. A private party usually starts with solo violin for arrivals and dinner, then the DJ with live violin set once the room is ready to move. A wedding and a company event can share one contact and one contract.</p>
+        <p><a href="/corporate-events/">Corporate events</a>, <a href="/private-events/">Private events</a>, <a href="/hamptons-yacht-events/">Hamptons + yacht</a></p>
+      </div>
+    </section>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -579,27 +622,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       ]
     }
     </script>
-
-
-    <p data-gbp-reviews style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);text-align:center;margin:28px auto;"><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">Read our Google reviews</a></p>
-
-    <div class="region-cta">
-      <h2>Ready to inquire about a Hudson Valley date?</h2>
-      <p>Send a few details about your venue, date, and event and Julie will respond within 24 hours.</p>
-      <a href="/#inquire">Submit an Inquiry</a>
-    </div>
-  
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
-    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">Hudson Valley anniversaries, birthdays and company dinners.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">In the Hudson Valley, Julie also plays anniversaries, milestone birthdays and company dinners from Putnam County up to Ulster. A private party usually starts with solo violin for arrivals and dinner, then the DJ with live violin set once the room is ready to move. A wedding and a company event can share one contact and one contract.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
-    </div>
-  </section>
-
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/wedding-violinist-connecticut/"><img data-protect src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="640" height="800" loading="lazy" decoding="async"><span>Wedding violinist in Connecticut</span></a>
+        <a href="/wedding-pianist-nj-nyc/"><img data-protect src="/assets/photos/julie-schatz-steinway-2026.webp" alt="Julie Schatz in a short black dress seated at a white Steinway grand piano on a dark set, a small table lamp glowing beside her" width="1200" height="1586" loading="lazy" decoding="async"><span>Wedding pianist</span></a>
+        <a href="/weddings/"><img data-protect src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"><span>Weddings</span></a>
+      </div>
+    </section>
 </main>
 
   <footer class="site-footer">
@@ -714,5 +745,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
+<script src="/assets/js/photo-viewer.js" defer></script>
 </body>
 </html>

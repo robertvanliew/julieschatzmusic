@@ -141,49 +141,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a { font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:0.35em; text-transform:uppercase; color:rgba(255,255,255,0.95); text-decoration:none; }
 .nav-links a:hover { color:#fff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:900px) { nav.site-nav { position:relative; padding:14px 16px; justify-content:center; } .nav-logo { display:none; } .nav-links { position:relative; left:auto; transform:none; gap:6px 14px; flex-wrap:wrap; justify-content:center; } .nav-links a { font-size:10px; letter-spacing:0.16em; padding:4px 0; } }
-main { max-width:880px; margin:0 auto; padding:200px 40px 100px; }
-@media (max-width:768px) { main { padding:90px 20px 60px; } }
-.kicker { display:inline-flex; align-items:center; gap:12px; font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
-.kicker::before { content:''; width:22px; height:1px; background:linear-gradient(90deg,rgba(212,184,114,0.8),transparent); }
-h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(34px,5vw,60px); line-height:1.05; letter-spacing:-0.015em; color:#fff; margin-bottom:24px; text-wrap:balance; }
-.lede { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(18px,1.7vw,22px); line-height:1.55; color:var(--ivory-dim); max-width:64ch; margin-bottom:16px; }
-.intro { margin-bottom:40px; }
-.lede strong, p strong, li strong { color:#fff; font-weight:500; }
-h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.6vw,30px); line-height:1.2; color:#fff; margin:44px 0 14px; }
-p { font-family:'Cormorant Garamond',serif; font-size:clamp(17px,1.5vw,20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:16px; max-width:66ch; }
-main p a, main li a { color:#fff; text-decoration:underline; text-decoration-color:rgba(212,184,114,0.5); text-underline-offset:3px; }
-main p a:hover, main li a:hover { text-decoration-color:var(--gold); }
-.plain-list { list-style:none; margin:0 0 18px; max-width:66ch; }
-.plain-list li { font-family:'Cormorant Garamond',serif; font-size:clamp(17px,1.5vw,20px); line-height:1.6; color:var(--ivory-dim); padding:10px 0 10px 18px; border-left:2px solid rgba(168,85,247,0.45); margin-bottom:8px; }
-.song-cols { list-style:none; columns:2; column-gap:40px; margin:6px 0 20px; max-width:620px; }
-.song-cols li { font-family:'Playfair Display',serif; font-style:italic; font-size:17px; color:var(--ivory); padding:6px 0; border-bottom:1px solid var(--hairline); break-inside:avoid; }
-@media (max-width:520px) { .song-cols { columns:1; } }
-.link-row { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(15px,1.4vw,18px); line-height:1.9; }
-.link-row span { color:rgba(212,184,114,0.5); margin:0 8px; }
-.fine { font-style:italic; font-size:16px; color:var(--ivory-soft); }
-.rate-wrap { overflow-x:auto; margin:6px 0 12px; }
-table.rate { width:100%; border-collapse:collapse; font-family:'Cormorant Garamond',serif; }
-table.rate thead th { text-align:left; padding:14px 16px; font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); border-bottom:1px solid var(--hairline-strong); vertical-align:bottom; }
-table.rate thead th small { display:block; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300; font-size:12px; letter-spacing:0.02em; text-transform:none; color:var(--ivory-soft); margin-top:2px; }
-table.rate tbody th { text-align:left; padding:16px; font-weight:400; color:var(--ivory); border-bottom:1px solid var(--hairline); vertical-align:top; }
-table.rate tbody th strong { display:block; font-family:'Playfair Display',serif; font-style:italic; font-size:18px; font-weight:400; color:#fff; margin-bottom:4px; }
-table.rate tbody th span { font-style:italic; font-size:14px; color:var(--ivory-soft); }
-table.rate tbody td { padding:16px; font-family:'Playfair Display',serif; font-size:20px; color:var(--gold); border-bottom:1px solid var(--hairline); text-align:right; white-space:nowrap; }
-table.rate tbody tr:last-child th, table.rate tbody tr:last-child td { border-bottom:0; }
-@media (max-width:600px) { table.rate tbody td { font-size:17px; padding:12px 10px; } table.rate thead th, table.rate tbody th { padding:12px 10px; } }
-.faq { display:flex; flex-direction:column; gap:1px; background:var(--hairline); border:1px solid var(--hairline); border-radius:4px; overflow:hidden; margin-top:8px; }
-.faq details { background:var(--bg); }
-.faq summary { cursor:pointer; list-style:none; padding:18px 22px; font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(17px,1.6vw,20px); color:#fff; display:flex; justify-content:space-between; gap:16px; }
-.faq summary::-webkit-details-marker { display:none; }
-.faq summary::after { content:'+'; font-style:normal; color:var(--gold); }
-.faq details[open] summary::after { content:'\2212'; }
-.faq details p { padding:0 22px 20px; margin:0; max-width:none; }
-.cta-block { padding:40px 32px; background:linear-gradient(160deg,rgba(168,85,247,0.09) 0%,rgba(15,10,26,0.6) 100%); border:1px solid rgba(168,85,247,0.34); border-radius:6px; text-align:center; margin:48px 0 0; }
-.cta-block h2 { margin:0 0 12px; font-size:clamp(24px,3vw,32px); }
-.cta-block p { font-size:17px; margin:0 auto 22px; max-width:56ch; }
-.cta-primary { display:inline-block; padding:15px 28px; background:linear-gradient(90deg,var(--violet),#9333ea); color:var(--ivory); text-decoration:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; border-radius:6px; box-shadow:0 10px 26px rgba(123,44,191,0.35); transition:filter 0.2s var(--ease-out-strong),transform 0.2s var(--ease-out-strong); }
-.cta-primary:hover { filter:brightness(1.12); transform:translateY(-1px); }
-.cta-primary:active { transform:scale(0.97); }
 .video-hero { max-width:340px; margin:30px auto 40px; }
 .video-facade { position:relative; display:block; width:100%; aspect-ratio:9 / 16; border-radius:14px; overflow:hidden; background:#0a0616; border:1px solid rgba(168,85,247,0.28); box-shadow:0 24px 60px rgba(0,0,0,0.5); cursor:pointer; padding:0; }
 .video-facade img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
@@ -198,10 +155,48 @@ table.rate tbody tr:last-child th, table.rate tbody tr:last-child td { border-bo
 .site-footer p { font-family:'Inter',sans-serif; font-size:13px; line-height:1.9; color:var(--ivory-faint); margin:0 auto 6px; max-width:none; }
 .site-footer a { color:var(--ivory-soft); text-decoration:none; }
 .site-footer a:hover { color:var(--gold); }
+/* Mobile hamburger nav (<=900px). Desktop untouched. */
+.nav-hamburger {
+  display: none;
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 44px; height: 44px;
+  background: rgba(15, 10, 26, 0.55);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 239, 230, 0.18);
+  border-radius: 8px; cursor: pointer; padding: 0;
+  z-index: 110;
+  align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+}
+.nav-ham-line { display: block; width: 20px; height: 1.5px; background: #fff; border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+.nav-hamburger.is-open .nav-ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.is-open .nav-ham-line:nth-child(2) { opacity: 0; }
+.nav-hamburger.is-open .nav-ham-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-drawer { position: fixed; inset: 0; z-index: 200; }
+.nav-drawer[hidden] { display: none; }
+.nav-drawer-backdrop { position: absolute; inset: 0; background: rgba(8,4,18,0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; animation: navBackdropIn 0.28s ease forwards; }
+@keyframes navBackdropIn { to { opacity: 1; } }
+.nav-drawer-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(82vw, 360px); background: linear-gradient(160deg, rgba(20,10,38,0.98) 0%, rgba(8,4,18,0.98) 100%); border-left: 1px solid rgba(168,85,247,0.22); padding: 80px 28px 40px; box-shadow: -24px 0 80px rgba(0,0,0,0.55); overflow-y: auto; animation: drawerSlideIn 0.32s cubic-bezier(0.22,1,0.36,1); }
+@keyframes drawerSlideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.nav-drawer-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; background: transparent; border: 1px solid rgba(244,239,230,0.22); border-radius: 50%; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; transition: border-color 0.3s ease, background 0.3s ease; }
+.nav-drawer-close:hover { border-color: rgba(244,239,230,0.55); background: rgba(244,239,230,0.04); }
+.nav-drawer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav-drawer-links li { list-style: none; }
+.nav-drawer-links a { display: block; padding: 16px 4px; font-family: 'Inter', 'Helvetica Neue', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(244,239,230,0.08); transition: color 0.3s ease, padding-left 0.3s ease; }
+.nav-drawer-links li:last-child a { border-bottom: none; }
+.nav-drawer-links a:hover, .nav-drawer-links a:focus-visible { color: #d4b3ff; padding-left: 8px; }
+body.nav-drawer-open { overflow: hidden; }
+@media (max-width: 900px) {
+  nav .nav-links, nav.site-nav .nav-links { display: none !important; }
+  .nav-hamburger { display: flex; }
+}
+
+
 </style>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 <link rel="stylesheet" href="/assets/css/video-stage.css">
 <link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -334,75 +329,127 @@ table.rate tbody tr:last-child th, table.rate tbody tr:last-child td { border-bo
     </li>
     <li><a href="/blog/">Blog</a></li>
   </ul>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <span class="nav-ham-line"></span>
+      <span class="nav-ham-line"></span>
+      <span class="nav-ham-line"></span>
+    </button>
 </nav>
-
-<main>
-  <span class="kicker">Jazz Violin · NYC and Long Island</span>
-  <h1>Jazz Violinist for Hire in New York City and Long Island</h1>
-  <div class="intro">
-    <p class="lede">Julie Schatz is a jazz violinist and pianist based in Brooklyn. She plays cocktail hours, dinners, galas and private parties across New York City and Long Island, on her own or with a pianist or DJ.</p>
-    <p class="lede">Solo jazz violin for a private event starts at <strong>$725</strong> for up to an hour in NYC and <strong>$825</strong> for most of Long Island. Sound is included.</p>
+<div class="nav-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="nav-drawer-backdrop" data-drawer-close></div>
+    <div class="nav-drawer-panel">
+      <button class="nav-drawer-close" data-drawer-close aria-label="Close menu">&times;</button>
+      <ul class="nav-drawer-links">
+      <li><a href="/corporate-events/">Corporate</a></li>
+      <li><a href="/private-events/">Private Events</a></li>
+      <li><a href="/weddings/">Weddings</a></li>
+      <li><a href="/hamptons-yacht-events/">Hamptons &amp; Yacht</a></li>
+      <li><a href="/female-dj-nyc/">Female DJ NYC</a></li>
+      <li><a href="/#listen">Listen</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/sample-pack-store/">Store</a></li>
+      <li><a href="/wedding-ceremony-songs/">Repertoire</a></li>
+      <li><a href="/wedding-song-finder/">Song Finders</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/venues/">Venues</a></li>
+      <li><a href="/wedding-violinist-pricing/">Pricing</a></li>
+      <li><a href="/wedding-violinist-faq/">FAQ</a></li>
+    </ul>
+    </div>
   </div>
 
-  <section class="pv-strip" aria-labelledby="pvStrip">
-    <h2 class="pv-strip__h" id="pvStrip">On violin</h2>
-    <p class="pv-strip__lede">Select a photo to see it full size.</p>
-    <div class="pv-grid pv-grid--3">
-      <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-event-719.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Electric violin in a New York loft" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/electric-violin-new-york-loft/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Electric violin in a New York loft"><img src="/assets/photos/julie-schatz-event-719.webp" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="1023" height="1537" loading="lazy" decoding="async"></button>
+<main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/private-events/">Private events</a><span aria-hidden="true">/</span><span aria-current="page">Jazz violinist</span></nav>
+        <h1>Jazz Violinist for Hire in New York City and Long Island</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-event-719.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Electric violin in a New York loft" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/electric-violin-new-york-loft/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Electric violin in a New York loft"><img src="/assets/photos/julie-schatz-event-719.webp" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="1023" height="1537" loading="eager" fetchpriority="high" decoding="async"></button>
         <figcaption>Electric violin in a New York loft</figcaption>
       </figure>
-      <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
         <figcaption>Cocktail hour on a terrace at sunset</figcaption>
       </figure>
-      <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Ceremony at Candlewood Inn, Brookfield, Connecticut" data-pv-type="Wedding ceremony" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-date="2026-07" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/candlewood-inn-ceremony-on-the-lawn/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Ceremony at Candlewood Inn, Brookfield, Connecticut"><img src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w" sizes="(max-width: 760px) 46vw, 300px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Ceremony at Candlewood Inn, Brookfield, Connecticut" data-pv-type="Wedding ceremony" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-date="2026-07" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/candlewood-inn-ceremony-on-the-lawn/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Ceremony at Candlewood Inn, Brookfield, Connecticut"><img src="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp" srcset="/assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-480.webp 480w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-640.webp 640w, /assets/photos/weddings/candlewood-inn-wedding-ceremony-violinist-ct-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a sheer black dress playing a wooden electric violin on the lawn outside Candlewood Inn in Brookfield, Connecticut, during a July 2026 wedding ceremony" width="640" height="800" loading="lazy" decoding="async"></button>
         <figcaption>Ceremony at Candlewood Inn, Brookfield, Connecticut</figcaption>
       </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-blacksteinway-nyc.webp" data-pv-w="1200" data-pv-h="1490" data-pv-title="At the Steinway, Midtown at dusk" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/steinway-midtown-at-dusk/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: At the Steinway, Midtown at dusk"><img src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"></button>
+        <figcaption>At the Steinway, Midtown at dusk</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p>Julie Schatz is a jazz violinist and pianist based in Brooklyn. She plays cocktail hours, dinners, galas and private parties across New York City and Long Island, on her own or with a pianist or DJ.</p>
+        <p>Solo jazz violin for a private event starts at <strong>$725</strong> for up to an hour in NYC and <strong>$825</strong> for most of Long Island. Sound is included.</p>
+        <div class="mp-actions"><a class="mp-button" href="/bookings/?package=private-1hr&amp;note=Jazz%20violin">Check your date</a><a class="mp-link" href="#pricing">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+        </dl>
+      </div>
     </div>
-  </section>
 
-  <h2>What a jazz violin set sounds like</h2>
-  <p>The violin takes the part a singer or a horn would: the melody, played with room to stretch. A typical set moves between jazz standards, soul and R&amp;B, and current pop songs played in a jazz style, so guests keep recognizing what they hear without having to stop talking.</p>
-  <p>A few titles from the repertoire:</p>
-  <ul class="song-cols">
-    <li>Fly Me to the Moon</li>
-    <li>The Way You Look Tonight</li>
-    <li>Autumn Leaves</li>
-    <li>Summertime</li>
-    <li>Misty</li>
-    <li>Cheek to Cheek</li>
-    <li>L-O-V-E</li>
-    <li>At Last</li>
-  </ul>
-  <p>These come from a list of 255 songs across 13 styles. You can <a href="/wedding-ceremony-songs/">see the full 255-song repertoire</a> and send requests with your inquiry. For pop and dance songs, see <a href="/electric-violinist-nyc/">electric violinist for hire</a>.</p>
-
-  <section class="video-hero" aria-label="Julie Schatz performance reel">
+    <section class="mp-row">
+      <h2>What a jazz violin set sounds like</h2>
+      <div>
+        <p>The violin takes the part a singer or a horn would: the melody, played with room to stretch. A typical set moves between jazz standards, soul and R&amp;B, and current pop songs played in a jazz style, so guests keep recognizing what they hear without having to stop talking.</p>
+        <p>A few titles from the repertoire:</p>
+        <ul class="mp-list mp-list--cols">
+          <li>Fly Me to the Moon</li>
+          <li>The Way You Look Tonight</li>
+          <li>Autumn Leaves</li>
+          <li>Summertime</li>
+          <li>Misty</li>
+          <li>Cheek to Cheek</li>
+          <li>L-O-V-E</li>
+          <li>At Last</li>
+        </ul>
+        <p>These come from a list of 255 songs across 13 styles. You can <a href="/wedding-ceremony-songs/">see the full 255-song repertoire</a> and send requests with your inquiry. For pop and dance songs, see <a href="/electric-violinist-nyc/">electric violinist for hire</a>.</p>
+        <section class="video-hero" aria-label="Julie Schatz performance reel">
     <button type="button" class="video-facade" data-yt="S7doFgCwpS8" aria-label="Play video: Julie Schatz on violin, piano and vocals">
       <img src="https://i.ytimg.com/vi/S7doFgCwpS8/maxresdefault.jpg" alt="Julie Schatz performing live on violin and piano" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/S7doFgCwpS8/hqdefault.jpg';">
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
     <p class="video-caption"><span class="video-caption-label">Live</span>Violin, piano and vocals from one musician.</p>
   </section>
-  <h2>Where it fits</h2>
-  <ul class="plain-list">
-    <li><strong>Cocktail hours.</strong> Music people can talk over that still gives the room some life.</li>
-    <li><strong>Dinners.</strong> Jazz piano or violin at conversation level for private and client dinners.</li>
-    <li><strong>Gallery and restaurant events.</strong> A small setup that does not take over the space.</li>
-    <li><strong>Corporate receptions and galas.</strong> See <a href="/corporate-events/">corporate events</a> for how those are quoted.</li>
-  </ul>
+      </div>
+    </section>
 
-  <h2>Solo violin, violin and piano, or DJ and live violin</h2>
-  <p><strong>Solo violin</strong> is the simplest booking: one musician and a compact speaker. It suits rooms of most sizes because every booking includes a sound system scaled to the space.</p>
-  <p><strong>Violin and piano</strong> gives you two textures. Julie plays both and can switch between them through the event, or you can book the two-musician Soul Shades duo when you want both at once.</p>
-  <p><strong>DJ and live violin</strong> is for the part of the night when people want to move. The DJ runs the set and the violin is played live over it. If that is the sound you are after, see <a href="/hip-hop-violin-dj-nyc/">hip hop violin with a live DJ</a>.</p>
+    <section class="mp-row">
+      <h2>Where it fits</h2>
+      <div>
+        <ul class="mp-list">
+          <li><strong>Cocktail hours.</strong> Music people can talk over that still gives the room some life.</li>
+          <li><strong>Dinners.</strong> Jazz piano or violin at conversation level for private and client dinners.</li>
+          <li><strong>Gallery and restaurant events.</strong> A small setup that does not take over the space.</li>
+          <li><strong>Corporate receptions and galas.</strong> See <a href="/corporate-events/">corporate events</a> for how those are quoted.</li>
+        </ul>
+      </div>
+    </section>
 
-  <h2>Pricing</h2>
-  <p>Private events use the published rates below. Corporate engagements begin at $1,200 for solo violin and are quoted individually.</p>
+    <section class="mp-row">
+      <h2>Solo violin, violin and piano, or DJ and live violin</h2>
+      <div>
+        <p><strong>Solo violin</strong> is the simplest booking: one musician and a compact speaker. It suits rooms of most sizes because every booking includes a sound system scaled to the space.</p>
+        <p><strong>Violin and piano</strong> gives you two textures. Julie plays both and can switch between them through the event, or you can book the two-musician Soul Shades duo when you want both at once.</p>
+        <p><strong>DJ and live violin</strong> is for the part of the night when people want to move. The DJ runs the set and the violin is played live over it. If that is the sound you are after, see <a href="/hip-hop-violin-dj-nyc/">hip hop violin with a live DJ</a>.</p>
+      </div>
+    </section>
 
-  <div class="rate-wrap">
-    <table class="rate" aria-label="Pricing by zone">
+    <section class="mp-row" id="pricing">
+      <h2>Pricing</h2>
+      <div>
+        <p>Private events use the published rates below. Corporate engagements begin at $1,200 for solo violin and are quoted individually.</p>
+        <div class="mp-table"><table class="mp-rates" aria-label="Pricing by zone">
       <thead><tr><th scope="col">Service</th><th scope="col">Zone 1<br><small>Under 20 mi</small></th><th scope="col">Zone 2<br><small>20 to 40 mi</small></th><th scope="col">Zone 3<br><small>40 to 60 mi</small></th></tr></thead>
       <tbody>
         <tr><th scope="row"><strong>Violin</strong><span>Up to 1 hour</span></th><td>$725</td><td>$825</td><td>$925</td></tr>
@@ -411,45 +458,67 @@ table.rate tbody tr:last-child th, table.rate tbody tr:last-child td { border-bo
         <tr><th scope="row"><strong>Piano</strong><span>2 hours</span></th><td>$1,175</td><td>$1,275</td><td>$1,375</td></tr>
         <tr><th scope="row"><strong>DJ and live violin</strong><span>4 hours, sound and lighting included</span></th><td>$4,500</td><td>$4,700</td><td>$4,900</td></tr>
       </tbody>
-    </table>
-  </div>
-  <p class="fine">Zones are measured in miles from Brooklyn. Each additional hour is $300 for violin or piano and $500 for DJ and live violin. Beyond 60 miles is quoted individually. Full details on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
-  <h2>New York City and Long Island</h2>
-  <p>All five boroughs are Zone 1, so there is no travel charge in New York City. Most of Long Island is Zone 2, including Garden City and Huntington. The Hamptons and the North Fork are more than 60 miles out and are quoted individually. Planning a wedding? See <a href="/wedding-violinist-long-island/">wedding musicians on Long Island</a> or the <a href="/wedding-violinist-nyc/">NYC wedding violinist</a> page.</p>
+    </table></div>
+        <p class="mp-note">Zones are measured in miles from Brooklyn. Each additional hour is $300 for violin or piano and $500 for DJ and live violin. Beyond 60 miles is quoted individually. Full details on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+      </div>
+    </section>
 
-  <h2>Questions</h2>
-  <div class="faq">
-    <details>
-      <summary>How much does it cost to hire a jazz violinist in NYC?</summary>
+    <section class="mp-row">
+      <h2>New York City and Long Island</h2>
+      <div>
+        <p>All five boroughs are Zone 1, so there is no travel charge in New York City. Most of Long Island is Zone 2, including Garden City and Huntington. The Hamptons and the North Fork are more than 60 miles out and are quoted individually. Planning a wedding? See <a href="/wedding-violinist-long-island/">wedding musicians on Long Island</a> or the <a href="/wedding-violinist-nyc/">NYC wedding violinist</a> page.</p>
+      </div>
+    </section>
+
+    <section class="mp-row" id="questions">
+      <h2>Questions</h2>
+      <div>
+        <div class="mp-faq">
+    <details open>
+      <summary><h3>How much does it cost to hire a jazz violinist in NYC?</h3></summary>
       <p>For a private event, solo violin is $725 for up to one hour in New York City and $1,025 for two hours. Most of Long Island is Zone 2, which is $825 and $1,125. Each additional hour is $300. Corporate engagements begin at $1,200 for solo violin and are quoted individually.</p>
     </details>
     <details>
-      <summary>Do you play jazz piano as well as violin?</summary>
+      <summary><h3>Do you play jazz piano as well as violin?</h3></summary>
       <p>Yes. Julie plays both. Jazz piano for a private event is $875 for up to one hour in NYC. She can also switch between violin and piano during the same event.</p>
     </details>
     <details>
-      <summary>Do you bring your own sound system?</summary>
+      <summary><h3>Do you bring your own sound system?</h3></summary>
       <p>Yes. Every booking includes a sound system scaled to the room: a wired setup indoors and battery-powered amplification for lawns, terraces and rooftops.</p>
     </details>
     <details>
-      <summary>Can you play modern songs in a jazz style?</summary>
+      <summary><h3>Can you play modern songs in a jazz style?</h3></summary>
       <p>Yes. Alongside the standards, the repertoire covers soul, Motown, R&B and current pop, and those can be played in a jazz style for a cocktail hour or dinner. Up to three requests from the repertoire are included with every booking.</p>
     </details>
     <details>
-      <summary>Where on Long Island do you travel?</summary>
+      <summary><h3>Where on Long Island do you travel?</h3></summary>
       <p>Across Nassau and Suffolk. Most of Long Island falls in Zone 2, which adds a flat $100 to the New York City rate. The Hamptons and the North Fork are more than 60 miles from Brooklyn and are quoted individually.</p>
     </details>
     <details>
-      <summary>How far ahead should we book?</summary>
+      <summary><h3>How far ahead should we book?</h3></summary>
       <p>Saturday dates in peak season are often taken 6 to 12 months out. Weeknight and off-season events can usually be booked on a shorter timeline. Julie replies to every inquiry within 24 hours.</p>
     </details>
   </div>
+      </div>
+    </section>
 
-  <div class="cta-block">
-    <h2>Tell Julie about your event.</h2>
-    <p>Date, venue, guest count and the feel you want. She replies within 24 hours with availability and a quote.</p>
-    <a href="/bookings/?package=private-1hr&amp;note=Jazz%20violin" class="cta-primary">Get a quote →</a>
-  </div>
+    <section class="mp-row">
+      <h2>Tell Julie about your event.</h2>
+      <div>
+        <p>Date, venue, guest count and the feel you want. She replies within 24 hours with availability and a quote.</p>
+        <a class="mp-button" href="/bookings/?package=private-1hr&amp;note=Jazz%20violin">Get a quote</a>
+      </div>
+    </section>
+
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+        <a href="/wedding-pianist-nj-nyc/"><img data-protect src="/assets/photos/julie-schatz-steinway-2026.webp" alt="Julie Schatz in a short black dress seated at a white Steinway grand piano on a dark set, a small table lamp glowing beside her" width="1200" height="1586" loading="lazy" decoding="async"><span>Wedding pianist</span></a>
+        <a href="/private-events/"><img data-protect src="/assets/photos/julie-schatz-bday-party-event.webp" alt="Julie Schatz in a sequined silver dress playing violin on a pink monogrammed dance floor at a birthday party, two performers in white feathered showgirl costumes behind her" width="1029" height="1528" loading="lazy" decoding="async"><span>Private events</span></a>
+        <a href="/corporate-events/"><img data-protect src="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp" srcset="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-480.webp 480w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp 640w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a white top playing violin in the foreground of a bright, modern event space at The Glasshouse in New York City as guests with name badges mingle and take photos" width="640" height="800" loading="lazy" decoding="async"><span>Corporate events</span></a>
+      </div>
+    </section>
 </main>
 
 <footer class="site-footer">
@@ -465,5 +534,38 @@ table.rate tbody tr:last-child th, table.rate tbody tr:last-child td { border-bo
 <script src="/assets/js/nav-dropdown.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
 <script src="/assets/js/photo-viewer.js" defer></script>
+<script>
+(function () {
+  var burger = document.getElementById('navHamburger');
+  var drawer = document.getElementById('mobileDrawer');
+  if (!burger || !drawer) return;
+  function setOpen(open) {
+    if (open) {
+      drawer.hidden = false;
+      requestAnimationFrame(function () { burger.classList.add('is-open'); });
+      burger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('nav-drawer-open');
+    } else {
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('nav-drawer-open');
+      drawer.hidden = true;
+    }
+  }
+  burger.addEventListener('click', function (e) { e.stopPropagation(); setOpen(drawer.hidden); });
+  drawer.querySelectorAll('[data-drawer-close]').forEach(function (el) {
+    el.addEventListener('click', function () { setOpen(false); });
+  });
+  drawer.querySelectorAll('.nav-drawer-links a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900 && !drawer.hidden) setOpen(false);
+  });
+})();
+</script>
 </body>
 </html>

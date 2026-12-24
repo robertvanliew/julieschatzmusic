@@ -91,39 +91,7 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:13px; letter-spacing:0.35em; text-transform:uppercase; color:rgba(255,255,255,0.95); text-decoration:none; transition:all 0.3s ease; }
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
-
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
 /* TL;DR quick-answer summary: designed to be extractable by AI search */
-.tldr { max-width:800px; margin:32px 0 0; padding:26px 32px 28px; background:linear-gradient(160deg, rgba(168,85,247,0.06) 0%, rgba(15,10,26,0.5) 100%); border:1px solid var(--hairline-strong); border-radius:3px; }
-.tldr .tldr__label { display:inline-block; font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.36em; text-transform:uppercase; color:var(--ivory); margin-bottom:14px; padding:4px 12px; background:rgba(168,85,247,0.18); border:1px solid rgba(168,85,247,0.35); border-radius:999px; }
-.tldr .tldr__list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
-.tldr .tldr__list li { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(15px,1.15vw,18px); line-height:1.5; color:var(--ivory-dim); padding-left:18px; position:relative; margin:0; max-width:none; }
-.tldr .tldr__list li::before { content:'·'; position:absolute; left:4px; top:-1px; color:rgba(168,85,247,0.9); }
-.tldr .tldr__list li strong { color:var(--ivory); font-weight:500; }
-@media (max-width:640px) { .tldr { padding:22px 22px 24px; } .tldr .tldr__list li { font-size:15px; } }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
 
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
@@ -263,7 +231,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -369,74 +336,10 @@ body.nav-drawer-open { overflow: hidden; }
 }
 
 /* ─── Trusted-by credential strip (top of corporate page) ─── */
-.trusted-strip {
-  max-width: 780px;
-  margin: 24px 0 20px;
-  padding: 18px 22px;
-  border: 1px solid var(--hairline-strong);
-  border-left: 3px solid rgba(212, 184, 114, 0.7);
-  background: linear-gradient(160deg, rgba(212, 184, 114, 0.05) 0%, rgba(15, 10, 26, 0.4) 100%);
-  border-radius: 3px;
-}
-.trusted-strip__label {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: #d4b872;
-  margin-bottom: 10px;
-}
-.trusted-strip__list {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: 8px 20px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px; font-style: italic;
-  color: rgba(244, 239, 230, 0.85);
-}
-.trusted-strip__list li { position: relative; padding-right: 20px; }
-.trusted-strip__list li:not(:last-child)::after {
-  content: '·'; position: absolute; right: 4px; color: rgba(168, 85, 247, 0.6);
-}
 
 /* ─── Corporate case study card ─── */
-.case-study {
-  max-width: 780px;
-  margin: 48px 0;
-  padding: 28px 32px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.05) 0%, rgba(15, 10, 26, 0.55) 100%);
-  border: 1px solid var(--hairline-strong);
-  border-radius: 6px;
-}
-.case-study__kicker {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.32em; text-transform: uppercase;
-  color: #d4b872;
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  background: rgba(168, 85, 247, 0.14);
-  border-radius: 999px;
-}
-.case-study__h { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; margin: 0 0 16px; color: #fff; }
-.case-study__facts { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px 24px; }
-.case-study__facts dt { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244,239,230,0.55); margin-bottom: 4px; }
-.case-study__facts dd { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; color: var(--ivory); margin: 0; line-height: 1.2; }
-.case-study__body { font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.65; color: rgba(244, 239, 230, 0.82); margin: 0; }
 
 /* ─── Corporate fast-lane CTA + contact strip ─── */
-.corp-cta-block {
-  max-width: 780px;
-  margin: 60px 0 40px;
-  padding: 36px 32px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.09) 0%, rgba(15, 10, 26, 0.65) 100%);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  border-left: 3px solid rgba(168, 85, 247, 0.7);
-  border-radius: 4px;
-}
-.corp-cta-block h2 { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(26px, 3vw, 36px); margin: 0 0 10px; color: #fff; }
-.corp-cta-block p { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: rgba(244,239,230,0.8); margin: 0 0 22px; max-width: 60ch; }
-.corp-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .corp-cta-btn {
   padding: 14px 24px;
   background: linear-gradient(90deg, #7B2CBF, #9333ea);
@@ -448,17 +351,6 @@ body.nav-drawer-open { overflow: hidden; }
   transition: filter 0.2s, transform 0.2s;
 }
 .corp-cta-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.corp-direct {
-  display: flex; flex-wrap: wrap; gap: 18px 26px;
-  margin-top: 22px; padding-top: 18px;
-  border-top: 1px solid rgba(244,239,230,0.1);
-  font-family: 'Inter', sans-serif;
-  font-size: 13px; letter-spacing: 0.06em;
-  color: rgba(244,239,230,0.7);
-}
-.corp-direct a { color: #d4b872; text-decoration: none; font-weight: 500; }
-.corp-direct a:hover { color: #fff; }
-.corp-direct .corp-direct__label { text-transform: uppercase; letter-spacing: 0.2em; font-size: 10px; color: rgba(244,239,230,0.5); display: block; margin-bottom: 2px; }
 
 /* ─── Corporate fast-lane modal ─── */
 .corp-modal {
@@ -530,6 +422,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/meta-conversions.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -590,98 +484,176 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <main class="region-main">
-    <span class="kicker">NYC Corporate Events · Galas · Brand Activations · Private Client</span>
-    <h1>Corporate Event Musician &amp; DJ in NYC</h1>
-    <p><strong>Bookings from $1,200</strong> for solo violin. Julie Schatz is a versatile NYC-based musician built for corporate calendars: solo violin for cocktail receptions, jazz piano for seated dinners, and hybrid DJ + live violin sets for after-dinner dancing, often across the same event and from one artist. Recent bookings include a December 2025 shared bill with house music pioneer <a href="https://en.wikipedia.org/wiki/Crystal_Waters">Crystal Waters</a> at a corporate event hosted by tech executive <a href="https://en.wikipedia.org/wiki/Charles_Phillips_(businessman)">Charles Phillips</a>, plus <strong>Baron Capital's holiday party at <a href="/the-met-nyc/">The Metropolitan Museum of Art</a></strong> and a <strong>corporate holiday party at The Palace at Somerset (NJ)</strong>, both in December 2026. Music-industry credentials: <a href="https://soundcloud.com/ninjatune">featured by Ninja Tune</a> (Soul Shades project, 10M+ combined views), <a href="https://splice.com/blog/author/julie-schatz/">Splice contributor</a>, and <a href="https://www.roland.com">Roland</a> endorsed artist.</p>
-    <aside class="trusted-strip" role="note" aria-label="Trusted by and credentials">
-      <span class="trusted-strip__label">Trusted by · Recent Credits</span>
-      <ul class="trusted-strip__list">
-        <li>Ninja Tune</li>
-        <li>Splice</li>
-        <li>Roland</li>
-        <li>Crystal Waters</li>
-        <li>Charles Phillips</li>
-        <li>The Palace at Somerset</li>
-        <li>Mandarin Oriental NYC</li>
-      </ul>
-    </aside>
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/corporate-events/">Corporate events</a><span aria-hidden="true">/</span><span aria-current="page">Corporate event musician</span></nav>
+        <h1>Corporate Event Musician &amp; DJ in NYC</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="Julie at the edge of the reflecting pool in the Engelhard Court" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-violin-at-the-reflecting-pool/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Julie at the edge of the reflecting pool in the Engelhard Court"><img src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp" srcset="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-480.webp 480w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp 640w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 556px" alt="Julie Schatz, her back to the camera in a burgundy top, plays violin at the rim of the reflecting pool while guests drift between marble and bronze sculptures under the court's glass roof" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"></button>
+        <figcaption>By the reflecting pool at The Met. Photo: DJ DX</figcaption>
+      </figure>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Corporate event at The Glasshouse, New York City" data-pv-type="Corporate event" data-pv-place="The Glasshouse, New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/glasshouse-corporate-event/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Corporate event at The Glasshouse, New York City"><img src="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp" srcset="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-480.webp 480w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp 640w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a white top playing violin in the foreground of a bright, modern event space at The Glasshouse in New York City as guests with name badges mingle and take photos" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Corporate event at The Glasshouse, New York City</figcaption>
+      </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Electric violin in a New York loft" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/electric-violin-new-york-loft/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Electric violin in a New York loft"><img src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"></button>
+        <figcaption>Electric violin in a New York loft</figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-full.webp" data-pv-w="1200" data-pv-h="1500" data-pv-title="The party under Saint-Gaudens’ gilded Diana" data-pv-type="Corporate holiday party" data-pv-place="Charles Engelhard Court, The Metropolitan Museum of Art, New York" data-pv-date="2026-12-16" data-pv-credit="DJ DX" data-pv-rights="© 2026 DJ DX. All rights reserved." data-pv-license="/photo-licensing/#the-met" data-pv-acquire="/photo-licensing/#the-met" data-pv-page="https://julieschatzmusic.com/photos/met-party-under-diana/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: The party under Saint-Gaudens’ gilded Diana"><img src="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-640.webp" srcset="/assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-480.webp 480w, /assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-640.webp 640w, /assets/met/met-engelhard-court-baron-capital-holiday-party-crowd-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Guests gathered beneath the gilded Diana on her column, with the lit classical facade of the American Wing behind them and the fountain pool in front" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>The party under the gilded Diana at The Met. Photo: DJ DX</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p><strong>Bookings from $1,200</strong> for solo violin. Julie Schatz is a versatile NYC-based musician built for corporate calendars: solo violin for cocktail receptions, jazz piano for seated dinners, and hybrid DJ + live violin sets for after-dinner dancing, often across the same event and from one artist. Recent bookings include a December 2025 shared bill with house music pioneer <a href="https://en.wikipedia.org/wiki/Crystal_Waters">Crystal Waters</a> at a corporate event hosted by tech executive <a href="https://en.wikipedia.org/wiki/Charles_Phillips_(businessman)">Charles Phillips</a>, plus <strong>Baron Capital's holiday party at <a href="/the-met-nyc/">The Metropolitan Museum of Art</a></strong> and a <strong>corporate holiday party at The Palace at Somerset (NJ)</strong>, both in December 2026. Music-industry credentials: <a href="https://soundcloud.com/ninjatune">featured by Ninja Tune</a> (Soul Shades project, 10M+ combined views), <a href="https://splice.com/blog/author/julie-schatz/">Splice contributor</a>, and <a href="https://www.roland.com">Roland</a> endorsed artist.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire" data-corp-cta>Check your date</a><a class="mp-link" href="#pricing-framing-for-corporate">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Formats</dt><dd>Solo violin, jazz piano, hybrid DJ + live violin: one artist, one load-in, three sounds across a single event</dd></div>
+          <div><dt>Solo violin cocktail set, 1–2 hrs</dt><dd>From $1,200; Cocktail + dinner: from $2,400; Hybrid DJ + violin reception: from $3,500; Full-day corporate coverage: $4,500–$8,000</dd></div>
+          <div><dt>Recent proof</dt><dd>Shared bill with Crystal Waters at a Charles Phillips-hosted corporate event (Dec 2025); corporate holiday party at The Palace at Somerset NJ (Dec 2026 upcoming); featured by Ninja Tune (10M+ combined views)</dd></div>
+          <div><dt>Corporate compatibility</dt><dd>NDAs signed same-day; general liability insurance + COI issued within 48 hours; feeds cleanly into house PA via XLR; black formal default dress code</dd></div>
+          <div><dt>Best for</dt><dd>Executive dinners, holiday parties, corporate galas, product launches, brand activations, hedge fund/family office private events, conference receptions. Sweet spot: 30–300 guests</dd></div>
+          <div><dt>Travel</dt><dd>NYC, Long Island/Hamptons, Westchester, Northern NJ, Fairfield County CT are regular; farther destinations custom-quoted</dd></div>
+        </dl>
+      </div>
+    </div>
 
-    <aside class="tldr" role="note" aria-label="Quick answer summary">
-      <span class="tldr__label">TL;DR</span>
-      <ul class="tldr__list">
-        <li><strong>Formats:</strong> solo violin, jazz piano, hybrid DJ + live violin: one artist, one load-in, three sounds across a single event.</li>
-        <li><strong>Solo violin cocktail set, 1–2 hrs:</strong> from $1,200 · <strong>Cocktail + dinner:</strong> from $2,400 · <strong>Hybrid DJ + violin reception:</strong> from $3,500 · <strong>Full-day corporate coverage:</strong> $4,500–$8,000</li>
-        <li><strong>Recent proof:</strong> shared bill with Crystal Waters at a Charles Phillips-hosted corporate event (Dec 2025) · corporate holiday party at The Palace at Somerset NJ (Dec 2026 upcoming) · featured by Ninja Tune (10M+ combined views).</li>
-        <li><strong>Corporate compatibility:</strong> NDAs signed same-day · general liability insurance + COI issued within 48 hours · feeds cleanly into house PA via XLR · black formal default dress code.</li>
-        <li><strong>Best for:</strong> executive dinners, holiday parties, corporate galas, product launches, brand activations, hedge fund/family office private events, conference receptions. Sweet spot: 30–300 guests.</li>
-        <li><strong>Travel:</strong> NYC, Long Island/Hamptons, Westchester, Northern NJ, Fairfield County CT are regular; farther destinations custom-quoted.</li>
-      </ul>
-    </aside>
-    <div class="region-rule"></div>
+    <section class="mp-row">
+      <h2>Trusted by and recent credits</h2>
+      <div>
+        <ul class="mp-list mp-list--cols">
+          <li>Ninja Tune</li>
+          <li>Splice</li>
+          <li>Roland</li>
+          <li>Crystal Waters</li>
+          <li>Charles Phillips</li>
+          <li>The Palace at Somerset</li>
+          <li>Mandarin Oriental NYC</li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Where Julie plays inside a corporate event</h2>
-    <p>Most corporate bookings need music to shift in feel across the evening, and event planners typically hire multiple acts to cover it. Julie can cover all of it with a single load-in and one point of contact for the coordinator:</p>
-    <p><strong>Arrivals / registration / cocktail reception:</strong> solo violin, unamplified or lightly amplified. Sits under conversation without competing with it. Sets a considered, cinematic tone as guests walk in.</p>
-    <p><strong>Seated dinner or program:</strong> jazz piano, low volume. Standards from the American songbook, contemporary reworks, or original piano compositions. Works for both formal galas and executive-dinner intimacy.</p>
-    <p><strong>Awards ceremony, keynote, or product reveal:</strong> walk-on music, transitions between speakers, live musical stings, mood music under video segments. Wireless setup fits into most house AV systems via XLR.</p>
-    <p><strong>After-dinner dancing / afterparty:</strong> the hybrid DJ + live violin set. Real strings played live over house, hip-hop, R&amp;B, pop, and afro house. Different from either a standard DJ or a wedding band, and closer to a live-remix performance.</p>
+    <section class="mp-row">
+      <h2>Where Julie plays inside a corporate event</h2>
+      <div>
+        <p>Most corporate bookings need music to shift in feel across the evening, and event planners typically hire multiple acts to cover it. Julie can cover all of it with a single load-in and one point of contact for the coordinator:</p>
+        <p><strong>Arrivals / registration / cocktail reception:</strong> solo violin, unamplified or lightly amplified. Sits under conversation without competing with it. Sets a considered, cinematic tone as guests walk in.</p>
+        <p><strong>Seated dinner or program:</strong> jazz piano, low volume. Standards from the American songbook, contemporary reworks, or original piano compositions. Works for both formal galas and executive-dinner intimacy.</p>
+        <p><strong>Awards ceremony, keynote, or product reveal:</strong> walk-on music, transitions between speakers, live musical stings, mood music under video segments. Wireless setup fits into most house AV systems via XLR.</p>
+        <p><strong>After-dinner dancing / afterparty:</strong> the hybrid DJ + live violin set. Real strings played live over house, hip-hop, R&amp;B, pop, and afro house. Different from either a standard DJ or a wedding band, and closer to a live-remix performance.</p>
+      </div>
+    </section>
 
-    <section class="case-study" aria-label="Case study: Crystal Waters and Charles Phillips corporate event">
-      <span class="case-study__kicker">Case Study · Tech Executive Private</span>
-      <h2 class="case-study__h">Shared bill with Crystal Waters at a Charles Phillips corporate event.</h2>
-      <dl class="case-study__facts">
+    <section class="mp-row">
+      <h2>Shared bill with Crystal Waters at a Charles Phillips corporate event.</h2>
+      <div>
+        <dl class="mp-facts">
         <div><dt>Host</dt><dd>Charles Phillips</dd></div>
         <div><dt>Co-Bill</dt><dd>Crystal Waters</dd></div>
         <div><dt>When</dt><dd>December 2025</dd></div>
         <div><dt>Format</dt><dd>Live Violin</dd></div>
       </dl>
-      <p class="case-study__body">Julie shared a bill with house music pioneer <a href="https://en.wikipedia.org/wiki/Crystal_Waters">Crystal Waters</a> at a private corporate event hosted by enterprise software executive <a href="https://en.wikipedia.org/wiki/Charles_Phillips_(businessman)">Charles Phillips</a>. The reference matters for corporate coordinators for two reasons: first, it's a booking Julie held under her own name at the same event as a Rock and Roll Hall of Fame–adjacent artist, a signal of the professional tier she's booked in. Second, it's the exact profile of event most executive-hosted corporate bookings fit: private, discreet, run through the host's assistant or event planner rather than a public venue, requiring an artist who can hold her own on a program alongside recognizable talent. If your event is a private executive gathering, hedge fund celebration, family office milestone, or tech-industry off-record dinner in the $2,400–$8,000 range, this is the reference booking.</p>
+        <p>Julie shared a bill with house music pioneer <a href="https://en.wikipedia.org/wiki/Crystal_Waters">Crystal Waters</a> at a private corporate event hosted by enterprise software executive <a href="https://en.wikipedia.org/wiki/Charles_Phillips_(businessman)">Charles Phillips</a>. The reference matters for corporate coordinators for two reasons: first, it's a booking Julie held under her own name at the same event as a Rock and Roll Hall of Fame–adjacent artist, a signal of the professional tier she's booked in. Second, it's the exact profile of event most executive-hosted corporate bookings fit: private, discreet, run through the host's assistant or event planner rather than a public venue, requiring an artist who can hold her own on a program alongside recognizable talent. If your event is a private executive gathering, hedge fund celebration, family office milestone, or tech-industry off-record dinner in the $2,400–$8,000 range, this is the reference booking.</p>
+      </div>
     </section>
 
-    <h2>Recent corporate and private-event bookings</h2>
-    <p>A partial list, kept updated as the calendar fills:</p>
-    <p><strong><a href="/the-met-nyc/">The Metropolitan Museum of Art</a>, NYC (December 2026):</strong> Baron Capital holiday party, live violin with DJ DX.<br>
+    <section class="mp-row">
+      <h2>Recent corporate and private-event bookings</h2>
+      <div>
+        <p>A partial list, kept updated as the calendar fills:</p>
+        <p><strong><a href="/the-met-nyc/">The Metropolitan Museum of Art</a>, NYC (December 2026):</strong> Baron Capital holiday party, live violin with DJ DX.<br>
     <strong>The Palace at Somerset, NJ (December 2026):</strong> corporate holiday party, solo violin.<br>
     <strong>Mandarin Oriental, NYC (October 2026):</strong> wedding reception, solo violin (referenceable for corporate coordinators as a NYC 5-star venue reference).<br>
     <strong>December 2025, NYC private corporate event:</strong> shared a bill with house music pioneer Crystal Waters. Event hosted by enterprise software executive Charles Phillips.<br>
     <strong>Bayzara Festival, Keansburg NJ:</strong> September 2025 festival slot.<br>
     <strong>Manhattan private events, Long Island estates, and corporate rooftop bookings</strong> across the last two seasons (venue names omitted for client discretion).</p>
+      </div>
+    </section>
 
-    <h2>Professionalism corporate coordinators care about</h2>
-    <p>Corporate bookings are different from weddings. The pain points event planners care about aren't "will they play our first dance," they're "will this go smoothly." Julie is set up for the corporate expectation stack:</p>
-    <p><strong>NDA-friendly.</strong> Julie signs event NDAs when a client requires discretion and is comfortable with private-client, hedge fund, family office, and executive booking privacy norms.</p>
-    <p><strong>Insured.</strong> General liability insurance available on request; certificate of insurance issued within 48 hours to any venue that needs one.</p>
-    <p><strong>AV-team compatible.</strong> Feeds cleanly into house PA via wired XLR, or brings a self-contained rig if the venue doesn't have production. Loops the venue AV lead into a pre-event soundcheck when possible.</p>
-    <p><strong>Dress code aligned.</strong> Default is black formal (long black dress or all-black tailored); alt options include cocktail attire, semi-formal, or brand-color coordination for activations. Confirmed at booking.</p>
-    <p><strong>Punctual and reliable.</strong> On-site 60 minutes before scheduled start for the hybrid DJ + violin rig (45 min for solo violin/piano). Direct phone contact with the coordinator throughout, not routed through management.</p>
+    <section class="mp-row">
+      <h2>Professionalism corporate coordinators care about</h2>
+      <div>
+        <p>Corporate bookings are different from weddings. The pain points event planners care about aren't "will they play our first dance," they're "will this go smoothly." Julie is set up for the corporate expectation stack:</p>
+        <p><strong>NDA-friendly.</strong> Julie signs event NDAs when a client requires discretion and is comfortable with private-client, hedge fund, family office, and executive booking privacy norms.</p>
+        <p><strong>Insured.</strong> General liability insurance available on request; certificate of insurance issued within 48 hours to any venue that needs one.</p>
+        <p><strong>AV-team compatible.</strong> Feeds cleanly into house PA via wired XLR, or brings a self-contained rig if the venue doesn't have production. Loops the venue AV lead into a pre-event soundcheck when possible.</p>
+        <p><strong>Dress code aligned.</strong> Default is black formal (long black dress or all-black tailored); alt options include cocktail attire, semi-formal, or brand-color coordination for activations. Confirmed at booking.</p>
+        <p><strong>Punctual and reliable.</strong> On-site 60 minutes before scheduled start for the hybrid DJ + violin rig (45 min for solo violin/piano). Direct phone contact with the coordinator throughout, not routed through management.</p>
+      </div>
+    </section>
 
-    <h2>Pricing framing for corporate</h2>
-    <p>Corporate bookings are priced by event, not per-hour zone tier (that structure fits weddings, not corporate). A typical NYC corporate booking runs:</p>
-    <p><strong>Solo violin cocktail reception (1–2 hours):</strong> from $1,200. Ideal for 30–120 guest cocktail receptions or program-adjacent music.<br>
+    <section class="mp-row" id="pricing-framing-for-corporate">
+      <h2>Pricing framing for corporate</h2>
+      <div>
+        <p>Corporate bookings are priced by event, not per-hour zone tier (that structure fits weddings, not corporate). A typical NYC corporate booking runs:</p>
+        <p><strong>Solo violin cocktail reception (1–2 hours):</strong> from $1,200. Ideal for 30–120 guest cocktail receptions or program-adjacent music.<br>
     <strong>Cocktail + dinner (violin then piano transition, 2–4 hours):</strong> from $2,400. The most-booked configuration for executive dinners and smaller galas.<br>
     <strong>Hybrid DJ + live violin reception set:</strong> from $3,500. Reception-only bookings, the closest equivalent to hiring a DJ, with the live-performance layer built in.<br>
     <strong>Full-day corporate coverage (cocktails + dinner + hybrid reception):</strong> custom-quoted, typically $4,500–$8,000 depending on hours, venue distance, and rider requirements.</p>
-    <p>Custom song learning is available (+$200 per song, 2-week lead time minimum). Brand-jingle arrangements, walk-on themes, and product-reveal cues are quoted separately based on scope.</p>
+        <p>Custom song learning is available (+$200 per song, 2-week lead time minimum). Brand-jingle arrangements, walk-on themes, and product-reveal cues are quoted separately based on scope.</p>
+      </div>
+    </section>
 
-    <h2>Common questions from corporate coordinators and planners</h2>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What types of corporate events do you play?</h3>
-    <p>Executive dinners, holiday parties, corporate galas, product launches, brand activations, panel and conference receptions, hedge fund and family office private events, and after-party bookings tied to industry conferences. The most common formats: solo violin during cocktail arrivals, jazz piano through seated dinner or program segments, and the hybrid DJ + live violin format for after-dinner dancing. Not currently taking large-scale (500+ guest) convention keynote bookings. Julie's sweet spot is 30–300 guest corporate events where music quality is noticed by attendees.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you sign NDAs for private client events?</h3>
-    <p>Yes. Julie regularly signs event and client NDAs, including for private-client, family office, hedge fund, and executive-hosted events. Standard turnaround is same-day signing once the NDA and event details are shared. This site lists specific venues and clients only where discretion isn't a concern; sensitive bookings stay off the public credit list.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you carry general liability insurance?</h3>
-    <p>Yes. General liability insurance is in place and a certificate of insurance (COI) is issued within 48 hours of a venue request; most NYC event venues require this before load-in. Additional insured coverage naming the venue and/or hosting company is available on request at no extra charge.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you feed into house sound / coordinate with our AV team?</h3>
-    <p>Yes. Every corporate booking includes wired XLR outputs that feed cleanly into house PA systems, plus wireless mics for speeches and program segments if the venue needs them. Julie loops the venue's AV lead into a pre-event soundcheck at no extra cost, and can work off a program run-of-show provided by the event planner or production company. For venues without production, she brings a self-contained rig (professional DJ controller, portable full-range PA with subwoofer, in-ear monitoring, electric violin).</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What's your standard dress code and appearance?</h3>
-    <p>Default is black formal (long black dress or all-black tailored), appropriate for most corporate galas and executive dinners. Alternate options include cocktail attire, semi-formal, brand-color coordination for product launches or activations, or specific dress-code alignment requested by the planner. Confirmed and locked in at booking.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you travel outside NYC for corporate bookings?</h3>
-    <p>Yes. Long Island, the Hamptons, Westchester, Northern NJ, and Fairfield County CT are regular booking zones, including venues like The Palace at Somerset (NJ, December 2026 corporate holiday party) and The Crescent Beach Club (LI). Farther destinations (Boston, Philadelphia, upstate NY, DC) are custom-quoted based on travel, per-diem, and load-in requirements.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a corporate event musician cost in NYC?</h3>
-    <p>Corporate bookings start at <strong>$1,200</strong> for a 1–2 hour solo violin set at a NYC cocktail reception. A <strong>$2,400</strong> range covers cocktail-plus-dinner coverage (violin transitioning into piano). The <strong>$3,500</strong> starting price applies to a hybrid DJ + live violin reception set. Full-day corporate coverage (cocktails + dinner + hybrid reception) typically runs $4,500–$8,000 depending on hours, venue location, custom song learning, and any special production requirements.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you handle walk-on music, keynote transitions, and program cues?</h3>
-    <p>Yes. Corporate program work is a distinct part of the booking: walk-on themes for keynote speakers, transitional music between panel sessions, live musical stings for awards presentations, and mood cues under video segments. Julie works off a run-of-show provided by the event's production company or planner, with in-ear cueing when needed. Custom walk-on themes or brand-jingle arrangements are quoted separately based on scope.</p>
+    <section class="mp-row" id="common-questions-from-corporate-coordinators-and">
+      <h2>Common questions from corporate coordinators and planners</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>What types of corporate events do you play?</h3></summary>
+            <p>Executive dinners, holiday parties, corporate galas, product launches, brand activations, panel and conference receptions, hedge fund and family office private events, and after-party bookings tied to industry conferences. The most common formats: solo violin during cocktail arrivals, jazz piano through seated dinner or program segments, and the hybrid DJ + live violin format for after-dinner dancing. Not currently taking large-scale (500+ guest) convention keynote bookings. Julie's sweet spot is 30–300 guest corporate events where music quality is noticed by attendees.</p>
+          </details>
+          <details>
+            <summary><h3>Do you sign NDAs for private client events?</h3></summary>
+            <p>Yes. Julie regularly signs event and client NDAs, including for private-client, family office, hedge fund, and executive-hosted events. Standard turnaround is same-day signing once the NDA and event details are shared. This site lists specific venues and clients only where discretion isn't a concern; sensitive bookings stay off the public credit list.</p>
+          </details>
+          <details>
+            <summary><h3>Do you carry general liability insurance?</h3></summary>
+            <p>Yes. General liability insurance is in place and a certificate of insurance (COI) is issued within 48 hours of a venue request; most NYC event venues require this before load-in. Additional insured coverage naming the venue and/or hosting company is available on request at no extra charge.</p>
+          </details>
+          <details>
+            <summary><h3>Can you feed into house sound / coordinate with our AV team?</h3></summary>
+            <p>Yes. Every corporate booking includes wired XLR outputs that feed cleanly into house PA systems, plus wireless mics for speeches and program segments if the venue needs them. Julie loops the venue's AV lead into a pre-event soundcheck at no extra cost, and can work off a program run-of-show provided by the event planner or production company. For venues without production, she brings a self-contained rig (professional DJ controller, portable full-range PA with subwoofer, in-ear monitoring, electric violin).</p>
+          </details>
+          <details>
+            <summary><h3>What's your standard dress code and appearance?</h3></summary>
+            <p>Default is black formal (long black dress or all-black tailored), appropriate for most corporate galas and executive dinners. Alternate options include cocktail attire, semi-formal, brand-color coordination for product launches or activations, or specific dress-code alignment requested by the planner. Confirmed and locked in at booking.</p>
+          </details>
+          <details>
+            <summary><h3>Do you travel outside NYC for corporate bookings?</h3></summary>
+            <p>Yes. Long Island, the Hamptons, Westchester, Northern NJ, and Fairfield County CT are regular booking zones, including venues like The Palace at Somerset (NJ, December 2026 corporate holiday party) and The Crescent Beach Club (LI). Farther destinations (Boston, Philadelphia, upstate NY, DC) are custom-quoted based on travel, per-diem, and load-in requirements.</p>
+          </details>
+          <details>
+            <summary><h3>How much does a corporate event musician cost in NYC?</h3></summary>
+            <p>Corporate bookings start at <strong>$1,200</strong> for a 1–2 hour solo violin set at a NYC cocktail reception. A <strong>$2,400</strong> range covers cocktail-plus-dinner coverage (violin transitioning into piano). The <strong>$3,500</strong> starting price applies to a hybrid DJ + live violin reception set. Full-day corporate coverage (cocktails + dinner + hybrid reception) typically runs $4,500–$8,000 depending on hours, venue location, custom song learning, and any special production requirements.</p>
+          </details>
+          <details>
+            <summary><h3>Can you handle walk-on music, keynote transitions, and program cues?</h3></summary>
+            <p>Yes. Corporate program work is a distinct part of the booking: walk-on themes for keynote speakers, transitional music between panel sessions, live musical stings for awards presentations, and mood cues under video segments. Julie works off a run-of-show provided by the event's production company or planner, with in-ear cueing when needed. Custom walk-on themes or brand-jingle arrangements are quoted separately based on scope.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>Fast lane for corporate inquiries.</h2>
+      <div>
+        <p>Three fields: name, email, event brief. Julie replies within 24 hours with availability and a quote. NDAs signed same-day for sensitive bookings. For urgent bookings inside 14 days, use the direct phone below.</p>
+        <div class="mp-actions">
+        <button type="button" class="mp-button corp-cta-btn" data-corp-cta>Send corporate inquiry</button>
+      </div>
+        <dl class="mp-facts">
+          <div><dt>Direct Email</dt><dd><a href="mailto:bookings@julieschatzmusic.com?subject=Corporate%20Inquiry">bookings@julieschatzmusic.com</a></dd></div>
+          <div><dt>Direct Phone</dt><dd><a href="tel:+16313659554">631 · 365 · 9554</a></dd></div>
+          <div><dt>Typical Response</dt><dd>Within 24 hours</dd></div>
+        </dl>
+      </div>
+    </section>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -698,30 +670,16 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       ]
     }
     </script>
-
-
-    <div class="corp-cta-block">
-      <h2>Fast lane for corporate inquiries.</h2>
-      <p>Three fields: name, email, event brief. Julie replies within 24 hours with availability and a quote. NDAs signed same-day for sensitive bookings. For urgent bookings inside 14 days, use the direct phone below.</p>
-      <div class="corp-cta-row">
-        <button type="button" class="corp-cta-btn" data-corp-cta>Send corporate inquiry →</button>
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/the-met-nyc/"><img data-protect src="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp" srcset="/assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-480.webp 480w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-640.webp 640w, /assets/met/met-engelhard-court-julie-schatz-violin-soul-shades-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz, her back to the camera in a burgundy top, plays violin at the rim of the reflecting pool while guests drift between marble and bronze sculptures under the court's glass roof" width="640" height="800" loading="lazy" decoding="async"><span>Violin at The Met</span></a>
+        <a href="/corporate-events/"><img data-protect src="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp" srcset="/assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-480.webp 480w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-640.webp 640w, /assets/photos/corporate/the-glasshouse-corporate-event-violinist-nyc-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a white top playing violin in the foreground of a bright, modern event space at The Glasshouse in New York City as guests with name badges mingle and take photos" width="640" height="800" loading="lazy" decoding="async"><span>Corporate events</span></a>
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+        <a href="/private-events/"><img data-protect src="/assets/photos/julie-schatz-bday-party-event.webp" alt="Julie Schatz in a sequined silver dress playing violin on a pink monogrammed dance floor at a birthday party, two performers in white feathered showgirl costumes behind her" width="1029" height="1528" loading="lazy" decoding="async"><span>Private events</span></a>
       </div>
-      <div class="corp-direct" aria-label="Direct contact for corporate bookings">
-        <div>
-          <span class="corp-direct__label">Direct Email</span>
-          <a href="mailto:bookings@julieschatzmusic.com?subject=Corporate%20Inquiry">bookings@julieschatzmusic.com</a>
-        </div>
-        <div>
-          <span class="corp-direct__label">Direct Phone</span>
-          <a href="tel:+16313659554">631 · 365 · 9554</a>
-        </div>
-        <div>
-          <span class="corp-direct__label">Typical Response</span>
-          <span style="color: rgba(244,239,230,0.75);">Within 24 hours</span>
-        </div>
-      </div>
-    </div>
-  </main>
+    </section>
+</main>
 
   <footer class="site-footer">
     <div class="footer-container">
@@ -937,5 +895,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 </script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
+<script src="/assets/js/photo-viewer.js" defer></script>
 </body>
 </html>

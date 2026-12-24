@@ -1,0 +1,137 @@
+/* Inner page: the museum page's type and rules for pages with their own layout
+   (pricing, FAQ, venues, blog, policy, photo and video records).
+   Load it last in <head>. Same type as museum-page.css. Background stays with the page. */
+:root {
+  --ip-text: rgba(244,239,230,0.9);
+  --ip-quiet: rgba(244,239,230,0.74);
+  --ip-white: #fff;
+  --ip-rule: rgba(244,239,230,0.2);
+  --ip-gold: #d4b872;
+  --ip-button: #7B2CBF;
+  --ip-button-hover: #8a3bd0;
+  --ip-sans: 'Inter', system-ui, sans-serif;
+  --ip-serif: 'Playfair Display', Georgia, serif;
+}
+:root body main { font-family:var(--ip-sans); }
+:root body main :is(p, li, dd, td, cite) { font-family:var(--ip-sans); font-weight:400; font-style:normal; font-size:17px; line-height:1.65; letter-spacing:0; color:var(--ip-text); }
+:root body main p { max-width:66ch; }
+:root body main :is(p, li, dd, td) :is(a, strong, em, b, i, span) { font-family:inherit; font-size:inherit; letter-spacing:0; }
+:root body main :is(p, li, dd, td) :is(strong, b) { font-weight:600; font-style:normal; color:var(--ip-white); }
+:root body main :is(h1, h2, h3) { font-family:var(--ip-serif); font-weight:400; color:var(--ip-white); overflow-wrap:break-word; text-wrap:balance; }
+:root body main h1 { font-size:clamp(38px,4.3vw,58px); line-height:1.1; letter-spacing:-0.01em; }
+:root body main h2 { font-style:normal; font-size:clamp(25px,2.4vw,32px); line-height:1.25; letter-spacing:0; }
+:root body main h3 { font-style:normal; font-size:21px; line-height:1.3; letter-spacing:0; text-transform:none; }
+:root body main figcaption { font-family:var(--ip-sans); font-size:14px; line-height:1.5; color:var(--ip-quiet); }
+:root body main .kicker::before, :root body main .kicker::after { content:none; }
+
+:root body main :is(p.lede, .hero p.lede, p.pv-strip__lede, p.post-excerpt, p.gu-sub) { font-family:var(--ip-sans) !important; font-weight:400 !important; font-size:18px !important; line-height:1.6 !important; color:var(--ip-text) !important; }
+:root body main p.post-excerpt { font-size:17px !important; }
+:root body main :is(.lede, .rate-section-note) :is(strong, a) { font-family:inherit; font-weight:600; font-style:normal; }
+
+/* Pricing */
+:root body main.pricing-main p[style], :root body main.pricing-main p[style] :is(strong, a) { font-family:var(--ip-sans) !important; font-size:17px !important; font-weight:400 !important; }
+:root body main.pricing-main p[style] strong { font-weight:600 !important; }
+:root body main aside.rate-section-note, :root body main aside.rate-section-note p { font-family:var(--ip-sans); font-weight:400; font-size:17px; line-height:1.65; }
+:root body main.pricing-main { max-width:1180px; padding-top:148px; }
+:root body main .rate-section-note { max-width:62ch; font-size:17px; color:var(--ip-text); }
+:root body main .rate-row.is-header .rate-cell { font-family:var(--ip-sans); font-size:14px; letter-spacing:0; text-transform:none; color:var(--ip-quiet); }
+:root body main .rate-row:not(.is-header) .rate-cell-package, :root body main .addon-name { font-family:var(--ip-sans); font-style:normal; font-weight:500; font-size:18px; line-height:1.4; color:var(--ip-white); }
+:root body main .rate-cell-package small, :root body main .addon-name small { font-family:var(--ip-sans); font-style:normal; font-weight:400; font-size:15px; line-height:1.5; color:var(--ip-quiet); }
+:root body main .rate-row:not(.is-header) .rate-cell-price, :root body main .addon-price { font-family:var(--ip-sans); font-weight:500; font-size:19px; letter-spacing:0; color:var(--ip-white); font-variant-numeric:lining-nums tabular-nums; }
+:root body main .pricing-faq summary { font-family:var(--ip-sans); font-style:normal; font-weight:500; font-size:18px; line-height:1.4; color:var(--ip-white); }
+:root body main .pricing-faq { border-width:1px 0; border-radius:0; }
+:root body main .qt-check :is(strong, em), :root body main .qt-lines li { font-family:var(--ip-sans); font-style:normal; font-size:16px; line-height:1.5; }
+:root body main .qt-field label, :root body main .qt-result__label { font-size:14px; letter-spacing:0; text-transform:none; color:var(--ip-text); }
+:root body main .qt-result__price { font-style:normal; font-variant-numeric:lining-nums; }
+:root body main .qt-form__note { font-size:14px; line-height:1.5; color:var(--ip-quiet); }
+:root body main .qt-result p:not(.qt-form__note) { font-size:16px; }
+
+:root body main .qt-form button { font-family:var(--ip-sans); font-size:16px; font-weight:500; letter-spacing:0; text-transform:none; border-radius:999px; background:var(--ip-button); }
+
+/* Questions: question left, answer right */
+:root body main.faq-main { max-width:1180px; padding-top:148px; }
+:root body main.faq-main header { text-align:left; }
+:root body main.faq-main .lede { margin-left:0; }
+:root body main .faq-list { border-top:0; }
+:root body main .faq-item { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:0 64px; padding:36px 0; }
+:root body main .faq-item > * { grid-column:2; min-width:0; }
+:root body main .faq-item > .faq-q { grid-column:1; grid-row:1 / span 8; margin:0; font-size:22px; line-height:1.35; }
+:root body main .faq-compare :is(thead, tbody) th { font-family:var(--ip-sans); font-size:15px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--ip-quiet); }
+:root body main .faq-compare td { font-size:16px; line-height:1.5; }
+
+:root body main .pv-strip__h { font-style:normal; }
+/* Venues, licensing, photo and video records */
+:root body main .venue-sub, :root body main .venue-city { font-family:var(--ip-sans); font-style:normal; font-size:15px; line-height:1.5; color:var(--ip-quiet); }
+:root body main .pv-open { border-radius:0; box-shadow:none; }
+:root body main .pr-count { font-size:15px; color:var(--ip-quiet); }
+:root body main .pr-facts dt, :root body main .pa-stats dt { font-size:15px; color:var(--ip-quiet); }
+:root body main .pa-stats dd { font-size:24px; line-height:1.3; }
+:root body main .pa-events b { font-family:var(--ip-sans); font-weight:500; font-size:17px; }
+
+/* Blog list and posts */
+:root body main.blog-main { max-width:1180px; padding-top:148px; }
+:root body main.blog-main > header { text-align:left; }
+:root body main.blog-main .lede { margin-left:0; margin-right:0; }
+:root body main :is(.post-meta, .post-byline, .post-eyebrow, .post-kicker, .post-back, .updated) , :root body main :is(.post-date, .post-category, .post-read, .author, .post-cat, .post-byline time, .post-kicker a, .post-kicker time) { font-family:var(--ip-sans); font-size:15px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--ip-quiet); }
+:root body main .post-read { color:var(--ip-white); text-decoration:underline; text-decoration-color:var(--ip-gold); text-underline-offset:4px; }
+:root body main .post-tags span { font-size:14px; letter-spacing:0; text-transform:none; color:var(--ip-quiet); }
+:root body main .post-lede { font-size:19px; line-height:1.6; }
+:root body main :is(.post-body, .post-intro-text) p { font-size:18px; line-height:1.7; }
+:root body main .post-intro-text p::first-letter { float:none; margin:0; padding:0; font:inherit; color:inherit; }
+:root body main .cta-block { background:none; border:0; border-top:1px solid var(--ip-rule); border-radius:0; padding:48px 0 0; text-align:left; }
+:root body main .cta-block p { margin-left:0; margin-right:0; }
+
+:root body main :is(.tag-label, .tag-list span, .share-label, .video-caption, .share-btn) { font-family:var(--ip-sans); font-size:14px; letter-spacing:0; text-transform:none; }
+
+/* Policy */
+:root body main.privacy h3 { font-family:var(--ip-sans); font-weight:600; font-size:18px; color:var(--ip-white); }
+:root body main.privacy li { margin-bottom:8px; }
+
+/* Booking choices */
+:root body main :is(.choice-title, .choice-pricing) { font-style:normal; font-weight:400; }
+:root body .bookings-hero p, :root body :is(.soul-shades-note, .custom-ensemble-note, .form-heading) p { font-family:var(--ip-sans); font-weight:400; font-size:17px; line-height:1.65; color:var(--ip-text); }
+:root body :is(.soul-shades-note, .custom-ensemble-note) p :is(em, strong) { font-family:inherit; font-style:normal; font-weight:600; color:var(--ip-white); }
+:root body :is(.soul-shades-note, .custom-ensemble-note, .form-heading) h2 { font-style:normal; font-size:clamp(25px,2.4vw,32px); line-height:1.25; }
+:root body main .choice-pricing { font-family:var(--ip-sans); font-size:18px; }
+
+/* Package pages (solo, DJ DX and Julie) */
+:root body.pkg section :is(p, li, dd, em), :root body.pkg header p, :root body.pkg :is(.item-desc, .desc, .tier-sub) { font-family:var(--ip-sans); font-weight:400; font-style:normal; font-size:17px; line-height:1.65; letter-spacing:0; color:var(--ip-text); }
+:root body.pkg :is(section, header) p { max-width:66ch; }
+:root body.pkg :is(section, header) p :is(em, strong) { font:inherit; font-weight:600; color:var(--ip-white); }
+:root body.pkg :is(section, header) p a:not([class]) { color:var(--ip-white); text-decoration:underline; text-decoration-color:var(--ip-gold); text-underline-offset:3px; }
+:root body.pkg :is(section, header) :is(h1, h2, h3) { font-family:var(--ip-serif); font-weight:400; color:var(--ip-white); text-wrap:balance; }
+:root body.pkg header h1 { font-size:clamp(38px,4.3vw,58px); line-height:1.1; }
+:root body.pkg section h2 { font-style:normal; font-size:clamp(25px,2.4vw,32px); line-height:1.25; }
+:root body.pkg section h3 { font-style:normal; font-size:21px; line-height:1.3; letter-spacing:0; text-transform:none; }
+:root body.pkg :is(.rates-section-heading, .packages-heading, .rider-heading) { text-align:left; margin-left:0; margin-right:0; max-width:none; }
+:root body.pkg .rider-heading p { margin-left:0; }
+:root body.pkg :is(.rate-matrix-header, .rate-matrix-header > div, .price-label, .rider-sub, .rider-card dt, .rider-engineer dt, .ensemble-list span) { font-family:var(--ip-sans); font-style:normal; font-size:14px; letter-spacing:0; text-transform:none; color:var(--ip-quiet); }
+:root body.pkg :is(.desc, .tier-sub) { font-size:15px; line-height:1.5; color:var(--ip-quiet); }
+:root body.pkg :is(.row-service, .item-title) { font-family:var(--ip-sans); font-style:normal; font-weight:500; font-size:18px; color:var(--ip-white); }
+:root body.pkg .rate-cell .price, :root body.pkg .package-pricing :is(.price, .price-value, .package-price) { font-family:var(--ip-sans); font-weight:500; font-size:22px; letter-spacing:0; color:var(--ip-white); font-variant-numeric:lining-nums tabular-nums; }
+:root body.pkg .rate-fineprint, :root body.pkg .packages-section > p { text-align:left; margin-left:0; font-size:16px; }
+:root body.pkg .package-meta, :root body.pkg .package-info span { font-family:var(--ip-sans); font-size:16px; line-height:1.6; color:var(--ip-text); }
+:root body.pkg .back-to-bookings { font-family:var(--ip-sans); font-size:15px; letter-spacing:0; text-transform:none; }
+:root body.pkg .custom-ensemble-note a { font-family:var(--ip-sans); font-size:16px; font-weight:500; letter-spacing:0; text-transform:none; }
+
+@media (min-width:769px) { :root body.pkg .package-row { grid-template-columns:minmax(0,1fr) 200px; padding-left:0; padding-right:0; } }
+
+:root body.pkg .rate-cell::before, :root body.pkg :is(.field-label, .field-hint, .consent-row, .form-note), :root body.pkg form :is(label, label span, label a) { font-family:var(--ip-sans); font-style:normal; font-size:14px; letter-spacing:0; text-transform:none; }
+:root body.pkg .submit-btn { font-family:var(--ip-sans); font-size:16px; font-weight:500; letter-spacing:0; text-transform:none; border-radius:999px; background:var(--ip-button); }
+
+:root body.pkg .rider-card { padding:32px 28px; }
+:root body.pkg .rider-card dl { display:block; }
+:root body.pkg .rider-card dt { margin-top:16px; padding:0; }
+:root body.pkg .rider-card dd { margin:2px 0 0; font-size:16px; line-height:1.55; }
+
+/* Buttons */
+:root body main :is(.pricing-cta a, .corp-cta, .cta-primary, .cta-block a) { font-family:var(--ip-sans); font-size:16px; font-weight:500; letter-spacing:0; text-transform:none; border-radius:999px; background:var(--ip-button); box-shadow:none; }
+:root body main :is(.pricing-cta a, .cta-primary, .cta-block a):hover { background:var(--ip-button-hover); }
+:root body main :is(a, summary, button):focus-visible { outline:2px solid var(--ip-gold); outline-offset:3px; }
+
+@media (max-width:900px) {
+  :root body main:is(.pricing-main, .faq-main, .blog-main) { padding:104px 20px 72px; }
+  :root body main .faq-item { grid-template-columns:minmax(0,1fr); gap:12px; padding:28px 0; }
+  :root body main .faq-item > *, :root body main .faq-item > .faq-q { grid-column:1; grid-row:auto; }
+  :root body main .rate-cell-price::before { font-family:var(--ip-sans); font-size:14px; letter-spacing:0; text-transform:none; color:var(--ip-quiet); }
+}

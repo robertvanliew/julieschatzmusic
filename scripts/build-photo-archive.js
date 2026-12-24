@@ -284,7 +284,8 @@ main.region-main .pr-record h1 { font-size:clamp(36px, 4vw, 54px); margin-bottom
 @media (max-width:820px) { .pr-sheet { grid-template-columns:minmax(0,1fr); gap:28px; } .pr-sheet .pv-figure img { max-height:70vh; } }
 @media (max-width:680px) { .pa-grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; } .pa-events { grid-template-columns:minmax(0,1fr); } .pr-facts { grid-template-columns:minmax(0,1fr); } .pr-facts dt { border-bottom:0; padding-bottom:0; } }
 @media (prefers-reduced-motion: reduce) { .pa-tile img { transition:none; } .pa-tile:hover img { transform:none; } }
-</style>`;
+</style>
+<link rel="stylesheet" href="/assets/css/inner-page.css">`;
 
 function page({ title, desc, url, image, imageAlt, ldBlocks, main }) {
   return `${HEAD_TOP}<meta charset="UTF-8">

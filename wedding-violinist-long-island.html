@@ -117,31 +117,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
-
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
   width: 100%;
@@ -280,7 +255,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -386,41 +360,6 @@ body.nav-drawer-open { overflow: hidden; }
 }
 
 /* TL;DR block: AI-citation-friendly summary at top of page */
-.tldr {
-  max-width: 780px;
-  margin: 24px 0 40px;
-  padding: 26px 32px 28px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.06) 0%, rgba(15, 10, 26, 0.5) 100%);
-  border: 1px solid var(--hairline-strong);
-  border-left: 3px solid rgba(168, 85, 247, 0.7);
-  border-radius: 3px;
-  text-align: left;
-}
-.tldr .tldr__label {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: var(--ivory);
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  border-radius: 999px;
-}
-.tldr .tldr__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tldr .tldr__list li {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
-  color: var(--ivory-dim);
-  padding-left: 18px;
-  position: relative;
-}
-.tldr .tldr__list li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: rgba(168, 85, 247, 0.9); }
-.tldr .tldr__list li strong { color: var(--ivory); font-weight: 500; }
-@media (max-width: 640px) { .tldr { padding: 22px 22px 24px; } .tldr .tldr__list li { font-size: 15px; } }
 
 </style>
 <!-- Plausible Analytics: privacy-friendly, no cookie banner required.
@@ -449,6 +388,8 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <script src="/assets/js/meta-conversions.js" defer></script>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
+<link rel="stylesheet" href="/assets/css/photo-viewer.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 </head>
 <body>
 <canvas id="shader-bg"></canvas>
@@ -509,62 +450,162 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <main class="region-main">
-    <span class="kicker">Long Island Weddings &amp; Events</span>
-    <h1>Wedding Violinist and Wedding Musicians on Long Island, NY</h1>
-    <p>Julie Schatz performs Long Island weddings from Brooklyn studio base, covering Nassau and Suffolk Counties for ceremonies, cocktail hours, and private events. Gold Coast country clubs, North Shore estates, South Shore catering halls, and Suffolk waterfront properties are all on the regular calendar. Featured venues include Oheka Castle in Huntington, Westbury Manor, Coral House in Baldwin, The Garden City Hotel, North Hills Country Club in Manhasset, The Inn at New Hyde Park, Hendrick's Tavern in Roslyn, Mio Posto in Merrick, One10 in Melville, and Woodbury Jewish Center.</p>
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/weddings/">Weddings</a><span aria-hidden="true">/</span><span aria-current="page">Long Island</span></nav>
+        <h1>Wedding Violinist and Wedding Musicians on Long Island, NY</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="On deck at sunset, Sag Harbor Yacht Club" data-pv-type="Yacht party" data-pv-place="Sag Harbor Yacht Club, Sag Harbor, New York" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/sag-harbor-sunset-on-deck/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: On deck at sunset, Sag Harbor Yacht Club"><img src="/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-640.webp" srcset="/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-480.webp 480w, /assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-640.webp 640w, /assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-720.webp 720w" sizes="(max-width: 760px) 92vw, 556px" alt="Julie Schatz in a cobalt blue jacket playing an electric violin on the deck of a yacht at sunset at Sag Harbor Yacht Club in the Hamptons, open water behind her" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"></button>
+        <figcaption>On deck at sunset, Sag Harbor Yacht Club</figcaption>
+        </figure>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Cocktail hour on a terrace at sunset</figcaption>
+      </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/julie-schatz-blacksteinway-nyc.webp" data-pv-w="1200" data-pv-h="1490" data-pv-title="At the Steinway, Midtown at dusk" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/steinway-midtown-at-dusk/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: At the Steinway, Midtown at dusk"><img src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"></button>
+        <figcaption>At the Steinway, Midtown at dusk</figcaption>
+      </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-full.webp" data-pv-w="720" data-pv-h="880" data-pv-title="The bride’s entrance, solo violin" data-pv-type="Wedding ceremony, bride’s entrance" data-pv-place="Candlewood Inn, Brookfield, Connecticut" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/bride-entrance-solo-violin/">
+          <button type="button" class="pv-open" aria-label="View larger with photo details: The bride’s entrance, solo violin"><img src="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp" srcset="/assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-480.webp 480w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-640.webp 640w, /assets/photos/weddings/bride-entrance-solo-violin-garden-aisle-704.webp 704w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz playing solo violin in the foreground as the bride, in a white gown, walks the garden aisle on her partner’s arm toward a white colonnaded terrace at Candlewood Inn in Brookfield, Connecticut" width="640" height="800" loading="lazy" decoding="async"></button>
+          <figcaption>The bride’s entrance at Candlewood Inn, Connecticut</figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="mp-body">
+        <p>Julie Schatz performs Long Island weddings from Brooklyn studio base, covering Nassau and Suffolk Counties for ceremonies, cocktail hours, and private events. Gold Coast country clubs, North Shore estates, South Shore catering halls, and Suffolk waterfront properties are all on the regular calendar. Featured venues include Oheka Castle in Huntington, Westbury Manor, Coral House in Baldwin, The Garden City Hotel, North Hills Country Club in Manhasset, The Inn at New Hyde Park, Hendrick's Tavern in Roslyn, Mio Posto in Merrick, One10 in Melville, and Woodbury Jewish Center.</p>
+        <div class="mp-actions"><a class="mp-button" href="/#inquire">Check your date</a><a class="mp-link" href="#prices">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Coverage</dt><dd>Nassau County (Zone 2: Garden City, Manhasset, Great Neck); inner Suffolk (Zone 2–3: Huntington, Smithtown); Hamptons and North Fork (Zone 4, custom-quoted)</dd></div>
+          <div><dt>Frequent LI venues</dt><dd>Oheka Castle (Huntington), The Garden City Hotel, Long Island wedding country clubs, Nassau + inner Suffolk estates</dd></div>
+          <div><dt>Hamptons and North Fork</dt><dd>Full-day bookings custom-quoted based on venue distance, timing, and overnight requirements</dd></div>
+          <div><dt>Response</dt><dd>Typically within 24 hours; peak Hamptons dates book 9–12 months out</dd></div>
+        </dl>
+      </div>
+    </div>
+    <nav class="mp-bar" aria-label="On this page"><a href="#prices">Prices</a><a href="#wedding-musicians-on-long-island-four">Formats</a><a href="#logistics-for-long-island-weddings">Logistics</a><a href="#about-julie">About Julie</a><a href="#common-questions-about-long-island-bookings">Questions</a></nav>
 
-    <aside class="tldr" role="note" aria-label="Quick answer summary">
-      <span class="tldr__label">Fast Answer: Long Island</span>
-      <ul class="tldr__list">
-        <li><strong>Coverage:</strong> Nassau County (Zone 2: Garden City, Manhasset, Great Neck) · inner Suffolk (Zone 2–3: Huntington, Smithtown) · Hamptons and North Fork (Zone 4, custom-quoted).</li>
-        <li><strong>Ceremony pricing:</strong> from <strong>$825</strong> in Zone 2 (20–40 miles from Brooklyn) · <strong>$925</strong> in Zone 3 (40–60 miles).</li>
-        <li><strong>Ceremony + cocktail:</strong> from <strong>$1,250</strong> · Full-day soloist: from <strong>$2,250</strong> · Soul Shades duo: from <strong>$2,975</strong>.</li>
-        <li><strong>Frequent LI venues:</strong> Oheka Castle (Huntington), The Garden City Hotel, Long Island wedding country clubs, Nassau + inner Suffolk estates.</li>
-        <li><strong>Hamptons and North Fork:</strong> full-day bookings custom-quoted based on venue distance, timing, and overnight requirements.</li>
-        <li><strong>Response:</strong> typically within 24 hours; peak Hamptons dates book 9–12 months out.</li>
-      </ul>
-    </aside>
+    <section class="mp-row" id="prices">
+      <h2>Long Island prices</h2>
+      <div>
+        <div class="mp-table"><table class="mp-rates" aria-label="Wedding prices by travel zone">
+          <thead><tr><th scope="col">Service</th><th scope="col">Zone 2<br><small>20 to 40 miles</small></th><th scope="col">Zone 3<br><small>40 to 60 miles</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Ceremony</strong><span>Solo violin</span></th><td>$825</td><td>$925</td></tr>
+            <tr><th scope="row"><strong>Ceremony and cocktail hour</strong><span>Solo violin, most booked</span></th><td>$1,350</td><td>$1,450</td></tr>
+            <tr><th scope="row"><strong>Full day</strong><span>Solo violin</span></th><td>$2,250</td><td>$2,350</td></tr>
+            <tr><th scope="row"><strong>Soul Shades duo</strong><span>Violin and piano, ceremony</span></th><td>$2,975</td><td>Quoted</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mp-note">Zones are measured in miles from Brooklyn. DJ and live violin starts at $3,500. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+      </div>
+    </section>
 
-    <div class="region-rule"></div>
-    <h2 data-formats-block>Wedding musicians on Long Island: four ways to book</h2>
-    <p>If you are comparing wedding musicians on Long Island, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
-    <ul style="margin:0 0 18px 1.2em;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(17px, 1.4vw, 20px);line-height:1.65;color:var(--ivory-dim);max-width:64ch;">
-      <li><strong style="color:#fff;font-weight:400;">Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
-      <li><strong style="color:#fff;font-weight:400;">Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
-      <li><strong style="color:#fff;font-weight:400;">Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
-      <li><strong style="color:#fff;font-weight:400;">DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
-    </ul>
-    <p>Julie has played <a href="/wedding-violinist-oheka-castle/">Oheka Castle</a> in Huntington and <a href="/wedding-violinist-the-garden-city-hotel/">The Garden City Hotel</a>. There is also a page for <a href="/crescent-beach-club-bayville-ny/">The Crescent Beach Club</a> in Bayville. Looking for jazz outside of a wedding? See <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire on Long Island</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="wedding-musicians-on-long-island-four">
+      <h2 data-formats-block>Wedding musicians on Long Island: four ways to book</h2>
+      <div>
+        <p>If you are comparing wedding musicians on Long Island, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
+        <ul class="mp-list">
+          <li><strong>Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
+          <li><strong>Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
+          <li><strong>Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
+          <li><strong>DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
+        </ul>
+        <p>Julie has played <a href="/wedding-violinist-oheka-castle/">Oheka Castle</a> in Huntington and <a href="/wedding-violinist-the-garden-city-hotel/">The Garden City Hotel</a>. There is also a page for <a href="/crescent-beach-club-bayville-ny/">The Crescent Beach Club</a> in Bayville. Looking for jazz outside of a wedding? See <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire on Long Island</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>What Long Island couples are asking for right now</h2>
+      <div>
+        <p>Long Island weddings tend to lean traditional at the ceremony and contemporary at the reception. The ceremony repertoire skews toward classical (Canon in D, Pachelbel, Bach's Air on the G String) and cinematic modern (A Thousand Years, Make You Feel My Love arranged for solo violin). Cocktail hour shifts to jazz piano or violin-and-keyboard with standards and contemporary R&amp;B reimagined for the room. Catering halls and country clubs often have their own house DJ for the reception, so Julie's most-booked Long Island configuration is solo violin for the ceremony plus jazz piano for cocktail hour, then handing the room off to the venue's DJ.</p>
+      </div>
+    </section>
 
-    <h2>What Long Island couples are asking for right now</h2>
-    <p>Long Island weddings tend to lean traditional at the ceremony and contemporary at the reception. The ceremony repertoire skews toward classical (Canon in D, Pachelbel, Bach's Air on the G String) and cinematic modern (A Thousand Years, Make You Feel My Love arranged for solo violin). Cocktail hour shifts to jazz piano or violin-and-keyboard with standards and contemporary R&amp;B reimagined for the room. Catering halls and country clubs often have their own house DJ for the reception, so Julie's most-booked Long Island configuration is solo violin for the ceremony plus jazz piano for cocktail hour, then handing the room off to the venue's DJ.</p>
+    <section class="mp-row" id="logistics-for-long-island-weddings">
+      <h2>Logistics for Long Island weddings</h2>
+      <div>
+        <p>Long Island travel is built into the zone-pricing tier; ceremonies in Nassau and western Suffolk are routine same-day round trips from Brooklyn. Eastern Suffolk (Riverhead and out) and Hamptons destinations are custom-quoted with travel time factored in. Long Island catering halls almost always have in-house sound systems, but Julie brings her own portable PA as a backup and for outdoor ceremonies on the property. Country club ceremonies often happen on a lawn or by a water feature 50 to 200 feet from the indoor cocktail-hour space, which means two setups in one booking; the load-in playbook accounts for this. Suffolk Sunday afternoon weddings are common, and arrival timing is built around weekend LIE traffic.</p>
+        <p class="mp-note" data-related-services>Planning a cocktail hour, dinner or private party rather than a wedding? See <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire on Long Island and in NYC</a>. For piano at the ceremony or cocktail hour, see <a href="/wedding-pianist-nj-nyc/">wedding pianist</a>.</p>
+      </div>
+    </section>
 
-    <h2>Logistics for Long Island weddings</h2>
-    <p>Long Island travel is built into the zone-pricing tier; ceremonies in Nassau and western Suffolk are routine same-day round trips from Brooklyn. Eastern Suffolk (Riverhead and out) and Hamptons destinations are custom-quoted with travel time factored in. Long Island catering halls almost always have in-house sound systems, but Julie brings her own portable PA as a backup and for outdoor ceremonies on the property. Country club ceremonies often happen on a lawn or by a water feature 50 to 200 feet from the indoor cocktail-hour space, which means two setups in one booking; the load-in playbook accounts for this. Suffolk Sunday afternoon weddings are common, and arrival timing is built around weekend LIE traffic.</p>
+    <section class="mp-row" id="about-julie">
+      <h2>About Julie Schatz</h2>
+      <div>
+        <dl class="mp-facts"><div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
+          <div><dt>Studied</dt><dd>Bachelor’s degree in jazz theory and performance, SUNY New Paltz</dd></div>
+          <div><dt>Has played</dt><dd><a href="/the-met-nyc/">The Met</a>, <a href="/metropolitan-club-nyc/">The Metropolitan Club</a>, <a href="/wedding-violinist-gotham-hall/">Gotham Hall</a>, <a href="/wedding-violinist-capitale/">Capitale</a>, <a href="/wedding-violinist-the-wythe-hotel/">The Wythe Hotel</a>, The Glasshouse</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+          <div><dt>Listen</dt><dd><a href="https://open.spotify.com/artist/5mCOW7fUfkmr8KoxRxI90O" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/artist/julie-schatz/1541144774" rel="noopener">Apple Music</a></dd></div>
+          <div><dt>Records</dt><dd><a href="https://musicbrainz.org/artist/efbf3af5-4da0-418a-b788-8e24a7069147" rel="noopener">MusicBrainz</a>, <a href="https://isni.org/isni/0000000523977604" rel="noopener">ISNI 0000 0005 2397 7604</a></dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <p data-related-services>Planning a cocktail hour, dinner or private party rather than a wedding? See <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire on Long Island and in NYC</a>. For piano at the ceremony or cocktail hour, see <a href="/wedding-pianist-nj-nyc/">wedding pianist</a>.</p>
+    <section class="mp-row" id="common-questions-about-long-island-bookings">
+      <h2>Common questions about Long Island bookings</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>How much does a Long Island wedding violinist cost?</h3></summary>
+            <p>Long Island falls in the zone-pricing tier. Solo violin ceremony coverage on Long Island starts at $825, the most-booked ceremony + cocktail hour package is $1,350, and the full-day soloist (ceremony + cocktail + dinner) is $2,250. The Soul Shades violin-and-piano duo starts at $2,975 (Long Island ceremony) or $3,925 (ceremony + cocktail). Eastern Suffolk and Hamptons venues are custom-quoted based on distance from Brooklyn. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+          </details>
+          <details>
+            <summary><h3>What Long Island venues has Julie performed at?</h3></summary>
+            <p>Across Nassau and Suffolk: Oheka Castle (Huntington), Westbury Manor, Coral House (Baldwin), The Garden City Hotel, The Inn at New Hyde Park, North Hills Country Club (Manhasset), Hendrick's Tavern (Roslyn), Mio Posto (Merrick), One10 (Melville), and Woodbury Jewish Center. The full venue list is available on the <a href="/venues/">venues page</a>, and new venues are added as the calendar fills. If your venue is not listed, send an inquiry; Julie regularly performs at first-time Long Island venues.</p>
+          </details>
+          <details>
+            <summary><h3>Do you travel to the Hamptons and eastern Suffolk?</h3></summary>
+            <p>Yes. Hamptons weddings, North Fork weddings, and eastern Suffolk destination events are custom-quoted with travel and any required lodging factored into the package. For peak-season Saturday dates in the Hamptons, the earlier the inquiry the better; mid-summer Saturdays tend to book 6 to 12 months in advance.</p>
+          </details>
+          <details>
+            <summary><h3>Can you play an outdoor ceremony at a country club or estate?</h3></summary>
+            <p>Outdoor Long Island ceremonies are a regular part of the calendar. Acoustic violin performs beautifully on a lawn or by a water feature without amplification for guest counts under about 80; for larger ceremonies or windy waterfront sites, the battery-powered amp is part of standard setup. Wireless lavalier mics for officiants and vows are included on request.</p>
+          </details>
+          <details>
+            <summary><h3>Can one musician cover both ceremony and cocktail hour at a Long Island catering hall?</h3></summary>
+            <p>That is the most-booked Long Island configuration. Solo violin for the ceremony on the lawn or terrace, then a switch to jazz piano or violin-and-keyboard for cocktail hour in the adjacent indoor space. One musician means a single load-in, a single point of contact for the venue coordinator, and one combined fee rather than two separately booked ensembles. The venue's house DJ typically takes the reception from there.</p>
+          </details>
+          <details>
+            <summary><h3>How far in advance should we book a Long Island wedding violinist?</h3></summary>
+            <p>For Saturday weddings in peak season (May through October) at popular Nassau venues, 6 to 12 months out is typical. Off-season dates, Sunday weddings, and intimate weeknight ceremonies often book on much shorter timelines, sometimes 3 to 4 weeks. Hamptons summer Saturdays book the earliest of any Long Island date.</p>
+          </details>
+          <details>
+            <summary><h3>Do you cover synagogue and church ceremonies on Long Island?</h3></summary>
+            <p>Yes. Faith-community ceremonies are a regular part of the schedule, including past performances at Woodbury Jewish Center. House-of-worship ceremonies have their own pre-service rehearsal timing and music coordinator workflow; Julie arrives early enough to coordinate with the clergy or music director and reviews any restrictions on amplification before the date.</p>
+          </details>
+          <details>
+            <summary><h3>What wedding musicians can we book on Long Island?</h3></summary>
+            <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+          </details>
+        </div>
+        <p class="mp-note" data-gbp-reviews><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener">Read our Google reviews</a></p>
+      </div>
+    </section>
 
-    <h2>Common questions about Long Island bookings</h2>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a Long Island wedding violinist cost?</h3>
-    <p>Long Island falls in the zone-pricing tier. Solo violin ceremony coverage on Long Island starts at $825, the most-booked ceremony + cocktail hour package is $1,350, and the full-day soloist (ceremony + cocktail + dinner) is $2,250. The Soul Shades violin-and-piano duo starts at $2,975 (Long Island ceremony) or $3,925 (ceremony + cocktail). Eastern Suffolk and Hamptons venues are custom-quoted based on distance from Brooklyn. <a href="/wedding-violinist-pricing/">See full rate sheet →</a></p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What Long Island venues has Julie performed at?</h3>
-    <p>Across Nassau and Suffolk: Oheka Castle (Huntington), Westbury Manor, Coral House (Baldwin), The Garden City Hotel, The Inn at New Hyde Park, North Hills Country Club (Manhasset), Hendrick's Tavern (Roslyn), Mio Posto (Merrick), One10 (Melville), and Woodbury Jewish Center. The full venue list is available on the <a href="/venues/">venues page</a>, and new venues are added as the calendar fills. If your venue is not listed, send an inquiry; Julie regularly performs at first-time Long Island venues.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you travel to the Hamptons and eastern Suffolk?</h3>
-    <p>Yes. Hamptons weddings, North Fork weddings, and eastern Suffolk destination events are custom-quoted with travel and any required lodging factored into the package. For peak-season Saturday dates in the Hamptons, the earlier the inquiry the better; mid-summer Saturdays tend to book 6 to 12 months in advance.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you play an outdoor ceremony at a country club or estate?</h3>
-    <p>Outdoor Long Island ceremonies are a regular part of the calendar. Acoustic violin performs beautifully on a lawn or by a water feature without amplification for guest counts under about 80; for larger ceremonies or windy waterfront sites, the battery-powered amp is part of standard setup. Wireless lavalier mics for officiants and vows are included on request.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can one musician cover both ceremony and cocktail hour at a Long Island catering hall?</h3>
-    <p>That is the most-booked Long Island configuration. Solo violin for the ceremony on the lawn or terrace, then a switch to jazz piano or violin-and-keyboard for cocktail hour in the adjacent indoor space. One musician means a single load-in, a single point of contact for the venue coordinator, and one combined fee rather than two separately booked ensembles. The venue's house DJ typically takes the reception from there.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How far in advance should we book a Long Island wedding violinist?</h3>
-    <p>For Saturday weddings in peak season (May through October) at popular Nassau venues, 6 to 12 months out is typical. Off-season dates, Sunday weddings, and intimate weeknight ceremonies often book on much shorter timelines, sometimes 3 to 4 weeks. Hamptons summer Saturdays book the earliest of any Long Island date.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you cover synagogue and church ceremonies on Long Island?</h3>
-    <p>Yes. Faith-community ceremonies are a regular part of the schedule, including past performances at Woodbury Jewish Center. House-of-worship ceremonies have their own pre-service rehearsal timing and music coordinator workflow; Julie arrives early enough to coordinate with the clergy or music director and reviews any restrictions on amplification before the date.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What wedding musicians can we book on Long Island?</h3>
-    <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row">
+      <h2>Ready to inquire about a Long Island date?</h2>
+      <div>
+        <p>Send a few details about your venue, date, and event and Julie will respond within 24 hours.</p>
+        <a class="mp-button" href="/#inquire">Submit an Inquiry</a>
+      </div>
+    </section>
 
-
+    <section class="mp-row" data-phase5-crosslinks>
+      <h2>Private and company parties from Nassau to the Hamptons.</h2>
+      <div>
+        <p>Long Island's country clubs and estates host birthdays, anniversaries and company parties as well as weddings, and Julie plays them across Nassau and Suffolk. Out east she covers Hamptons estate parties and yacht charters. The violin, piano and DJ formats are the same, and so is the arrangement: one contact and one contract.</p>
+        <p><a href="/corporate-events/">Corporate events</a>, <a href="/private-events/">Private events</a>, <a href="/hamptons-yacht-events/">Hamptons + yacht</a></p>
+      </div>
+    </section>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -581,27 +622,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       ]
     }
     </script>
-
-
-    <p data-gbp-reviews style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);text-align:center;margin:28px auto;"><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">Read our Google reviews</a></p>
-
-    <div class="region-cta">
-      <h2>Ready to inquire about a Long Island date?</h2>
-      <p>Send a few details about your venue, date, and event and Julie will respond within 24 hours.</p>
-      <a href="/#inquire">Submit an Inquiry</a>
-    </div>
-  
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
-    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">Private and company parties from Nassau to the Hamptons.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">Long Island's country clubs and estates host birthdays, anniversaries and company parties as well as weddings, and Julie plays them across Nassau and Suffolk. Out east she covers Hamptons estate parties and yacht charters. The violin, piano and DJ formats are the same, and so is the arrangement: one contact and one contract.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
-    </div>
-  </section>
-
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/hamptons-yacht-events/"><img data-protect src="/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-640.webp" srcset="/assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-480.webp 480w, /assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-640.webp 640w, /assets/photos/private/sag-harbor-yacht-club-violinist-sunset-deck-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a cobalt blue jacket playing an electric violin on the deck of a yacht at sunset at Sag Harbor Yacht Club in the Hamptons, open water behind her" width="640" height="800" loading="lazy" decoding="async"><span>Hamptons and yacht parties</span></a>
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+        <a href="/wedding-pianist-nj-nyc/"><img data-protect src="/assets/photos/julie-schatz-steinway-2026.webp" alt="Julie Schatz in a short black dress seated at a white Steinway grand piano on a dark set, a small table lamp glowing beside her" width="1200" height="1586" loading="lazy" decoding="async"><span>Wedding pianist</span></a>
+      </div>
+    </section>
 </main>
 
   <footer class="site-footer">
@@ -716,5 +745,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
 <script src="/assets/js/lead-tracking.js" defer></script>
+<script src="/assets/js/photo-viewer.js" defer></script>
 </body>
 </html>

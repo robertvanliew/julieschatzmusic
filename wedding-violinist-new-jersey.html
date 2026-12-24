@@ -101,31 +101,6 @@ nav.site-nav { position:absolute; top:0; left:0; right:0; z-index:100; display:f
 .nav-links a:hover { color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.5); }
 @media (max-width:768px){nav.site-nav{position:relative;padding:14px 16px;justify-content:center}nav{position:relative;padding:14px 16px;justify-content:center}.nav-logo{display:none}.nav-links{position:relative;left:auto;transform:none;gap:8px 14px;flex-wrap:wrap;justify-content:center;width:100%;padding:0}.nav-links li{list-style:none}.nav-links a{font-size:10px;letter-spacing:0.16em;padding:4px 0}}
 
-main.region-main { max-width:880px; margin:0 auto; padding:200px 48px 120px; flex:1; width:100%; }
-.kicker { display:inline-flex; align-items:center; gap:14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.32em; text-transform:uppercase; color:var(--ivory-dim); margin-bottom:20px; }
-.kicker::before, .kicker::after { content:''; width:32px; height:1px; background:linear-gradient(to right, transparent, var(--violet-soft), transparent); }
-main.region-main h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(48px, 6vw, 80px); line-height:1.05; letter-spacing:-0.015em; color:var(--ivory); margin-bottom:24px; text-wrap:pretty; }
-main.region-main h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.15; letter-spacing:-0.01em; color:var(--ivory); margin:64px 0 20px; text-wrap:pretty; }
-main.region-main p { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(17px, 1.4vw, 20px); line-height:1.65; color:var(--ivory-dim); margin-bottom:18px; max-width:64ch; text-wrap:pretty; }
-main.region-main p strong { color:#fff; font-weight:400; }
-main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration:underline; text-decoration-color:rgba(244, 239, 230, 0.45); text-underline-offset:3px; transition:text-decoration-color 0.3s ease; } main.region-main p a:hover, main.region-main p a:focus-visible { text-decoration-color:#fff; }
-.region-rule { width:32px; height:1px; background:var(--hairline-strong); margin:28px 0; }
-
-.region-cta { margin-top:80px; padding:48px 32px; border:1px solid var(--hairline); border-radius:4px; text-align:center; }
-.region-cta h2 { margin-top:0 !important; margin-bottom:16px; font-size:clamp(28px, 3vw, 40px) !important; }
-.region-cta p { max-width:50ch; margin:0 auto 28px; }
-.region-cta a {
-  display:inline-flex; align-items:center; gap:14px; padding:16px 32px;
-  font-family:'Inter',sans-serif; font-size:11px; font-weight:500;
-  letter-spacing:0.28em; text-transform:uppercase; color:var(--ivory);
-  background:rgba(244,239,230,0.02); border:1px solid var(--hairline-strong); border-radius:999px;
-  text-decoration:none;
-  transition:gap 0.4s cubic-bezier(0.25,1,0.5,1), border-color 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-}
-.region-cta a::after { content:'→'; font-size:13px; transition:transform 0.4s cubic-bezier(0.25,1,0.5,1); }
-.region-cta a:hover { gap:22px; color:#fff; border-color:rgba(244,239,230,0.5); background:rgba(244,239,230,0.04); box-shadow:0 0 0 1px rgba(168,85,247,0.15); }
-.region-cta a:hover::after { transform:translateX(6px); }
-
 /* ───────────── FOOTER, quiet editorial sign-off ───────────── */
 .site-footer {
   width: 100%;
@@ -264,7 +239,6 @@ main.region-main p a, main.region-main p a:visited { color:#fff; text-decoration
 }
 
 @media (max-width: 768px) {
-  main.region-main { padding: 140px 24px 80px; }
   .site-footer { padding: 72px 24px 40px; }
   .footer-container { gap: 36px; }
   .footer-logo img { height: 48px; }
@@ -370,41 +344,6 @@ body.nav-drawer-open { overflow: hidden; }
 }
 
 /* TL;DR block - AI-citation-friendly summary at top of page */
-.tldr {
-  max-width: 780px;
-  margin: 24px 0 40px;
-  padding: 26px 32px 28px;
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.06) 0%, rgba(15, 10, 26, 0.5) 100%);
-  border: 1px solid var(--hairline-strong);
-  border-left: 3px solid rgba(168, 85, 247, 0.7);
-  border-radius: 3px;
-  text-align: left;
-}
-.tldr .tldr__label {
-  display: inline-block;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: var(--ivory);
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  border-radius: 999px;
-}
-.tldr .tldr__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tldr .tldr__list li {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
-  color: var(--ivory-dim);
-  padding-left: 18px;
-  position: relative;
-}
-.tldr .tldr__list li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: rgba(168, 85, 247, 0.9); }
-.tldr .tldr__list li strong { color: var(--ivory); font-weight: 500; }
-@media (max-width: 640px) { .tldr { padding: 22px 22px 24px; } .tldr .tldr__list li { font-size: 15px; } }
 
 
 /* Windows draws the <select> popup light even with color-scheme:dark; make options explicit so they never vanish. */
@@ -684,7 +623,7 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
 </style>
 <link rel="stylesheet" href="/assets/css/nav-dropdown.css">
 <link rel="stylesheet" href="/assets/css/photo-viewer.css">
-<link rel="stylesheet" href="/assets/css/fact-panel.css">
+<link rel="stylesheet" href="/assets/css/museum-page.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -978,83 +917,81 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   </div>
 
 
-  <section class="nj-hero" aria-label="New Jersey wedding violinist introduction">
-    <div class="nj-hero-copy">
-      <span class="nj-hero-kicker">New Jersey Weddings</span>
-      <h1 class="nj-hero-h1">Wedding Violinist <em>in New Jersey.</em></h1>
-      <p class="nj-hero-sub">Live solo violin for ceremonies, jazz piano for cocktail hour, and hybrid DJ + violin sets for the reception, everywhere from Hoboken and Jersey City to Princeton, Morristown, the Jersey Shore, and Cape May.</p>
-      <div class="nj-hero-meta">
-        <div>
-          <span class="nj-hero-meta-label">Ceremony + Cocktail</span>
-          <span class="nj-hero-meta-value">from $1,250</span>
-        </div>
-        <div>
-          <span class="nj-hero-meta-label">Featured on</span>
-          <span class="nj-hero-meta-value">Ninja Tune · 10M+ views</span>
+
+  <main class="region-main mp">
+    <div class="mp-open">
+      <div class="mp-title">
+        <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/weddings/">Weddings</a><span aria-hidden="true">/</span><span aria-current="page">New Jersey</span></nav>
+        <h1>Wedding Violinist in New Jersey</h1>
+      </div>
+      <div class="mp-media">
+        <figure class="mp-film"><video autoplay muted loop playsinline preload="metadata" style="object-position:50% 72%" poster="/assets/highlights/clips/the-grand-1-poster.jpg" aria-label="Julie Schatz in a long red dress playing violin before a wedding ceremony at The Grand in Totowa, New Jersey" controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;">
+        <source src="/assets/highlights/clips/the-grand-1-hero.mp4" type="video/mp4">
+      </video><figcaption>Before a wedding ceremony at The Grand, Totowa NJ</figcaption></figure>
+        <div class="mp-thumbs">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Reception at Il Villaggio, Carlstadt, New Jersey" data-pv-type="Wedding reception" data-pv-place="Il Villaggio, Carlstadt, New Jersey" data-pv-date="2026-09" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/il-villaggio-reception-dance-floor/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Reception at Il Villaggio, Carlstadt, New Jersey"><img src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Reception at Il Villaggio, Carlstadt, New Jersey</figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="The ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-ceremony-from-the-violin/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: The ceremony at The Grand"><img src="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-480.webp 480w, /assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-640.webp 640w, /assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-720.webp 720w" sizes="(max-width: 760px) 30vw, 175px" alt="A wedding ceremony at The Grand in Totowa, New Jersey, seen from where Julie Schatz stands playing violin: guests seated in rows face the couple and officiant at an ivory altar under crystal chandeliers" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>The ceremony at The Grand, Totowa NJ</figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Electric violin in a New York loft" data-pv-type="Portrait" data-pv-place="New York City" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/electric-violin-new-york-loft/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Electric violin in a New York loft"><img src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 30vw, 175px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"></button>
+        <figcaption>Electric violin in a New York loft</figcaption>
+        </figure>
         </div>
       </div>
-      <a class="nj-hero-cta" href="#nj-inquire" data-nj-cta>Check availability for your date →</a>
-      <p class="nj-hero-cta-note">Typically responds within 24 hours.</p>
-    </div>
-    <div class="nj-hero-media">
-      <video autoplay muted loop playsinline preload="metadata" style="object-position:50% 72%" poster="/assets/highlights/clips/the-grand-1-poster.jpg" aria-label="Julie Schatz in a long red dress playing violin before a wedding ceremony at The Grand in Totowa, New Jersey" controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;">
-        <source src="/assets/highlights/clips/the-grand-1-hero.mp4" type="video/mp4">
-      </video>
-      <span class="nj-hero-media-caption">The Grand, Totowa NJ</span>
-    </div>
-  </section>
-
-  <main class="region-main">
-    <p><strong>Wedding ceremony violin from $725, ceremony + cocktail from $1,250</strong>, serving all of New Jersey from a NYC base. Julie Schatz is a Roland artist and Splice contributor whose Soul Shades remix work has been featured by Ninja Tune (10M+ combined views). From Jersey City rooftops to Princeton estates, Morristown country clubs, the Jersey Shore, and Cape May: solo violin for ceremonies, jazz piano for cocktail hours, and hybrid DJ + live violin sets for receptions. For region-specific venue lists and pricing, see the dedicated <a href="/wedding-violinist-northern-nj/">Northern New Jersey page</a> (Bergen, Hudson, Essex, Morris, Somerset, Union Counties) and the <a href="/wedding-violinist-central-nj-shore/">Central NJ &amp; Jersey Shore page</a> (Monmouth, Middlesex, Ocean Counties and the shore towns).</p>
-
-    <aside class="tldr" role="note" aria-label="Quick answer summary">
-      <span class="tldr__label">Fast Answer: New Jersey</span>
-      <ul class="tldr__list">
-        <li><strong>Coverage:</strong> All of New Jersey, including Hoboken and Jersey City (Zone 1, travel included) · Northern NJ and Greenwich CT (Zone 2) · Central NJ and the Jersey Shore through Asbury Park (Zone 3) · Cape May and South Jersey (custom quote).</li>
-        <li><strong>Ceremony pricing:</strong> from <strong>$725</strong> (Zone 1) / <strong>$825</strong> (Zone 2) / <strong>$925</strong> (Zone 3). Ceremony + cocktail (most-booked): from <strong>$1,250</strong>.</li>
-        <li><strong>Duo option:</strong> Soul Shades violin + piano from <strong>$2,875</strong>. Hybrid DJ + live violin from <strong>$3,500</strong>.</li>
-        <li><strong>Frequent NJ venues:</strong> Pendry Natirar (Peapack), Park Chateau Estate & Garden (East Brunswick), Il Villaggio (Carlstadt), Shadowbrook at Shrewsbury, The Wave Resort (Long Branch).</li>
-        <li><strong>Travel model:</strong> priced by miles from Julie's Brooklyn base (11216), with a flat $100 add-on for Zone 2, $200 for Zone 3, custom for 60+ miles.</li>
-        <li><strong>Response:</strong> typically within 24 hours; 6–12 months' lead time for peak-season Saturday dates.</li>
-      </ul>
-    </aside>
-
-    <section class="fact-panel" aria-labelledby="factPanel">
-      <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w" sizes="(max-width: 760px) 86vw, 260px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
-        <figcaption>Cocktail hour on a terrace at sunset</figcaption>
-        </figure>
-      <div>
-        <h2 id="factPanel">Julie Schatz</h2>
-        <dl>
-          <div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
-          <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
-          <div><dt>Studied</dt><dd>Bachelor’s degree in jazz theory and performance, SUNY New Paltz</dd></div>
-          <div><dt>NJ venues</dt><dd><a href="/il-villaggio-nj/">Il Villaggio</a>, <a href="/blog/the-grand-wedding-ceremony-cocktail-hour-jazz-violin/">The Grand</a>, <a href="/wedding-violinist-pendry-natirar/">Pendry Natirar</a>, <a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate</a>, Shadowbrook at Shrewsbury, The Wave Resort</dd></div>
-          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
-          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
-          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
-          <div><dt>Listen</dt><dd><a href="https://open.spotify.com/artist/5mCOW7fUfkmr8KoxRxI90O" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/artist/julie-schatz/1541144774" rel="noopener">Apple Music</a></dd></div>
-          <div><dt>Records</dt><dd><a href="https://musicbrainz.org/artist/efbf3af5-4da0-418a-b788-8e24a7069147" rel="noopener">MusicBrainz</a>, <a href="https://isni.org/isni/0000000523977604" rel="noopener">ISNI 0000 0005 2397 7604</a></dd></div>
+      <div class="mp-body">
+        <p>Live solo violin for ceremonies, jazz piano for cocktail hour, and hybrid DJ + violin sets for the reception, everywhere from Hoboken and Jersey City to Princeton, Morristown, the Jersey Shore, and Cape May.</p>
+        <p><strong>Wedding ceremony violin from $725, ceremony + cocktail from $1,250</strong>, serving all of New Jersey from a NYC base. Julie Schatz is a Roland artist and Splice contributor whose Soul Shades remix work has been featured by Ninja Tune (10M+ combined views). From Jersey City rooftops to Princeton estates, Morristown country clubs, the Jersey Shore, and Cape May: solo violin for ceremonies, jazz piano for cocktail hours, and hybrid DJ + live violin sets for receptions. For region-specific venue lists and pricing, see the dedicated <a href="/wedding-violinist-northern-nj/">Northern New Jersey page</a> (Bergen, Hudson, Essex, Morris, Somerset, Union Counties) and the <a href="/wedding-violinist-central-nj-shore/">Central NJ &amp; Jersey Shore page</a> (Monmouth, Middlesex, Ocean Counties and the shore towns).</p>
+        <div class="mp-actions"><a class="mp-button" href="#nj-inquire" data-nj-cta>Check your date</a><a class="mp-link" href="#prices">See prices</a></div>
+        <dl class="mp-facts">
+          <div><dt>Coverage</dt><dd>All of New Jersey, including Hoboken and Jersey City (Zone 1, travel included); Northern NJ and Greenwich CT (Zone 2); Central NJ and the Jersey Shore through Asbury Park (Zone 3); Cape May and South Jersey (custom quote)</dd></div>
+          <div><dt>Frequent NJ venues</dt><dd>Pendry Natirar (Peapack), Park Chateau Estate & Garden (East Brunswick), Il Villaggio (Carlstadt), Shadowbrook at Shrewsbury, The Wave Resort (Long Branch)</dd></div>
+          <div><dt>Travel model</dt><dd>Priced by miles from Julie's Brooklyn base (11216), with a flat $100 add-on for Zone 2, $200 for Zone 3, custom for 60+ miles</dd></div>
+          <div><dt>Response</dt><dd>Typically within 24 hours; 6–12 months' lead time for peak-season Saturday dates</dd></div>
         </dl>
+      </div>
+    </div>
+    <nav class="mp-bar" aria-label="On this page"><a href="#prices">Prices</a><a href="#wedding-musicians-in-new-jersey-four">Formats</a><a href="#watch-julie-play-two-new-jersey">Video</a><a href="#logistics-for-nj-weddings">Logistics</a><a href="#about-julie">About Julie</a><a href="#common-questions-about-new-jersey-bookings">Questions</a></nav>
+
+    <section class="mp-row" id="prices">
+      <h2>New Jersey prices</h2>
+      <div>
+        <div class="mp-table"><table class="mp-rates" aria-label="Wedding prices by travel zone">
+          <thead><tr><th scope="col">Service</th><th scope="col">Zone 1<br><small>NYC, Hoboken, Jersey City</small></th><th scope="col">Zone 2<br><small>20 to 40 miles</small></th><th scope="col">Zone 3<br><small>40 to 60 miles</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Ceremony</strong><span>Solo violin</span></th><td>$725</td><td>$825</td><td>$925</td></tr>
+            <tr><th scope="row"><strong>Ceremony and cocktail hour</strong><span>Solo violin, most booked</span></th><td>$1,250</td><td>$1,350</td><td>$1,450</td></tr>
+            <tr><th scope="row"><strong>Full day</strong><span>Solo violin</span></th><td>$2,150</td><td>$2,250</td><td>$2,350</td></tr>
+            <tr><th scope="row"><strong>Soul Shades duo</strong><span>Violin and piano, ceremony</span></th><td>$2,875</td><td>$2,975</td><td>Quoted</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mp-note">Zones are measured in miles from Brooklyn. DJ and live violin starts at $3,500. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
       </div>
     </section>
 
-    <div class="region-rule"></div>
-    <h2 data-formats-block>Wedding musicians in New Jersey: four ways to book</h2>
-    <p>If you are comparing wedding musicians in New Jersey, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
-    <ul style="margin:0 0 18px 1.2em;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(17px, 1.4vw, 20px);line-height:1.65;color:var(--ivory-dim);max-width:64ch;">
-      <li><strong style="color:#fff;font-weight:400;">Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
-      <li><strong style="color:#fff;font-weight:400;">Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
-      <li><strong style="color:#fff;font-weight:400;">Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
-      <li><strong style="color:#fff;font-weight:400;">DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
-    </ul>
-    <p>Venue pages in New Jersey: <a href="/wedding-violinist-pendry-natirar/">Pendry Natirar</a>, <a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate</a>, <a href="/il-villaggio-nj/">Il Villaggio</a> and <a href="/palace-at-somerset-nj/">The Palace at Somerset Park</a>. For your part of the state, see <a href="/wedding-violinist-northern-nj/">wedding musicians in Northern New Jersey</a> or <a href="/wedding-violinist-central-nj-shore/">Central NJ and the Jersey Shore</a>. Want piano for the ceremony? See <a href="/wedding-pianist-nj-nyc/">wedding pianist in NJ</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="wedding-musicians-in-new-jersey-four">
+      <h2 data-formats-block>Wedding musicians in New Jersey: four ways to book</h2>
+      <div>
+        <p>If you are comparing wedding musicians in New Jersey, the first question is usually how many people you need to hire. Julie plays violin and piano and sings, so one musician can cover the ceremony, the cocktail hour and dinner. These are the four formats:</p>
+        <ul class="mp-list">
+          <li><strong>Solo violin.</strong> The most-booked choice for the ceremony. Classical, pop and film music arranged for one violin.</li>
+          <li><strong>Jazz piano.</strong> Standards, soul and modern covers for cocktail hour or dinner.</li>
+          <li><strong>Violin and piano duo.</strong> Julie switching between both instruments, or the two-musician Soul Shades duo for a fuller sound.</li>
+          <li><strong>DJ and live violin.</strong> A full DJ set for the reception with violin played live over it.</li>
+        </ul>
+        <p>Venue pages in New Jersey: <a href="/wedding-violinist-pendry-natirar/">Pendry Natirar</a>, <a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate</a>, <a href="/il-villaggio-nj/">Il Villaggio</a> and <a href="/palace-at-somerset-nj/">The Palace at Somerset Park</a>. For your part of the state, see <a href="/wedding-violinist-northern-nj/">wedding musicians in Northern New Jersey</a> or <a href="/wedding-violinist-central-nj-shore/">Central NJ and the Jersey Shore</a>. Want piano for the ceremony? See <a href="/wedding-pianist-nj-nyc/">wedding pianist in NJ</a>. Prices for every format are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+      </div>
+    </section>
 
-
-    <h2>Watch Julie play two New Jersey weddings</h2>
-    <p>A reception at Il Villaggio in Carlstadt and a ceremony at The Grand in Totowa.</p>
-    <div class="clip-grid">
+    <section class="mp-row" id="watch-julie-play-two-new-jersey">
+      <h2>Watch Julie play two New Jersey weddings</h2>
+      <div>
+        <p>A reception at Il Villaggio in Carlstadt and a ceremony at The Grand in Totowa.</p>
+        <div class="clip-grid">
       <figure>
         <video controls playsinline preload="none" controlslist="nodownload" poster="/assets/highlights/clips/il-villaggio-poster.jpg" aria-label="Julie Schatz, violinist, on the dance floor at a wedding reception at Il Villaggio, Carlstadt NJ"><source src="/assets/highlights/clips/il-villaggio.mp4" type="video/mp4"></video>
         <figcaption>Wedding reception at Il Villaggio, Carlstadt</figcaption>
@@ -1068,60 +1005,126 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
         <figcaption>The processional at The Grand, Totowa</figcaption>
       </figure>
     </div>
-
-    <section class="pv-strip" aria-labelledby="pvStrip">
-      <h2 class="pv-strip__h" id="pvStrip">The ceremony and the dance floor</h2>
-      <p class="pv-strip__lede">Select a photo to see it full size.</p>
-      <div class="pv-grid pv-grid--3">
-        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Reception at Il Villaggio, Carlstadt, New Jersey" data-pv-type="Wedding reception" data-pv-place="Il Villaggio, Carlstadt, New Jersey" data-pv-date="2026-09" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/il-villaggio-reception-dance-floor/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Reception at Il Villaggio, Carlstadt, New Jersey"><img src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w" sizes="(max-width: 760px) 46vw, 250px" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" loading="lazy" decoding="async"></button>
-        <figcaption>Reception at Il Villaggio, Carlstadt, New Jersey</figcaption>
-        </figure>
-        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="The ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-ceremony-from-the-violin/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: The ceremony at The Grand"><img src="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-480.webp 480w, /assets/photos/weddings/the-grand-wedding-ceremony-altar-violin-640.webp 640w" sizes="(max-width: 760px) 46vw, 250px" alt="A wedding ceremony at The Grand in Totowa, New Jersey, seen from where Julie Schatz stands playing violin: guests seated in rows face the couple and officiant at an ivory altar under crystal chandeliers" width="640" height="800" loading="lazy" decoding="async"></button>
-        <figcaption>The ceremony at The Grand</figcaption>
-        </figure>
-        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Before the ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-before-the-ceremony/">
-        <button type="button" class="pv-open" aria-label="View larger with photo details: Before the ceremony at The Grand"><img src="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-480.webp 480w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp 640w" sizes="(max-width: 760px) 46vw, 250px" alt="Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her" width="640" height="800" loading="lazy" decoding="async"></button>
-        <figcaption>Before the ceremony at The Grand</figcaption>
-        </figure>
       </div>
     </section>
 
-    <h2>What NJ couples are asking for right now</h2>
-    <p>What New Jersey couples are asking for right now: full ceremony + cocktail packages where the violin moves from prelude through processional and recessional, then transitions into solo jazz piano during cocktails. Custom arrangements of pop and indie first-dance songs are popular, especially for couples with eclectic music taste who want the wedding to sound personal rather than templated.</p>
+    <section class="mp-row mp-row--photos">
+      <h2>The ceremony and the dance floor</h2>
+      <div>
+        <div class="pv-grid">
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-full.webp" data-pv-w="1023" data-pv-h="1537" data-pv-title="Cocktail hour on a terrace at sunset" data-pv-type="Wedding cocktail hour" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-page="https://julieschatzmusic.com/photos/cocktail-hour-terrace-sunset/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Cocktail hour on a terrace at sunset"><img src="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp" srcset="/assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-480.webp 480w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-640.webp 640w, /assets/photos/weddings/wedding-cocktail-hour-violinist-terrace-sunset-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 245px" alt="Julie Schatz in a black dress and knee-high boots playing violin on a terrace at a wedding cocktail hour, guests in evening wear and white flowers behind her and the skyline at sunset" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Cocktail hour on a terrace at sunset</figcaption>
+        </figure>
+        <figure class="pv-figure" data-pv-group="page" data-pv-full="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-full.webp" data-pv-w="720" data-pv-h="1280" data-pv-title="Before the ceremony at The Grand" data-pv-type="Wedding ceremony" data-pv-place="The Grand, Totowa, New Jersey" data-pv-credit="Julie Schatz" data-pv-rights="© Julie Schatz. All rights reserved." data-pv-license="/photo-licensing/" data-pv-acquire="/photo-licensing/#request" data-pv-date="2026-11-08" data-pv-page="https://julieschatzmusic.com/photos/the-grand-before-the-ceremony/">
+        <button type="button" class="pv-open" aria-label="View larger with photo details: Before the ceremony at The Grand"><img src="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp" srcset="/assets/photos/weddings/the-grand-wedding-violinist-red-dress-480.webp 480w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-640.webp 640w, /assets/photos/weddings/the-grand-wedding-violinist-red-dress-720.webp 720w" sizes="(max-width: 760px) 44vw, 245px" alt="Julie Schatz in a long red dress playing electric violin in an ivory and gilt hall at The Grand in Totowa, New Jersey, before a wedding ceremony, with her speaker on a stand beside her" width="640" height="800" loading="lazy" decoding="async"></button>
+        <figcaption>Before the ceremony at The Grand, Totowa NJ</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
 
-    <h2>Logistics for NJ weddings</h2>
-    <p>NJ weddings span four very different logistical worlds: urban North Jersey (Jersey City, Hoboken, Newark, usually rooftops or boutique hotels), the suburban estate belt (Morristown, Madison, Princeton, Far Hills, typically older country clubs and historic estates), the Jersey Shore (Asbury Park, Spring Lake, Cape May, beachfront and boardwalk venues with weather contingencies), and the South Jersey wineries. Julie's setup adapts to each. Most ceremonies need 45 minutes for load-in and soundcheck, plus the standard weather conversation for any outdoor element.</p>
+    <section class="mp-row">
+      <h2>What NJ couples are asking for right now</h2>
+      <div>
+        <p>What New Jersey couples are asking for right now: full ceremony + cocktail packages where the violin moves from prelude through processional and recessional, then transitions into solo jazz piano during cocktails. Custom arrangements of pop and indie first-dance songs are popular, especially for couples with eclectic music taste who want the wedding to sound personal rather than templated.</p>
+      </div>
+    </section>
 
-    <p data-related-services>Want piano instead of, or as well as, violin? See <a href="/wedding-pianist-nj-nyc/">wedding pianist in New Jersey</a>. For cocktail hours and private events, see <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire</a>.</p>
+    <section class="mp-row" id="logistics-for-nj-weddings">
+      <h2>Logistics for NJ weddings</h2>
+      <div>
+        <p>NJ weddings span four very different logistical worlds: urban North Jersey (Jersey City, Hoboken, Newark, usually rooftops or boutique hotels), the suburban estate belt (Morristown, Madison, Princeton, Far Hills, typically older country clubs and historic estates), the Jersey Shore (Asbury Park, Spring Lake, Cape May, beachfront and boardwalk venues with weather contingencies), and the South Jersey wineries. Julie's setup adapts to each. Most ceremonies need 45 minutes for load-in and soundcheck, plus the standard weather conversation for any outdoor element.</p>
+        <p class="mp-note" data-related-services>Want piano instead of, or as well as, violin? See <a href="/wedding-pianist-nj-nyc/">wedding pianist in New Jersey</a>. For cocktail hours and private events, see <a href="/jazz-violinist-nyc-long-island/">jazz violinist for hire</a>.</p>
+      </div>
+    </section>
 
-    <h2>Common questions about New Jersey bookings</h2>
-    <p class="updated-on" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(244,239,230,0.62);">Prices and answers updated December 23, 2026.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much does a wedding violinist cost for a New Jersey wedding?</h3>
-    <p>Pricing is zone-based. Hoboken and Jersey City are part of the NYC zone with travel included: wedding ceremony from $725, ceremony + cocktail from $1,250, full-day soloist (ceremony + cocktail + dinner) from $2,150. The rest of Northern New Jersey (Bergen County, Montclair, Newark, Morristown, the Gold Coast) is Zone 2: ceremony $825, ceremony + cocktail $1,350, full-day soloist $2,250. Central NJ, Princeton and the Jersey Shore through Asbury Park are Zone 3: ceremony $925, ceremony + cocktail $1,450, full-day soloist $2,350. The Soul Shades violin-and-piano duo starts at $2,875 (NYC) / $2,975 (zone) for ceremony, or $3,825 / $3,925 for ceremony + cocktail. The <a href="https://djdxmusic.com/">DJ DX</a> × Julie duo (DJ + live violin) starts at $3,500. South Jersey and the Jersey Shore beyond Asbury Park are custom-quoted. <a href="/wedding-violinist-pricing/">See full rate sheet →</a></p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much is a violinist for the ceremony and cocktail hour in Hoboken or Jersey City?</h3>
-    <p>$1,250 for solo violin. Hoboken and Jersey City are in Zone 1, under 20 miles from Brooklyn, so there is no travel fee. The ceremony on its own is $725, and piano for the ceremony and cocktail hour is $1,450.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much is a violinist for a 2-hour ceremony and cocktail hour in Bergen County or Montclair?</h3>
-    <p>Bergen County and Montclair are in Zone 2, so solo violin for the ceremony and cocktail hour is $1,350, with the flat $100 travel add-on already included. With Julie switching between violin and piano it is $1,650. Each extra hour for dinner is $300.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How much is a ceremony with violin plus DJ and live violin for the reception in Northern New Jersey?</h3>
-    <p>In Zone 2, which covers most of Northern NJ, a violin ceremony is $825 and DJ and live violin for a four-hour reception adds $4,000, for $4,825 in total. Sound and lighting are included. The DJ and live violin reception on its own is $4,700.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you charge a travel fee for New Jersey weddings?</h3>
-    <p>Travel is included for Hoboken and Jersey City; they're part of the NYC zone. The rest of Northern New Jersey (Bergen County, Montclair, Newark, Morristown, the Gold Coast) is Zone 2, with a flat $100 travel add-on already built into the price. Central NJ, Princeton and the Jersey Shore through Asbury Park are Zone 3, with a flat $200 add-on built in. For South Jersey, Cape May, or venues beyond the Pine Barrens, the booking is custom-quoted based on venue distance. Please confirm the venue address at the time of inquiry so the quote reflects the correct zone.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">How far in advance should we book a NJ wedding violinist?</h3>
-    <p>For Saturday weddings in peak season (May–October) at popular NJ estate venues and shore properties, 6–12 months out is typical. Off-season dates and weeknight bookings often work on shorter timelines.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Do you do Jersey Shore beach weddings?</h3>
-    <p>Beach ceremonies are a regular part of summer bookings (Spring Lake, Asbury Park, Avon-by-the-Sea, Long Beach Island). Acoustic violin handles wind well; the keyboard rig and amp need a tent, gazebo, or porch for shade and weather protection. Load-in is coordinated with the wedding planner so equipment is set before guest arrival.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can you learn a custom song for our NJ ceremony or first dance?</h3>
-    <p>Almost always, yes. Julie regularly arranges custom versions of pop, R&amp;B, indie, and classical songs for solo violin and piano: processionals, recessionals, first dances, and unity-moment songs. Every booking includes up to 3 song requests from the existing repertoire; custom arrangements outside the repertoire are an add-on (+$200 per song). An instrumental-only version of a repertoire song is +$125, or both for +$300. Send the song reference as early as possible.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">Can one musician cover both the ceremony and cocktail hour?</h3>
-    <p>That's the most-booked NJ configuration. Solo violin for the ceremony, then a switch to jazz piano or violin-and-keyboard for cocktail hour at the same venue. One musician means a single load-in, a single point of contact, and one fee instead of two booked ensembles.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What New Jersey venues has Julie performed at?</h3>
-    <p>Across Northern New Jersey: Pendry Natirar (Peapack), Park Chateau Estate &amp; Garden (East Brunswick), Brooklake Country Club (Florham Park), Old Tappan Manor, Bridgewater Marriott, The Marigold (Somerset), The Venetian (Garfield), Il Villaggio (Carlstadt), The Grand (Totowa), and Reeves-Reed Arboretum Garden Shop (Summit). Across Central NJ and the Shore: Shadowbrook at Shrewsbury, The Gramercy at Lakeside Manor (Hazlet), and The Wave Resort (Long Branch), plus bookings in Asbury Park and Freehold. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>. For region-specific detail see the <a href="/wedding-violinist-northern-nj/">Northern NJ page</a> or the <a href="/wedding-violinist-central-nj-shore/">Central NJ &amp; Shore page</a>.</p>
-    <h3 style="font-family:Playfair Display,serif;font-style:italic;font-weight:400;font-size:clamp(22px, 2.4vw, 30px);line-height:1.25;color:#fff;margin:32px 0 12px;letter-spacing:-0.005em;">What wedding musicians can we book in New Jersey?</h3>
-    <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+    <section class="mp-row" id="about-julie">
+      <h2>About Julie Schatz</h2>
+      <div>
+        <dl class="mp-facts">
+          <div><dt>Plays</dt><dd>Violin and jazz piano, and she sings</dd></div>
+          <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
+          <div><dt>Studied</dt><dd>Bachelor’s degree in jazz theory and performance, SUNY New Paltz</dd></div>
+          <div><dt>NJ venues</dt><dd><a href="/il-villaggio-nj/">Il Villaggio</a>, <a href="/blog/the-grand-wedding-ceremony-cocktail-hour-jazz-violin/">The Grand</a>, <a href="/wedding-violinist-pendry-natirar/">Pendry Natirar</a>, <a href="/wedding-violinist-park-chateau-estate/">Park Chateau Estate</a>, Shadowbrook at Shrewsbury, The Wave Resort</dd></div>
+          <div><dt>Songs</dt><dd><a href="/wedding-ceremony-songs/">255 in the repertoire</a>, across 13 styles</dd></div>
+          <div><dt>Music work</dt><dd>Roland artist and <a href="https://splice.com/blog/author/julie-schatz/" rel="noopener">Splice contributor</a></dd></div>
+          <div><dt>Award</dt><dd><a href="https://www.thebash.com/violin/julie-schatz-music" rel="noopener">The Bash Best of 2025</a></dd></div>
+          <div><dt>Listen</dt><dd><a href="https://open.spotify.com/artist/5mCOW7fUfkmr8KoxRxI90O" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/artist/julie-schatz/1541144774" rel="noopener">Apple Music</a></dd></div>
+          <div><dt>Records</dt><dd><a href="https://musicbrainz.org/artist/efbf3af5-4da0-418a-b788-8e24a7069147" rel="noopener">MusicBrainz</a>, <a href="https://isni.org/isni/0000000523977604" rel="noopener">ISNI 0000 0005 2397 7604</a></dd></div>
+        </dl>
+      </div>
+    </section>
 
+    <section class="mp-row" id="common-questions-about-new-jersey-bookings">
+      <h2>Common questions about New Jersey bookings</h2>
+      <div>
+        <div class="mp-faq">
+          <details open>
+            <summary><h3>How much does a wedding violinist cost for a New Jersey wedding?</h3></summary>
+            <p>Pricing is zone-based. Hoboken and Jersey City are part of the NYC zone with travel included: wedding ceremony from $725, ceremony + cocktail from $1,250, full-day soloist (ceremony + cocktail + dinner) from $2,150. The rest of Northern New Jersey (Bergen County, Montclair, Newark, Morristown, the Gold Coast) is Zone 2: ceremony $825, ceremony + cocktail $1,350, full-day soloist $2,250. Central NJ, Princeton and the Jersey Shore through Asbury Park are Zone 3: ceremony $925, ceremony + cocktail $1,450, full-day soloist $2,350. The Soul Shades violin-and-piano duo starts at $2,875 (NYC) / $2,975 (zone) for ceremony, or $3,825 / $3,925 for ceremony + cocktail. The <a href="https://djdxmusic.com/">DJ DX</a> × Julie duo (DJ + live violin) starts at $3,500. South Jersey and the Jersey Shore beyond Asbury Park are custom-quoted. <a href="/wedding-violinist-pricing/">See full rate sheet</a></p>
+          </details>
+          <details>
+            <summary><h3>How much is a violinist for the ceremony and cocktail hour in Hoboken or Jersey City?</h3></summary>
+            <p>$1,250 for solo violin. Hoboken and Jersey City are in Zone 1, under 20 miles from Brooklyn, so there is no travel fee. The ceremony on its own is $725, and piano for the ceremony and cocktail hour is $1,450.</p>
+          </details>
+          <details>
+            <summary><h3>How much is a violinist for a 2-hour ceremony and cocktail hour in Bergen County or Montclair?</h3></summary>
+            <p>Bergen County and Montclair are in Zone 2, so solo violin for the ceremony and cocktail hour is $1,350, with the flat $100 travel add-on already included. With Julie switching between violin and piano it is $1,650. Each extra hour for dinner is $300.</p>
+          </details>
+          <details>
+            <summary><h3>How much is a ceremony with violin plus DJ and live violin for the reception in Northern New Jersey?</h3></summary>
+            <p>In Zone 2, which covers most of Northern NJ, a violin ceremony is $825 and DJ and live violin for a four-hour reception adds $4,000, for $4,825 in total. Sound and lighting are included. The DJ and live violin reception on its own is $4,700.</p>
+          </details>
+          <details>
+            <summary><h3>Do you charge a travel fee for New Jersey weddings?</h3></summary>
+            <p>Travel is included for Hoboken and Jersey City; they're part of the NYC zone. The rest of Northern New Jersey (Bergen County, Montclair, Newark, Morristown, the Gold Coast) is Zone 2, with a flat $100 travel add-on already built into the price. Central NJ, Princeton and the Jersey Shore through Asbury Park are Zone 3, with a flat $200 add-on built in. For South Jersey, Cape May, or venues beyond the Pine Barrens, the booking is custom-quoted based on venue distance. Please confirm the venue address at the time of inquiry so the quote reflects the correct zone.</p>
+          </details>
+          <details>
+            <summary><h3>How far in advance should we book a NJ wedding violinist?</h3></summary>
+            <p>For Saturday weddings in peak season (May–October) at popular NJ estate venues and shore properties, 6–12 months out is typical. Off-season dates and weeknight bookings often work on shorter timelines.</p>
+          </details>
+          <details>
+            <summary><h3>Do you do Jersey Shore beach weddings?</h3></summary>
+            <p>Beach ceremonies are a regular part of summer bookings (Spring Lake, Asbury Park, Avon-by-the-Sea, Long Beach Island). Acoustic violin handles wind well; the keyboard rig and amp need a tent, gazebo, or porch for shade and weather protection. Load-in is coordinated with the wedding planner so equipment is set before guest arrival.</p>
+          </details>
+          <details>
+            <summary><h3>Can you learn a custom song for our NJ ceremony or first dance?</h3></summary>
+            <p>Almost always, yes. Julie regularly arranges custom versions of pop, R&amp;B, indie, and classical songs for solo violin and piano: processionals, recessionals, first dances, and unity-moment songs. Every booking includes up to 3 song requests from the existing repertoire; custom arrangements outside the repertoire are an add-on (+$200 per song). An instrumental-only version of a repertoire song is +$125, or both for +$300. Send the song reference as early as possible.</p>
+          </details>
+          <details>
+            <summary><h3>Can one musician cover both the ceremony and cocktail hour?</h3></summary>
+            <p>That's the most-booked NJ configuration. Solo violin for the ceremony, then a switch to jazz piano or violin-and-keyboard for cocktail hour at the same venue. One musician means a single load-in, a single point of contact, and one fee instead of two booked ensembles.</p>
+          </details>
+          <details>
+            <summary><h3>What New Jersey venues has Julie performed at?</h3></summary>
+            <p>Across Northern New Jersey: Pendry Natirar (Peapack), Park Chateau Estate &amp; Garden (East Brunswick), Brooklake Country Club (Florham Park), Old Tappan Manor, Bridgewater Marriott, The Marigold (Somerset), The Venetian (Garfield), Il Villaggio (Carlstadt), The Grand (Totowa), and Reeves-Reed Arboretum Garden Shop (Summit). Across Central NJ and the Shore: Shadowbrook at Shrewsbury, The Gramercy at Lakeside Manor (Hazlet), and The Wave Resort (Long Branch), plus bookings in Asbury Park and Freehold. The full venue list across the New York tri-state is on the <a href="/venues/">venues page</a>. For region-specific detail see the <a href="/wedding-violinist-northern-nj/">Northern NJ page</a> or the <a href="/wedding-violinist-central-nj-shore/">Central NJ &amp; Shore page</a>.</p>
+          </details>
+          <details>
+            <summary><h3>What wedding musicians can we book in New Jersey?</h3></summary>
+            <p>Four formats: solo violin, jazz piano, a violin and piano duo, or a DJ with live violin. Julie plays violin and piano herself, so one musician can cover the ceremony, cocktail hour and dinner on a single contract. For a fuller sound there is the two-musician Soul Shades duo, and for the reception there is the DJ and live violin set. Prices for each are on the <a href="/wedding-violinist-pricing/">pricing page</a>.</p>
+          </details>
+        </div>
+        <p class="mp-note">Prices and answers updated December 23, 2026.</p>
+        <p class="mp-note" data-gbp-reviews><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener">Read our Google reviews</a></p>
+      </div>
+    </section>
 
+    <section class="mp-row">
+      <h2>Ready to inquire about a NJ date?</h2>
+      <div>
+        <p>Send a few details about your event and Julie will respond within 24 hours.</p>
+        <a class="mp-button" href="#nj-inquire" data-nj-cta>Submit an Inquiry</a>
+      </div>
+    </section>
+
+    <section class="mp-row" data-phase5-crosslinks>
+      <h2>Corporate events and private parties across New Jersey.</h2>
+      <div>
+        <p>Julie also plays company holiday parties, client dinners and milestone birthdays across the state, from Hoboken and Jersey City to the Morristown estates and the Shore. Quiet instrumental violin or piano suits a client dinner, and the DJ with live violin set suits a party that wants to dance. A wedding and a company event can share one contact and one contract.</p>
+        <p><a href="/corporate-events/">Corporate events</a>, <a href="/private-events/">Private events</a>, <a href="/hamptons-yacht-events/">Hamptons + yacht</a></p>
+      </div>
+    </section>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1211,28 +1214,15 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   ]
 }
 </script>
-
-
-
-    <p data-gbp-reviews style="font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.6;color:rgba(244,239,230,0.85);text-align:center;margin:28px auto;"><a href="https://share.google/QP7MCs0gz0dt6rgeh" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-decoration-color:rgba(212,184,114,0.5);text-underline-offset:3px;">Read our Google reviews</a></p>
-
-    <div class="region-cta">
-      <h2>Ready to inquire about a NJ date?</h2>
-      <p>Send a few details about your event and Julie will respond within 24 hours.</p>
-      <a href="#nj-inquire" data-nj-cta>Submit an Inquiry</a>
-    </div>
-  
-  <section data-phase5-crosslinks style="margin:60px auto 20px; max-width:880px; padding:36px 32px; background:linear-gradient(160deg,rgba(212,184,114,0.05) 0%,rgba(15,10,26,0.5) 100%); border:1px solid rgba(212,184,114,0.22); border-left:3px solid rgba(212,184,114,0.6); border-radius:6px;">
-    <p style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.32em; text-transform:uppercase; color:#d4b872; margin:0 0 12px;">Beyond weddings</p>
-    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:clamp(22px,2.4vw,28px); color:#fff; margin:0 0 12px; line-height:1.2;">Corporate events and private parties across New Jersey.</h2>
-    <p style="font-family:'Cormorant Garamond',serif; font-size:17px; line-height:1.6; color:rgba(244,239,230,0.85); margin:0 0 18px; max-width:64ch;">Julie also plays company holiday parties, client dinners and milestone birthdays across the state, from Hoboken and Jersey City to the Morristown estates and the Shore. Quiet instrumental violin or piano suits a client dinner, and the DJ with live violin set suits a party that wants to dance. A wedding and a company event can share one contact and one contract.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-      <a href="/corporate-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Corporate events →</a>
-      <a href="/private-events/" style="display:inline-block; padding:11px 20px; background:rgba(168,85,247,0.14); border:1px solid rgba(168,85,247,0.4); border-radius:999px; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Private events →</a>
-      <a href="/hamptons-yacht-events/" style="display:inline-block; padding:11px 20px; background:transparent; border:1px solid rgba(244,239,230,0.22); border-radius:999px; color:rgba(244,239,230,0.9); text-decoration:none; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;">Hamptons + yacht →</a>
-    </div>
-  </section>
-
+    <section class="mp-related" aria-labelledby="mpRelated">
+      <h2 id="mpRelated">See more of Julie’s work</h2>
+      <div class="mp-related__grid">
+        <a href="/wedding-violinist-nyc/"><img data-protect src="/assets/photos/julie-schatz-blacksteinway-nyc.webp" alt="Julie Schatz in a black satin gown playing a Steinway grand piano in a corner apartment, the Empire State Building and the Chrysler Building lit in the windows behind her at dusk" width="1200" height="1490" loading="lazy" decoding="async"><span>Wedding violinist in New York City</span></a>
+        <a href="/wedding-dj-nyc/"><img data-protect src="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp" srcset="/assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-480.webp 480w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-640.webp 640w, /assets/photos/weddings/il-villaggio-wedding-reception-violin-dance-floor-720.webp 720w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz playing electric violin on a dance floor washed in magenta and violet light as guests dance around her at a wedding reception at Il Villaggio in Carlstadt, New Jersey" width="640" height="800" loading="lazy" decoding="async"><span>Wedding DJ with live violin</span></a>
+        <a href="/wedding-pianist-nj-nyc/"><img data-protect src="/assets/photos/julie-schatz-steinway-2026.webp" alt="Julie Schatz in a short black dress seated at a white Steinway grand piano on a dark set, a small table lamp glowing beside her" width="1200" height="1586" loading="lazy" decoding="async"><span>Wedding pianist</span></a>
+        <a href="/electric-violinist-nyc/"><img data-protect src="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp" srcset="/assets/photos/about/julie-schatz-electric-violin-new-york-loft-480.webp 480w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-640.webp 640w, /assets/photos/about/julie-schatz-electric-violin-new-york-loft-1000.webp 1000w" sizes="(max-width: 760px) 44vw, 278px" alt="Julie Schatz in a purple satin dress and thigh-high boots playing a red and black electric violin beside the tall arched windows of a New York loft" width="640" height="800" fetchpriority="high" decoding="async"><span>Electric violinist for hire</span></a>
+      </div>
+    </section>
 </main>
 
   <footer class="site-footer">
