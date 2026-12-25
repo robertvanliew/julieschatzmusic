@@ -423,3 +423,16 @@ html.ht-lock, html.ht-lock body { overflow: hidden; }
 .ht-speed button[aria-pressed="true"] { background: var(--ht-ivory); color: #0f0a1a; }
 .ht-speed button:focus-visible { outline: 2px solid var(--ht-gold); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .ht-big:hover { background: #7b2cbf; color: #fff; } }
+
+/* The panel fits a laptop window without scrolling: wider, speeds on one row,
+   closer rows. When it must scroll, the bar is thin and stays inside the corners. */
+.ht-info { scrollbar-width: thin; scrollbar-color: rgba(244, 239, 230, 0.35) transparent; }
+.ht-info .pv-desc { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.5; }
+.ht-info .pv-facts { row-gap: 8px; }
+.ht-speed { flex-wrap: nowrap; gap: 6px; margin: 16px 0; }
+.ht-speed span { flex: none; width: auto; margin-right: 6px; }
+.ht-speed button { flex: 1 1 auto; padding: 0 10px; white-space: nowrap; }
+@media (min-width: 1000px) {
+  .ht-info { width: 400px; }
+  .ht.has-info .ht-stage, .ht.has-info .ht-bottom { right: 432px; }
+}

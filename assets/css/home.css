@@ -281,6 +281,13 @@
 .home .is-crate { grid-template-columns:repeat(9,minmax(0,1fr)); gap:clamp(16px,1.6vw,26px); margin-top:64px; padding-top:36px; border-top:1px solid var(--hm-rule); }
 .home .is-crate :is(.track-links, .track-by, .track-tag) { display:none; }
 .home .is-crate .track.is-current .track-title { color:var(--hm-gold); }
+/* Buy now under each cover, level along the row whatever the title length. */
+.home .track-buy { display:none; }
+.home .is-crate .track { display:flex; flex-direction:column; align-items:stretch; }
+.home .is-crate .track-buy { display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:auto; border:1px solid var(--hm-rule); border-radius:999px; font-family:var(--hm-sans); font-size:15px; font-weight:600; color:var(--hm-white); text-decoration:none; transition:background-color 200ms ease, border-color 200ms ease; }
+.home .is-crate .track-pick { margin-bottom:14px; }
+.home .is-crate .track.is-current .track-buy, .home .is-crate .track-buy:hover { background:#7b2cbf; border-color:#7b2cbf; }
+.home .is-crate .track-buy:focus-visible { outline:2px solid var(--hm-gold); outline-offset:3px; }
 @media (hover:hover) {
   .home .track-pick:hover .track-art img { transform:translateY(-6px); }
   .home .track-pick:hover .track-art::before { transform:translateY(-24px); }

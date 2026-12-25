@@ -267,6 +267,11 @@
   });
   range.addEventListener('pointerleave', function () { last = null; });
 
+  root.parentNode.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-buy]');
+    if (a && typeof gtag === 'function') gtag('event', 'buy_click', { song: a.getAttribute('aria-label'), page: location.pathname });
+  });
+
   root.hidden = false;
   list.classList.add('is-crate');
   show(0);
