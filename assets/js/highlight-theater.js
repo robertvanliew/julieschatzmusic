@@ -116,10 +116,9 @@
   panel.id = 'htInfo';
   panel.setAttribute('aria-label', 'About this video');
   panel.innerHTML = '<h2 class="pv-title ht-info-title"></h2><p class="pv-desc" id="htDesc"></p><dl class="pv-facts"></dl>' +
-    '<div class="ht-speed" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="1">Normal</button><button type="button" data-speed="0.75">Slower</button><button type="button" data-speed="0.5">Slow motion</button></div>' +
     '<div class="pv-actions"><a class="pv-license" href="/photo-licensing/#request">Ask to use this video</a>' +
-    '<button type="button" class="ms-btn" data-share aria-expanded="false">Share</button>' +
-    '<button type="button" class="pv-btn ht-copy">Copy credit line</button></div>' +
+    '<button type="button" class="pv-btn ht-copy">Copy credit line</button>' +
+    '<button type="button" class="ms-btn" data-share aria-expanded="false">Share</button></div>' +
     '<p class="pv-note">Press and editorial use needs written permission and this credit line.</p>';
   var pTitle = panel.querySelector('.ht-info-title'), pDesc = panel.querySelector('#htDesc'),
     pFacts = panel.querySelector('.pv-facts'), pLicense = panel.querySelector('.pv-license'), pCopy = panel.querySelector('.ht-copy');
@@ -128,14 +127,14 @@
     var c = clips[index], f = waves[c.mp4] || {};
     return { url: f.page || '/#highlights', title: c.title, image: c.poster, kind: 'video', own: c.credit === 'Julie Schatz' };
   };
-  var speedRow = panel.querySelector('.ht-speed'), speeds = speedRow.querySelectorAll('button'), speed = 1;
+  // Speed lives in the player's own bar: 1x, 0.75x, 0.5x. The choice carries to the next clip.
+  var SPEEDS = [1, 0.75, 0.5], speed = 1;
   function setSpeed(v) {
     speed = v;
-    var m = frame.querySelector('video');
+    var m = frame.querySelector('video'), b = frame.querySelector('.ht-rate');
     if (m) m.playbackRate = v;
-    speeds.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.speed === v)); });
+    if (b) { b.textContent = v + 'x'; b.setAttribute('aria-label', 'Speed: ' + (v === 1 ? 'normal' : v === 0.75 ? 'slower' : 'slow motion')); b.classList.toggle('is-slow', v !== 1); }
   }
-  speeds.forEach(function (b) { b.addEventListener('click', function () { setSpeed(+b.dataset.speed); }); });
   // The request form opens over the player; the clip waits and then carries on.
   pLicense.addEventListener('click', function (e) {
     if (!window.jsmMediaRequest) return;
@@ -170,10 +169,9 @@
     shareBtn.innerHTML = (window.jsmShareIcon || '') + 'Share';
     pTitle.textContent = c.title;
     pDesc.textContent = c.desc;
-    pFacts.innerHTML = row('Who', f.who) + row('What', f.what || c.type) + row('When', f.when || fmtDate(c.date)) + row('Where', f.where || c.place) + row('Length', f.d && clock(f.d)) +
+    pFacts.innerHTML = row('Who', f.who) + row('What', f.what || c.type) + row('When', f.when || fmtDate(c.date)) + row('Where', f.where || c.place) +
       row('Credit', c.credit) + row('Copyright', c.rights) + row('License', 'Rights managed, permission required', c.license);
     pLicense.href = c.acquire;
-    speedRow.hidden = !c.mp4;
   }
   pCopy.addEventListener('click', function () {
     var c = clips[index];
@@ -213,9 +211,10 @@
     var toggle = el('button', 'ht-ctl', SHELL_ICON.pause);
     var track = el('div', 'ht-track', waveHtml(src));
     var time = el('span', 'ht-time', '0:00');
+    var rate = el('button', 'ht-ctl ht-rate', '1x');
     var mute = el('button', 'ht-ctl', SHELL_ICON.sound);
     var full = el('button', 'ht-ctl', SHELL_ICON.full);
-    big.type = toggle.type = mute.type = full.type = 'button';
+    big.type = toggle.type = rate.type = mute.type = full.type = 'button';
     big.setAttribute('aria-label', 'Play');
     mute.setAttribute('aria-label', 'Mute');
     full.setAttribute('aria-label', 'Full screen');
@@ -226,7 +225,7 @@
     track.setAttribute('aria-valuemax', '100');
     brand.setAttribute('aria-hidden', 'true');
     if (!(root.requestFullscreen || root.webkitRequestFullscreen || video.webkitEnterFullscreen)) full.hidden = true;
-    bar.appendChild(toggle); bar.appendChild(track); bar.appendChild(time); bar.appendChild(mute); bar.appendChild(full);
+    bar.appendChild(toggle); bar.appendChild(track); bar.appendChild(time); bar.appendChild(rate); bar.appendChild(mute); bar.appendChild(full);
     wrap.appendChild(tap); wrap.appendChild(brand); wrap.appendChild(big); wrap.appendChild(bar);
     frame.appendChild(wrap);
 
@@ -272,6 +271,7 @@
     bar.addEventListener('focusin', showUi);
     big.addEventListener('click', togglePlay);
     toggle.addEventListener('click', function () { togglePlay(); showUi(); });
+    rate.addEventListener('click', function () { setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]); showUi(); });
     mute.addEventListener('click', function () { video.muted = !video.muted; showUi(); });
     full.addEventListener('click', function () {
       var fs = document.fullscreenElement || document.webkitFullscreenElement;
