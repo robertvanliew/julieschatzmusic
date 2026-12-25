@@ -103,7 +103,7 @@ const main = `<main class="region-main store" id="store">
     </section>
 
     <section aria-labelledby="st-free" class="st-free" id="free">
-      <div class="st-art"><img src="${ITEMS['free-sampler'].cover}" alt="Free sampler cover" width="1024" height="1024" loading="lazy" decoding="async"></div>
+      <div class="st-art"><img src="${ITEMS['free-sampler'].cover}" alt="Free sampler cover" width="1024" height="1536" loading="lazy" decoding="async"></div>
       <div>
         <h2 id="st-free">Try 17 samples free</h2>
         <p>A taste of the packs: piano, violin, vocals, synths and bass. Tell Julie where to send it.</p>

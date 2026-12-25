@@ -53,7 +53,7 @@
 .st-btn:disabled { border-color:var(--st-line); color:var(--st-quiet); cursor:default; background:none; }
 .st-free { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:56px; align-items:center; }
 :root body main.store .st-free h2 { margin-bottom:12px; }
-.st-free .st-art img { object-position:top; }
+.store .st-free .st-art img { aspect-ratio:auto; } /* this cover is taller than the rest: show all of it */
 .st-free form { margin-top:24px; font-family:var(--st-sans); color:#fff; }
 .st-free label { display:block; margin-bottom:8px; font-size:15px; font-weight:500; }
 .st-free__row { display:flex; gap:10px; max-width:560px; }
@@ -109,7 +109,7 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
 :root body main.store .ty-list { margin:56px 0 32px; border-bottom:1px solid var(--st-line); }
 .ty-list:empty { display:none; }
 .ty-list li { display:grid; grid-template-columns:112px minmax(0,1fr) auto; gap:28px; align-items:center; padding:20px 0; border-top:1px solid var(--st-line); }
-.ty-list .st-btn { text-decoration:none; }
+.store .ty-list img { object-fit:contain; }
 :root body main.store .ty-list h2 { margin:0 0 4px; font-size:28px; }
 .ty-files { display:flex; flex-wrap:wrap; gap:10px; }
 
