@@ -110,6 +110,33 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limitDates);
   else limitDates();
 
+  // The calendar behind every event date field (assets/js/night-calendar.js):
+  // type a date in words, slide along the years, see that evening's sunset, and
+  // nights Julie already has are crossed out. Loads once a date field is near use;
+  // if it cannot load, the browser's own date picker still works.
+  var DATES = 'input[type="date"][name="event_date"], input[type="date"][name="date"]', calendar;
+  function loadCalendar() {
+    if (calendar) return calendar;
+    var booked = fetch('/assets/data/booked-dates.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    var engine = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '/assets/js/night-calendar.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    calendar = Promise.all([booked, engine]).then(function (r) {
+      var nights = r[0].dates || [];
+      return {
+        theme: { bg: '#160f24', ink: '#F4EFE6', soft: 'rgba(244,239,230,0.76)', line: 'rgba(244,239,230,0.22)', mark: '#d4b872', fill: '#d4b872', on: '#160f24', r: '6px', font: "'Inter', system-ui, sans-serif" },
+        status: function (d) { return nights.indexOf(d) === -1 ? null : { kind: 'booked', text: 'Julie already has a booking. Ask anyway: both may be possible' }; }
+      };
+    });
+    return calendar;
+  }
+  function useCalendar() {
+    if (!document.querySelector(DATES)) return;
+    loadCalendar().then(function (options) {
+      document.querySelectorAll(DATES).forEach(function (el) { window.NightCalendar.enhance(el, options); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(useCalendar); });
+  document.addEventListener('click', function () { setTimeout(useCalendar, 60); }, true); // forms that open in a pop-up
+
   // Pages that report leads to Meta through fbTrack('Lead', ...) get the GA4
   // event automatically, with content_name as the source.
   var tries = 0;
