@@ -3,7 +3,7 @@
 // Run after changing a song or a price: node scripts/build-store-page.js
 'use strict';
 const fs = require('fs'), path = require('path');
-const { SONGS, SITE } = require('../lib/store.js');
+const { ITEMS, SITE, forSale } = require('../lib/store.js');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8').split('\r\n').join('\n');
 const shell = read('get-up.html'), home = read('index.html');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -24,8 +24,9 @@ const buttons = (id, s) => `<div class="st-actions">
           </div>`;
 const play = (id, s, t) => `<button type="button" class="st-play" data-preview="${t.preview}" data-name="${esc(s.title)}" aria-label="Play a preview of ${esc(s.title)}">${PLAY}</button>`;
 
-const ids = Object.keys(SONGS), lead = ids[0], L = SONGS[lead], LT = track(ABOUT[lead].apple);
-const card = id => { const s = SONGS[id], a = ABOUT[id], t = track(a.apple); return `
+const of = type => Object.keys(ITEMS).filter(id => ITEMS[id].type === type);
+const ids = of('song'), lead = ids[0], L = ITEMS[lead], LT = track(ABOUT[lead].apple);
+const card = id => { const s = ITEMS[id], a = ABOUT[id], t = track(a.apple); return `
         <li class="st-song">
           <div class="st-art"><img src="${s.cover}" alt="${esc(a.alt)}" width="640" height="640" loading="lazy" decoding="async">${play(id, s, t)}</div>
           <h3>${esc(s.title)}</h3>
@@ -39,19 +40,23 @@ const ELSE = [
   ['Another Life', 'find-me-another-life', '1723842014?i=1723842115', 'another-life'],
   ['11:11', 'eleven-eleven', '1732253784?i=1732253785', '11-11'],
 ];
-const PACKS = [
-  ['Live Violin Samples and Layered Strings', 'neyOH', 'live-violin-layered-strings', '$29.99'],
-  ['Live Violin and Piano Samples', 'xlnQR', 'live-violin-piano-samples', '$29.99'],
-  ['Pop RnB Vocal Hooks', 'jiJx9', 'pop-rnb-vocal-hooks', '$29.99'],
-  ['All 9 Packs Bundle', 'PK6Cm', 'all-9-packs-bundle', '$49.99'],
-];
+// Prices must match the pack pages, so the two never disagree.
 const beats = read('beats.html');
-PACKS.forEach(p => { const c = between(beats, 'class="pack-cover" href="/sample-pack/' + p[2] + '/"', '</article>'); if (!c.includes('>' + p[3] + '<') || !c.includes(p[1] + '.webp')) throw Error('pack changed: ' + p[0]); });
+[...of('pack'), ...of('bundle')].forEach(id => { const c = between(beats, 'class="pack-cover" href="/sample-pack/' + id + '/"', '</article>'); if (!c.includes('>' + usd(ITEMS[id].price) + '<') || !c.includes(ITEMS[id].cover)) throw Error('price or cover differs from the pack page: ' + id); });
+const ALL = 'all-9-packs-bundle', B = ITEMS[ALL], apart = B.has.reduce((n, id) => n + ITEMS[id].price, 0);
+const clip = id => fs.existsSync(path.join(root, 'assets/beats/previews', id + '.mp3')) ? play(id, ITEMS[id], { preview: '/assets/beats/previews/' + id + '.mp3' }) : '';
+const pack = id => { const p = ITEMS[id]; return `
+        <li class="st-song">
+          <div class="st-art"><img src="${p.cover}" alt="${esc(p.title)} cover" width="1024" height="1024" loading="lazy" decoding="async">${clip(id)}</div>
+          <h3>${p.title}</h3>
+          <p class="st-meta">${p.by}</p>
+          ${forSale(id) ? buttons(id, p) : `<div class="st-actions"><a class="st-btn" href="/sample-pack/${id}/">See the pack, ${usd(p.price)}</a></div>`}
+        </li>`; };
 
 const main = `<main class="region-main store" id="store">
     <header class="st-head">
       <h1>Julie’s store</h1>
-      <p class="st-lede">Music by Julie Schatz, sold by Julie Schatz. Buy a song here, download it right away and keep it for good.</p>
+      <p class="st-lede">Songs and sample packs by Julie Schatz, sold by Julie Schatz. Download right away and keep them for good.</p>
     </header>
 
     <section class="st-lead" aria-labelledby="st-lead-title">
@@ -71,11 +76,34 @@ const main = `<main class="region-main store" id="store">
       </ul>
     </section>
 
-    <section aria-labelledby="st-packs">
-      <div class="st-row"><h2 id="st-packs">Sample packs for producers</h2><a class="st-link" href="/sample-pack-store/">See all the packs</a></div>
-      <ul class="st-grid st-grid--packs">${PACKS.map(p => `
-        <li><a href="/sample-pack/${p[2]}/"><img src="/assets/beats/covers/${p[1]}.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async"><strong>${p[0]}</strong><span>${p[3]}</span></a></li>`).join('')}
+    <section aria-labelledby="st-packs" id="packs">
+      <h2 id="st-packs">Sample packs for producers</h2>
+      <p class="st-note">Live violin, piano and vocals recorded by Julie, plus keys, synths, bass and MIDI. Royalty-free, so you can use them in your own releases. The key and tempo are in the file names.</p>
+      <div class="st-all">
+        <div class="st-art"><img src="${B.cover}" alt="All nine sample packs cover" width="1024" height="1024" loading="lazy" decoding="async"></div>
+        <div>
+          <h3>${B.title}</h3>
+          <p>Every pack below in one order for ${usd(B.price)}. Bought one by one they come to ${usd(apart)}, so you keep ${usd(apart - B.price)}.</p>
+          ${buttons(ALL, B)}
+        </div>
+      </div>
+      <ul class="st-grid">${[...of('pack'), ...of('bundle').filter(id => id !== ALL)].map(pack).join('')}
       </ul>
+    </section>
+
+    <section aria-labelledby="st-free" class="st-free" id="free">
+      <div class="st-art"><img src="${ITEMS['free-sampler'].cover}" alt="Free sampler cover" width="1024" height="1024" loading="lazy" decoding="async"></div>
+      <div>
+        <h2 id="st-free">Try 17 samples free</h2>
+        <p>A taste of the packs: piano, violin, vocals, synths and bass. Tell Julie where to send it.</p>
+        <form id="stFree" novalidate>
+          <label for="stFreeMail">Your email</label>
+          <div class="st-free__row"><input id="stFreeMail" name="email" type="email" autocomplete="email" required><button class="st-btn st-btn--main">Send it to me</button></div>
+          <input class="st-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="st-check"><input type="checkbox" name="news"> Email me when Julie releases new music or packs too</label>
+          <p class="st-free__say" role="status"></p>
+        </form>
+      </div>
     </section>
 
     <section aria-labelledby="st-else">
@@ -88,25 +116,25 @@ const main = `<main class="region-main store" id="store">
     <section aria-labelledby="st-how">
       <h2 id="st-how">Good to know</h2>
       <dl class="st-facts">
-        <div><dt>What you get</dt><dd>A music file to keep, for your own listening. It plays on any phone or computer.</dd></div>
+        <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
         <div><dt>How it arrives</dt><dd>On the page right after you pay, and by email.</dd></div>
         <div><dt>If something goes wrong</dt><dd>Write to <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a> and Julie will put it right.</dd></div>
       </dl>
     </section>
   </main>
 
-  <div class="st-bag" id="stBag" data-bottom-bar role="region" aria-label="Your bag" hidden><p aria-live="polite"></p><button type="button" class="st-clear">Empty bag</button><button type="button" class="st-btn st-btn--main">Check out</button></div>
+  <div class="st-bag" id="stBag" data-bottom-bar role="region" aria-label="Your bag" hidden><p aria-live="polite"></p><button type="button" class="st-save" hidden></button><button type="button" class="st-clear">Empty bag</button><button type="button" class="st-btn st-btn--main">Check out</button></div>
   <dialog class="st-pay" id="stPay" aria-labelledby="st-pay-title">
     <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p></div>
     <div class="st-pay__form"><p class="st-status" role="status"></p><div id="stForm"></div></div>
     <button type="button" class="st-close" aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </dialog>
-  <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(ids.map(id => [id, { title: SONGS[id].title, price: SONGS[id].price, cover: SONGS[id].cover, itunes: between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&') }])))}</script>`;
+  <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(Object.keys(ITEMS).filter(forSale).map(id => { const s = ITEMS[id]; return [id, { title: s.title, price: s.price, cover: s.cover, has: s.has, other: s.type === 'song' ? ['Buy ' + s.title + ' on iTunes', between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&')] : ['See ' + s.title, '/sample-pack/' + id + '/'] }]; })))}</script>`;
 
-const title = 'Buy Music by Julie Schatz | The Official Store', desc = 'Buy Get Up, Wait For Me, Beyond Your Mind and Buzz in London straight from Julie Schatz. Download right away and keep the files. Sample packs too.';
+const title = 'Julie Schatz Store | Songs and Sample Packs', desc = 'Buy songs and royalty-free sample packs straight from Julie Schatz: live violin, piano, vocals, keys and bass. Hear them first, download right away.';
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'CollectionPage', '@id': SITE + '/store/#page', url: SITE + '/store/', name: 'Julie’s store', description: desc, publisher: { '@id': SITE + '/#business' }, about: { '@id': SITE + '/#julie' },
-    mainEntity: { '@type': 'ItemList', itemListElement: ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: SONGS[id].title + ' (digital download)', image: SITE + SONGS[id].cover, description: SONGS[id].title + ' by ' + SONGS[id].by + '. Music file to download and keep.', brand: { '@type': 'Brand', name: 'Julie Schatz' }, offers: { '@type': 'Offer', url: SITE + '/store/', price: (SONGS[id].price / 100).toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '/#business' } } } })) } },
+    mainEntity: { '@type': 'ItemList', itemListElement: Object.keys(ITEMS).filter(forSale).map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: ITEMS[id].title + ' (digital download)', image: SITE + ITEMS[id].cover, description: ITEMS[id].title + (ITEMS[id].type === 'song' ? ' by ' + ITEMS[id].by + '. Music file to download and keep.' : '. ' + ITEMS[id].by + ', royalty-free, by Julie Schatz.'), brand: { '@type': 'Brand', name: 'Julie Schatz' }, offers: { '@type': 'Offer', url: SITE + (ITEMS[id].type === 'song' ? '/store/' : '/sample-pack/' + id + '/'), price: (ITEMS[id].price / 100).toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '/#business' } } } })) } },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Store', item: SITE + '/store/' }] } ] };
 
 function page(o) {
@@ -141,11 +169,11 @@ write('store.html', page({ head: meta('index, follow, max-image-preview:large'),
 // The thank-you address holds the buyer's private order number, so this page loads no
 // analytics, ad or chat scripts that could pass the address on to anyone else.
 write('store-thank-you.html', page({
-  head: '<title>Your music | Julie Schatz</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n', js: 'store-thank-you.js',
+  head: '<title>Your downloads | Julie Schatz</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n', js: 'store-thank-you.js',
   main: `<main class="region-main store" id="thanks">
     <header class="st-head">
       <h1>Thank you</h1>
-      <p class="st-lede" id="tyLine" role="status">Getting your music ready.</p>
+      <p class="st-lede" id="tyLine" role="status">Getting your downloads ready.</p>
     </header>
     <ul class="ty-list" id="tyList"></ul>
     <p class="ty-note" id="tyNote" hidden>You also have an email with a link back to this page. It works for 30 days, so save your files.</p>

@@ -3,7 +3,7 @@
 
 'use strict';
 
-const { SONGS, isOpen, verifyWebhook, paidSongs, readBody, send } = require('../lib/store.js');
+const { ITEMS, isOpen, stripe, verifyWebhook, paidItems, email, readBody, send } = require('../lib/store.js');
 const { buildStoreEmail } = require('../lib/store-email.js');
 
 module.exports = async function handler(req, res) {
@@ -15,17 +15,15 @@ module.exports = async function handler(req, res) {
   try {
     const event = JSON.parse(raw.toString('utf8'));
     if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return send(res, 200, { ignored: event.type });
-    const s = event.data.object, ids = paidSongs(s), who = s.customer_details || {};
+    const s = event.data.object, ids = paidItems(s), who = s.customer_details || {};
     if (!ids || !who.email) return send(res, 200, { ignored: 'not a paid store order' });
-    const mail = buildStoreEmail({ name: who.name || '', order: s.id, total: s.amount_total, songs: ids.map(id => SONGS[id]) });
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      // Stripe may call twice for one payment. The key makes sure one email goes out.
-      headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': 'store-' + s.id.slice(0, 200) },
-      body: JSON.stringify({ from: process.env.RESEND_FROM, to: [who.email], reply_to: 'bookings@julieschatzmusic.com', subject: mail.subject, html: mail.html, text: mail.text }),
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!r.ok) throw new Error('Resend ' + r.status);
+    const mail = buildStoreEmail({ name: who.name || '', order: s.id, total: s.amount_total, items: ids.map(id => ITEMS[id]) });
+    // Stripe may call twice for one payment. The key makes sure one email goes out.
+    await email(who.email, mail, 'store-' + s.id);
+    const news = (s.custom_fields || []).find(f => f.key === 'news');
+    if (s.customer && news && news.dropdown && news.dropdown.value === 'yes') {
+      await stripe('POST', '/customers/' + s.customer, { metadata: { news: 'yes', from: 'store' } }).catch(e => console.error('store list:', e.message));
+    }
     return send(res, 200, { sent: true });
   } catch (e) {
     console.error('store webhook:', e.message);

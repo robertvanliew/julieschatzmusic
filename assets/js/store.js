@@ -11,6 +11,11 @@
   function track(name, extra) { if (typeof gtag === 'function') gtag('event', name, extra); }
   function items(ids) { return { currency: 'USD', value: sum(ids) / 100, items: ids.map(function (id) { return { item_id: id, item_name: songs[id].title, price: songs[id].price / 100 }; }) }; }
 
+  function post(body) {
+    return fetch('/api/store/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, code: r.status, j: j }; }); });
+  }
+
   // Previews, one at a time
   var audio = new Audio(), on = null; audio.preload = 'none';
   function still() { if (on) { on.classList.remove('is-on'); on.setAttribute('aria-label', 'Play a preview of ' + on.dataset.name); on = null; } }
@@ -26,26 +31,48 @@
 
   // Bag, remembered on this device
   try { bag = JSON.parse(localStorage.getItem('jsm-bag') || '[]').filter(function (id) { return Object.prototype.hasOwnProperty.call(songs, id); }); } catch (e) { bag = []; }
+  function holder(id) { return bag.filter(function (b) { return b !== id && (songs[b].has || []).indexOf(id) > -1; })[0]; }
+  function add(id) {
+    if (songs[id].has) bag = bag.filter(function (b) { return songs[id].has.indexOf(b) < 0; }); // the bundle has them already
+    if (bag.indexOf(id) < 0) bag.push(id);
+  }
+  // The bundle that would cost less than, or barely more than, the packs already chosen
+  function better() {
+    var best = null;
+    Object.keys(songs).forEach(function (b) {
+      if (!songs[b].has || bag.indexOf(b) > -1) return;
+      var mine = bag.filter(function (id) { return songs[b].has.indexOf(id) > -1; }), save = sum(mine) - songs[b].price;
+      if (mine.length > 1 && save > -1500 && (!best || save > best.save)) best = { id: b, save: save };
+    });
+    return best;
+  }
+  var offer = null;
   function paint() {
     try { localStorage.setItem('jsm-bag', JSON.stringify(bag)); } catch (e) {}
     document.querySelectorAll('[data-bag]').forEach(function (b) {
-      var is = bag.indexOf(b.dataset.bag) > -1;
-      b.setAttribute('aria-pressed', String(is)); b.textContent = is ? 'In your bag' : 'Add to bag';
+      var is = bag.indexOf(b.dataset.bag) > -1, inside = holder(b.dataset.bag);
+      b.disabled = !!inside;
+      b.setAttribute('aria-pressed', String(is)); b.textContent = inside ? 'In your bundle' : is ? 'In your bag' : 'Add to bag';
     });
+    offer = better();
+    var save = bagBar.querySelector('.st-save');
+    save.hidden = !offer;
+    if (offer) save.textContent = 'Get ' + songs[offer.id].title.replace('All', 'all').replace(' sample', '') + (offer.save > 0 ? ' for ' + usd(offer.save) + ' less' : offer.save === 0 ? ' for the same price' : ' for ' + usd(-offer.save) + ' more');
     bagBar.hidden = !bag.length;
     document.body.style.paddingBottom = bag.length ? bagBar.offsetHeight + 'px' : '';
     dispatchEvent(new Event('resize')); // the floating Back button moves above the bar
-    bagBar.querySelector('p').textContent = bag.length ? bag.length + (bag.length === 1 ? ' song, ' : ' songs, ') + usd(sum(bag)) : '';
+    bagBar.querySelector('p').textContent = bag.length ? bag.length + (bag.length === 1 ? ' item, ' : ' items, ') + usd(sum(bag)) : '';
   }
   document.querySelectorAll('[data-bag]').forEach(function (b) {
     b.addEventListener('click', function () {
       var id = b.dataset.bag, i = bag.indexOf(id);
-      if (i > -1) bag.splice(i, 1); else { bag.push(id); track('add_to_cart', items([id])); }
+      if (i > -1) bag.splice(i, 1); else { add(id); track('add_to_cart', items([id])); }
       paint();
     });
   });
+  bagBar.querySelector('.st-save').addEventListener('click', function () { if (offer) { track('bundle_upgrade', items([offer.id])); add(offer.id); paint(); } });
   bagBar.querySelector('.st-clear').addEventListener('click', function () { bag = []; paint(); });
-  bagBar.querySelector('.st-btn').addEventListener('click', function () { checkout(bag.slice()); });
+  bagBar.querySelector('.st-btn--main').addEventListener('click', function () { checkout(bag.slice()); });
   document.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { checkout([b.dataset.buy]); }); });
 
   function stripeJs() {
@@ -65,7 +92,7 @@
   function clean() { if (form) { form.destroy(); form = null; } box.textContent = ''; }
   function problem(text, ids) {
     status.textContent = text + ' ';
-    if (ids.length === 1) { var a = document.createElement('a'); a.href = songs[ids[0]].itunes; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buy ' + songs[ids[0]].title + ' on iTunes'; status.appendChild(a); }
+    if (ids.length === 1) { var a = document.createElement('a'), o = songs[ids[0]].other; a.href = o[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = o[0]; status.appendChild(a); }
   }
   function checkout(ids) {
     if (!ids.length) return;
@@ -81,8 +108,8 @@
     status.textContent = 'Opening secure checkout.';
     if (!pay.open) { back = document.activeElement; pay.show(); behind(true); pay.querySelector('.st-close').focus(); }
     track('begin_checkout', items(ids));
-    fetch('/api/store/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ songs: ids }) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, code: r.status, j: j }; }); })
+    post({ items: ids })
+     
       .then(function (r) {
         if (mine !== turn) return;
         if (r.code === 503) return problem('The store opens soon.', ids);
@@ -97,6 +124,19 @@
   pay.addEventListener('close', function () { turn++; clean(); behind(false); if (back) back.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pay.open) pay.close(); });
   pay.querySelector('.st-close').addEventListener('click', function () { pay.close(); });
+
+  // The free pack, sent by email
+  var free = document.getElementById('stFree'), say = free.querySelector('.st-free__say'), busy = false;
+  free.addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var mail = free.elements.email;
+    if (!mail.value.trim() || !mail.checkValidity()) { say.textContent = 'Please check your email address.'; mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
+    mail.removeAttribute('aria-invalid'); busy = true; say.textContent = 'Sending.';
+    post({ free: mail.value.trim(), news: free.elements.news.checked, website: free.elements.website.value }).then(function (r) {
+      if (r.ok) { say.textContent = 'Sent. Look for an email from Julie in the next few minutes, and check your spam folder too.'; track('free_sampler', {}); free.classList.add('is-sent'); return; }
+      say.textContent = r.code === 503 ? 'The store opens soon.' : r.j.error || 'That did not work. Please try again.';
+    }).catch(function () { say.textContent = 'That did not work. Check your connection and try again.'; }).then(function () { busy = false; });
+  });
 
   paint();
   // A "Buy now" button elsewhere on the site links here with ?buy=get-up
