@@ -1,5 +1,5 @@
 /* Holiday greeting: real 3D paper and foil confetti falls once per visitor around a
-   small "Happy holidays" card. Some pieces come to rest on the card and along the
+   slim "Happy holidays" line that stays clear of the hero. Some pieces come to rest on the card and along the
    bottom of the screen, and drop away when the visitor scrolls. Nothing blocks
    the page. Visitors who ask for less motion get the card without the confetti.
 
@@ -321,19 +321,20 @@
     var css = document.createElement('style');
     css.textContent =
       '.hc-fall { position:fixed; inset:0; width:100%; height:100%; z-index:9995; pointer-events:none; }' +
-      '.hc-card { position:fixed; z-index:9994; top:104px; left:50%; box-sizing:border-box; width:min(430px, calc(100% - 40px)); padding:26px 28px 18px; text-align:center; background:#1d0f33; border:1px solid rgba(212,184,114,0.55); border-radius:4px; box-shadow:0 24px 60px rgba(0,0,0,0.5); color:#f4efe6; opacity:0; transform:translate(-50%,-28px); transition:opacity 420ms ease, transform 620ms cubic-bezier(.2,.9,.25,1); }' +
-      '.hc-card.is-in { opacity:1; transform:translate(-50%,0); }' +
-      '.hc-card p { margin:0; }' +
-      '.hc-card .hc-big { font:400 40px/1.15 "Playfair Display", Georgia, serif; color:#fff; }' +
-      '.hc-card .hc-small { margin-top:8px; text-wrap:balance; font:400 17px/1.5 Inter, system-ui, sans-serif; color:#e6dff0; }' +
+      // One slim line, clear of the headline and the buttons: bottom left on computers, beside the menu button on phones.
+      '.hc-card { position:fixed; z-index:9994; left:24px; bottom:24px; box-sizing:border-box; display:flex; align-items:center; max-width:calc(100% - 48px); min-height:52px; padding:0 4px 0 20px; background:#1d0f33; border:1px solid rgba(212,184,114,0.55); border-radius:4px; box-shadow:0 12px 32px rgba(0,0,0,0.45); color:#f4efe6; white-space:nowrap; opacity:0; transform:translateY(20px); transition:opacity 420ms ease, transform 620ms cubic-bezier(.2,.9,.25,1); }' +
+      '.hc-card.is-in { opacity:1; transform:none; }' +
+      '.hc-card p { margin:0; font:400 20px/1.2 "Playfair Display", Georgia, serif; color:#fff; }' +
       '.hc-card button { min-height:44px; border:0; background:none; font:500 16px/1 Inter, system-ui, sans-serif; color:#f4efe6; cursor:pointer; }' +
-      '.hc-card .hc-more { margin-top:8px; padding:0 12px; text-decoration:underline; text-decoration-color:#d4b872; text-underline-offset:5px; }' +
+      '.hc-card .hc-more { margin-left:12px; padding:0 8px; text-decoration:underline; text-decoration-color:#d4b872; text-underline-offset:5px; }' +
       '.hc-card .hc-more:hover { color:#ee8fd6; }' +
-      '.hc-card .hc-close { position:absolute; top:4px; right:4px; width:44px; padding:0; }' +
-      '.hc-card .hc-close svg { display:block; margin:auto; width:16px; height:16px; stroke:currentColor; stroke-width:1.75; }' +
+      '.hc-card .hc-close { flex:none; width:44px; padding:0; }' +
+      '.hc-card .hc-close svg { display:block; margin:auto; width:14px; height:14px; stroke:currentColor; stroke-width:1.75; }' +
       '.hc-card button:focus-visible { outline:2px solid #d4b872; outline-offset:-2px; }' +
-      '@media (max-width:600px) { .hc-card { top:76px; padding:22px 20px 12px; } .hc-card .hc-big { font-size:33px; } .hc-card .hc-small { font-size:16px; } }' +
-      '@media (prefers-reduced-motion:reduce) { .hc-card { transition:opacity 200ms ease; transform:translate(-50%,0); } }' +
+      '@media (max-width:900px) { .hc-card { top:14px; bottom:auto; left:14px; max-width:calc(100% - 84px); min-height:44px; padding-left:14px; transform:translateY(-20px); } }' +
+      '@media (max-width:600px) { .hc-card p { font-size:17px; } .hc-card .hc-from { display:none; } .hc-card .hc-more { margin-left:4px; font-size:15px; } }' +
+      '@media (max-width:359px) { .hc-card .hc-more { display:none; } }' +
+      '@media (prefers-reduced-motion:reduce) { .hc-card { transition:opacity 200ms ease; transform:none; } }' +
       '@media print { .hc-card, .hc-fall { display:none; } }';
     document.head.appendChild(css);
 
@@ -343,7 +344,7 @@
     document.body.appendChild(card);
     var me = card;
     requestAnimationFrame(function () {
-      me.firstChild.innerHTML = '<p class="hc-big">Happy holidays</p><p class="hc-small">and a happy New Year, from Julie Schatz</p>';
+      me.firstChild.innerHTML = '<p>Happy holidays<span class="hc-from"> from Julie Schatz</span></p>';
       requestAnimationFrame(function () { me.classList.add('is-in'); setTimeout(function () { if (show) show.measure(); }, 640); });
     });
     var more = card.querySelector('.hc-more');
