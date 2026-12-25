@@ -1,4 +1,4 @@
-/* Holiday greeting: real 3D paper and foil confetti falls once per visit around a
+/* Holiday greeting: real 3D paper and foil confetti falls once per visitor around a
    small "Happy holidays" card. Some pieces come to rest on the card and along the
    bottom of the screen, and drop away when the visitor scrolls. Nothing blocks
    the page. Visitors who ask for less motion get the card without the confetti.
@@ -11,9 +11,12 @@
   var END = new Date(2027, 0, 11), again = /[?&]holiday\b/.test(location.search);
   if (window.__jsmHoliday || new Date() >= END) return;
   window.__jsmHoliday = true;
-  try {
-    if (!again && sessionStorage.getItem('jsm-holiday')) return;
-  } catch (e) {}
+  // Remembered on the device, so a new tab or a later visit does not bring it back.
+  function seenBefore() {
+    try { if (localStorage.getItem('jsm-holiday')) return true; } catch (e) {}
+    try { return !!sessionStorage.getItem('jsm-holiday'); } catch (e) { return false; }
+  }
+  if (!again && seenBefore()) return;
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // [front colour, back colour, foil 1 or paper 0]
@@ -312,6 +315,8 @@
   function stay(ms) { clearTimeout(leaveTimer); leaveTimer = setTimeout(leave, ms); }
 
   function start() {
+    if (!again && seenBefore()) return; // another tab showed it while this one waited
+    try { localStorage.setItem('jsm-holiday', '1'); } catch (e) {}
     try { sessionStorage.setItem('jsm-holiday', '1'); } catch (e) {}
     var css = document.createElement('style');
     css.textContent =
@@ -344,7 +349,7 @@
     var more = card.querySelector('.hc-more');
     if (more) more.addEventListener('click', function () { drop(); stay(10000); });
     card.querySelector('.hc-close').addEventListener('click', leave);
-    card.addEventListener('pointerenter', function () { clearTimeout(leaveTimer); });
+    card.addEventListener('pointerenter', function () { stay(10000); }); // a resting mouse must not hold it open
     card.addEventListener('pointerleave', function () { if (card) stay(4000); });
     card.addEventListener('focusin', function () { clearTimeout(leaveTimer); });
     card.addEventListener('focusout', function () { if (card) stay(4000); });

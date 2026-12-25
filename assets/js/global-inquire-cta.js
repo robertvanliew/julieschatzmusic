@@ -58,7 +58,7 @@
     document.head.appendChild(shareScript);
   }
 
-  // Holiday confetti and greeting, once per visit, through January 10, 2027
+  // Holiday confetti and greeting, once per visitor, through January 10, 2027
   // (assets/js/holiday-confetti.js). Safe to delete after that.
   if (new Date() < new Date(2027, 0, 11) && !document.querySelector('script[src*="holiday-confetti.js"]')) {
     var holidayScript = document.createElement('script');
