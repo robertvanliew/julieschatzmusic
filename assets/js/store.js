@@ -51,7 +51,7 @@
   function stripeJs() {
     if (window.Stripe) return Promise.resolve();
     return new Promise(function (ok, no) {
-      var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = function () { s.remove(); no(new Error('stripe')); };
+      var s = document.createElement('script'); s.src = 'https://js.stripe.com/endive/stripe.js'; s.onload = ok; s.onerror = function () { s.remove(); no(new Error('stripe')); };
       document.head.appendChild(s);
     });
   }
@@ -87,7 +87,7 @@
         if (mine !== turn) return;
         if (r.code === 503) return problem('The store opens soon.', ids);
         if (!r.ok) return problem(r.j.error || 'Checkout did not open. Please try again.', ids);
-        return stripeJs().then(function () { return window.Stripe(r.j.key).initEmbeddedCheckout({ clientSecret: r.j.clientSecret }); }).then(function (f) {
+        return stripeJs().then(function () { return window.Stripe(r.j.key).createEmbeddedCheckoutPage({ fetchClientSecret: function () { return Promise.resolve(r.j.clientSecret); } }); }).then(function (f) {
           if (mine !== turn) { f.destroy(); return; }
           form = f; status.textContent = ''; f.mount('#stForm');
         });

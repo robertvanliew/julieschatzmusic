@@ -54,7 +54,7 @@ module.exports = async function handler(req, res) {
 
     const session = await stripe('POST', '/checkout/sessions', {
       mode: 'payment',
-      ui_mode: 'embedded',
+      ui_mode: 'embedded_page',
       return_url: site + '/store/thank-you/?order={CHECKOUT_SESSION_ID}',
       line_items: ids.map(id => ({
         quantity: 1,
