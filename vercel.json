@@ -39,6 +39,8 @@
     { "source": "/the-met-nyc/", "destination": "/the-met-nyc.html" },
     { "source": "/photo-licensing/", "destination": "/photo-licensing.html" },
     { "source": "/get-up/", "destination": "/get-up.html" },
+    { "source": "/store/", "destination": "/store.html" },
+    { "source": "/store/thank-you/", "destination": "/store-thank-you.html" },
     { "source": "/webster-hall-nyc/", "destination": "/webster-hall-nyc.html" },
     { "source": "/sony-hall-nyc/", "destination": "/sony-hall-nyc.html" },
     { "source": "/moxy-hotel-nyc/", "destination": "/moxy-hotel-nyc.html" },
