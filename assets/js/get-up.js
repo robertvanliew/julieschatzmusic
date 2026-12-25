@@ -53,6 +53,12 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-gu-card]'));
     if (!cards.length) return;
     cards.forEach(motion);
+    cards.forEach(function (card) {
+      var buy = card.querySelector('[data-buy]');
+      if (buy) buy.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'buy_click', { song: buy.getAttribute('aria-label'), page: location.pathname });
+      });
+    });
     if (tick(cards)) {
       var id = setInterval(function () { if (!tick(cards)) clearInterval(id); }, 30000);
     }
