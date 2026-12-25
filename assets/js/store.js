@@ -8,7 +8,7 @@
   var bag = [], form = null, turn = 0;
   function usd(c) { return '$' + (c % 100 ? (c / 100).toFixed(2) : c / 100); }
   function sum(ids) { return ids.reduce(function (n, id) { return n + songs[id].price; }, 0); }
-  function track(name, extra) { if (typeof gtag === 'function') gtag('event', name, extra); }
+  function report(name, extra) { if (typeof gtag === 'function') gtag('event', name, extra); }
   function items(ids) { return { currency: 'USD', value: sum(ids) / 100, items: ids.map(function (id) { return { item_id: id, item_name: songs[id].title, price: songs[id].price / 100 }; }) }; }
 
   function post(body) {
@@ -16,17 +16,64 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, code: r.status, j: j }; }); });
   }
 
-  // Previews, one at a time
-  var audio = new Audio(), on = null; audio.preload = 'none';
-  function still() { if (on) { on.classList.remove('is-on'); on.setAttribute('aria-label', 'Play a preview of ' + on.dataset.name); on = null; } }
+  // Previews, one at a time. The scrub bar is the preview's real sound, like the video players
+  // (scripts/build-store-waves.js). Pack previews also name the sample being played.
+  var waves = JSON.parse(document.getElementById('stWaves').textContent), audio = new Audio(), on = null; audio.preload = 'none';
+  function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function bars(list) {
+    return '<svg viewBox="0 0 ' + list.length * 4 + ' 100" preserveAspectRatio="none" aria-hidden="true">' + list.map(function (h, i) {
+      return '<rect x="' + (i * 4 + 0.75) + '" y="' + (100 - h) / 2 + '" width="2.5" height="' + h + '"/>';
+    }).join('') + '</svg>';
+  }
+  function meta(b) { var n = b.parentNode; while (n && !n.querySelector('.st-meta')) n = n.parentNode; return n.querySelector('.st-meta'); }
+  function label(b, playing) { b.classList.toggle('is-on', playing); b.setAttribute('aria-label', (playing ? 'Pause the' : 'Play a') + ' preview of ' + b.dataset.name); }
+  function still() { // back to the plain cover
+    if (!on) return;
+    label(on.b, false); on.bar.remove(); on.b.parentNode.classList.remove('is-live'); if (on.meta) on.meta.textContent = on.was; on = null;
+  }
+  function progress() {
+    if (!on) return;
+    var d = audio.duration || on.f.d, t = Math.min(audio.currentTime || 0, d);
+    on.done.style.clipPath = 'inset(0 ' + (100 - t / d * 100) + '% 0 0)';
+    on.time.textContent = clock(t) + ' / ' + clock(d);
+    on.track.setAttribute('aria-valuenow', Math.round(t)); on.track.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(d));
+    if (on.f.heard) { var now = on.f.heard[Math.min(on.f.heard.length - 1, Math.floor(t / d * on.f.heard.length))]; if (on.meta.textContent !== now) on.meta.textContent = now; }
+  }
+  function tick() { progress(); if (on && !audio.paused) requestAnimationFrame(tick); }
+  function seek(t) { audio.currentTime = Math.max(0, Math.min(t, (audio.duration || on.f.d) - 0.05)); progress(); }
+  function open(b) {
+    still();
+    var f = waves[b.dataset.song], bar = document.createElement('div'), drag = false;
+    bar.className = 'st-wavebar';
+    bar.innerHTML = '<div class="st-track" role="slider" tabindex="0" aria-valuemin="0"><span class="st-wave">' + bars(f.w) + '</span><span class="st-wave st-wave--done">' + bars(f.w) + '</span></div><span class="st-time"></span>';
+    b.parentNode.appendChild(bar); b.parentNode.classList.add('is-live');
+    var track = bar.firstChild, m = f.heard ? meta(b) : null;
+    on = { b: b, f: f, bar: bar, track: track, done: track.lastChild, time: bar.lastChild, meta: m, was: m && m.textContent };
+    track.setAttribute('aria-label', 'Position in the preview of ' + b.dataset.name); track.setAttribute('aria-valuemax', Math.round(f.d));
+    function to(x) { var r = track.getBoundingClientRect(); seek((x - r.left) / r.width * (audio.duration || f.d)); }
+    track.addEventListener('pointerdown', function (e) { drag = true; try { track.setPointerCapture(e.pointerId); } catch (x) {} to(e.clientX); });
+    track.addEventListener('pointermove', function (e) { if (drag) to(e.clientX); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { track.addEventListener(n, function () { drag = false; }); });
+    track.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 2, ArrowUp: 2, ArrowLeft: -2, ArrowDown: -2 }[e.key];
+      if (step) { e.preventDefault(); seek(audio.currentTime + step); }
+      else if (e.key === 'Home') { e.preventDefault(); seek(0); }
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); b.click(); }
+    });
+    audio.src = b.dataset.preview; progress();
+    report('preview_play', { item_name: b.dataset.name });
+  }
   document.querySelectorAll('.st-play').forEach(function (b) {
     b.addEventListener('click', function () {
-      if (on === b) { audio.pause(); still(); return; }
-      still(); on = b; b.classList.add('is-on'); b.setAttribute('aria-label', 'Pause the preview of ' + b.dataset.name);
-      audio.src = b.dataset.preview;
-      audio.play().catch(function (e) { if (e.name !== 'AbortError' && on === b) still(); });
+      if (on && on.b === b && !audio.paused) { audio.pause(); return; }
+      if (!on || on.b !== b) open(b);
+      label(b, true);
+      audio.play().catch(function (e) { if (e.name !== 'AbortError' && on && on.b === b) still(); });
     });
   });
+  audio.addEventListener('play', tick);
+  audio.addEventListener('pause', function () { if (on) label(on.b, false); });
+  audio.addEventListener('seeked', progress);
   audio.addEventListener('ended', still);
 
   // Bag, remembered on this device
@@ -66,11 +113,11 @@
   document.querySelectorAll('[data-bag]').forEach(function (b) {
     b.addEventListener('click', function () {
       var id = b.dataset.bag, i = bag.indexOf(id);
-      if (i > -1) bag.splice(i, 1); else { add(id); track('add_to_cart', items([id])); }
+      if (i > -1) bag.splice(i, 1); else { add(id); report('add_to_cart', items([id])); }
       paint();
     });
   });
-  bagBar.querySelector('.st-save').addEventListener('click', function () { if (offer) { track('bundle_upgrade', items([offer.id])); add(offer.id); paint(); } });
+  bagBar.querySelector('.st-save').addEventListener('click', function () { if (offer) { report('bundle_upgrade', items([offer.id])); add(offer.id); paint(); } });
   bagBar.querySelector('.st-clear').addEventListener('click', function () { bag = []; paint(); });
   bagBar.querySelector('.st-btn--main').addEventListener('click', function () { checkout(bag.slice()); });
   document.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { checkout([b.dataset.buy]); }); });
@@ -107,7 +154,7 @@
     pay.querySelector('.st-total').innerHTML = '<span>Total</span><span>' + usd(sum(ids)) + '</span>';
     status.textContent = 'Opening secure checkout.';
     if (!pay.open) { back = document.activeElement; pay.show(); behind(true); pay.querySelector('.st-close').focus(); }
-    track('begin_checkout', items(ids));
+    report('begin_checkout', items(ids));
     post({ items: ids })
      
       .then(function (r) {
@@ -133,7 +180,7 @@
     if (!mail.value.trim() || !mail.checkValidity()) { say.textContent = 'Please check your email address.'; mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
     mail.removeAttribute('aria-invalid'); busy = true; say.textContent = 'Sending.';
     post({ free: mail.value.trim(), news: free.elements.news.checked, website: free.elements.website.value }).then(function (r) {
-      if (r.ok) { say.textContent = 'Sent. Look for an email from Julie in the next few minutes, and check your spam folder too.'; track('free_sampler', {}); free.classList.add('is-sent'); return; }
+      if (r.ok) { say.textContent = 'Sent. Look for an email from Julie in the next few minutes, and check your spam folder too.'; report('free_sampler', {}); free.classList.add('is-sent'); return; }
       say.textContent = r.code === 503 ? 'The store opens soon.' : r.j.error || 'That did not work. Please try again.';
     }).catch(function () { say.textContent = 'That did not work. Check your connection and try again.'; }).then(function () { busy = false; });
   });

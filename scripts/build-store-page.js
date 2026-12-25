@@ -22,7 +22,18 @@ const buttons = (id, s) => `<div class="st-actions">
             <button type="button" class="st-btn st-btn--main" data-buy="${id}">Buy now, ${usd(s.price)}</button>
             <button type="button" class="st-btn" data-bag="${id}" aria-pressed="false">Add to bag</button>
           </div>`;
-const play = (id, s, t) => `<button type="button" class="st-play" data-preview="${t.preview}" data-name="${esc(s.title)}" aria-label="Play a preview of ${esc(s.title)}">${PLAY}</button>`;
+// The samples in each pack preview, six seconds each, in order. Names come from Julie's file names.
+const HEARD = {
+  'live-violin-layered-strings': ['Dark Epic Violin, 143 BPM, E♭ minor', 'Legato String Layers, 136 BPM, B♭ major', 'Lush Epic Strings, 90 BPM, D minor', 'String Section, 86 BPM, A minor', 'String Section, 92 BPM, F minor'],
+  'live-yamaha-piano': ['Bright Top Piano Melody, 74 BPM, B minor', 'Jazzy Thoughtful Piano Chords, 124 BPM, E minor', 'Live Mellow Piano Flutters, 100 BPM, C minor', 'Piano Flutters, 146 BPM, B minor', 'Sweet Rhythmic Piano, 120 BPM, A minor'],
+  'pop-rnb-vocal-hooks': ['Waiting, 104 BPM, C minor', 'I Know, 120 BPM, E♭ minor', 'Lost, 126 BPM, A minor', 'If Love Is Blind, 136 BPM, G minor', 'Need U to Know, 85 BPM, D♭'],
+  'pad-synth-lead-melodies': ['Ambient Guitar Pad, 110 BPM, A minor', 'Dramatic Piano Chords, 82 BPM, C♯ minor', 'Jazz Piano Chords, 76 BPM, A♭ major', 'Pop RnB Soft Keys, 126 BPM, A minor', 'Soft Hopeful Keys Pad, 90 BPM, D minor'],
+  'layered-melodies-resampling': ['Layered Ambient Guitar, 110 BPM, A minor', 'Lush Strings, Keys and Guitar, 86 BPM, G minor', 'Piano and Violin Live Layers, 136 BPM, B♭ major', 'Piano, Vox, Strings and Guitar, 86 BPM, D minor', 'Soulful Layered Vox and Violin, 89 BPM, C minor'],
+  'keys-organ-samples': ['Airy Delayed Piano, 96 BPM, E♭ major', 'Celestial Keys, 90 BPM, B♭ minor', 'Funk Jazz Keys, 86 BPM, B minor', 'Pumping E-Piano, 118 BPM, C minor', 'Soulful Organ, 82 BPM, B♭ minor'],
+  'bass-808-lines': ['Dance Party Bass, 122 BPM, E♭ minor', 'Energetic 808, 126 BPM, B♭ minor', 'Funky Dark Bass, 92 BPM, F♯ minor', 'Jazzy Soul Bass, 84 BPM, E♭ minor', 'Punchy Soul Bass, 92 BPM, D minor'],
+};
+const WAVES = JSON.parse(read('scripts/store-waves.json'));
+const play = (id, s, t) => `<button type="button" class="st-play" data-song="${id}" data-preview="${t.preview}" data-name="${esc(s.title)}" aria-label="Play a preview of ${esc(s.title)}">${PLAY}</button>`;
 
 const of = type => Object.keys(ITEMS).filter(id => ITEMS[id].type === type);
 const ids = of('song'), lead = ids[0], L = ITEMS[lead], LT = track(ABOUT[lead].apple);
@@ -129,6 +140,7 @@ const main = `<main class="region-main store" id="store">
     <div class="st-pay__form"><p class="st-status" role="status"></p><div id="stForm"></div></div>
     <button type="button" class="st-close" aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </dialog>
+  <script type="application/json" id="stWaves">${JSON.stringify(Object.fromEntries(Object.keys(WAVES).map(id => [id, { ...WAVES[id], heard: HEARD[id] }])))}</script>
   <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(Object.keys(ITEMS).filter(forSale).map(id => { const s = ITEMS[id]; return [id, { title: s.title, price: s.price, cover: s.cover, has: s.has, other: s.type === 'song' ? ['Buy ' + s.title + ' on iTunes', between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&')] : ['See ' + s.title, '/sample-pack/' + id + '/'] }]; })))}</script>`;
 
 const title = 'Julie Schatz Store | Songs and Sample Packs', desc = 'Buy songs and royalty-free sample packs straight from Julie Schatz: live violin, piano, vocals, keys and bass. Hear them first, download right away.';
