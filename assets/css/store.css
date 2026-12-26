@@ -212,3 +212,17 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
   .st-give__note { margin-top:10px; }
 }
 @media (min-width:601px) and (max-width:900px) { .st-pay .st-cover { width:420px; } }
+
+.st-info { margin-top:10px; font-family:var(--st-sans); color:#fff; }
+.st-info summary { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:16px; font-weight:500; cursor:pointer; list-style:none; }
+.st-info summary::-webkit-details-marker { display:none; }
+.st-info summary::after { content:''; width:8px; height:8px; margin-top:-4px; border:solid var(--st-gold); border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform 200ms ease; }
+.st-info[open] summary::after { margin-top:4px; transform:rotate(225deg); }
+.st-info summary:hover { color:var(--st-gold); }
+.st-info summary:focus-visible { outline:2px solid var(--st-gold); outline-offset:3px; }
+.st-info dl { margin:4px 0 0; border-bottom:1px solid var(--st-line); }
+.st-info dl div { display:grid; grid-template-columns:96px minmax(0,1fr); gap:16px; padding:10px 0; border-top:1px solid var(--st-line); font-size:16px; line-height:1.5; }
+.st-info dt { color:var(--st-quiet); }
+.st-info dd { margin:0; }
+.st-info + .st-link { margin-top:4px; }
+@media (prefers-reduced-motion:reduce) { .st-info summary::after { transition:none; } }

@@ -11,15 +11,20 @@ const usd = c => '$' + (c % 100 ? (c / 100).toFixed(2) : c / 100);
 const between = (t, a, b) => { const i = t.indexOf(a), j = t.indexOf(b, i + a.length); if (i < 0 || j < 0) throw Error('missing ' + a); return t.slice(i + a.length, j); };
 
 const ABOUT = {
-  'get-up': { apple: '6836767202', line: 'The new single. Julie and DJ DX wrote it together and share the vocal, singing soul over a deep house groove.', tag: 'Soul house, 2026', alt: 'Get Up cover art: a blue painted New York skyline under a burst of orange and gold' },
-  'wait-for-me': { apple: '1800388925', tag: 'Single, 2025', alt: 'Wait For Me cover art: a figure walking a sunlit path through dark woods' },
-  'beyond-your-mind': { apple: '1793706674', tag: 'UK garage, 2025', alt: 'Beyond Your Mind cover art: a trumpet lying on a wet concrete floor' },
-  'buzz-in-london': { apple: '1784185762', tag: 'Single, 2024', alt: 'Buzz in London cover art: a red Underground train rushing into a tiled station' },
+  'get-up': { apple: '6836767202', out: '2026-12-18', style: 'Soul house', key: 'A♭ major / F minor', wrote: 'Julie Schatz and DJ DX', line: 'The new single. Julie and DJ DX wrote it together and share the vocal, singing soul over a deep house groove.', tag: 'Soul house, 2026', alt: 'Get Up cover art: a blue painted New York skyline under a burst of orange and gold' },
+  'wait-for-me': { apple: '1800388925', out: '2025-03-14', tag: 'Single, 2025', alt: 'Wait For Me cover art: a figure walking a sunlit path through dark woods' },
+  'beyond-your-mind': { apple: '1793706674', out: '2025-02-07', style: 'UK garage', tag: 'UK garage, 2025', alt: 'Beyond Your Mind cover art: a trumpet lying on a wet concrete floor' },
+  'buzz-in-london': { apple: '1784185762', out: '2024-12-20', style: 'House', tag: 'Single, 2024', alt: 'Buzz in London cover art: a red Underground train rushing into a tiled station' },
   // Only sold here. The preview is ours: assets/beats/previews/<id>.mp3
   'every-time': { length: '3:19', tag: 'Julie Schatz', alt: 'Every Time cover art: the song’s sound drawn as fine lines on deep violet' },
   'every-time-you-call-my-name': { length: '2:16', tag: 'Julie Schatz', alt: 'Every Time You Call My Name cover art: the song’s sound drawn as fine lines on dark red' },
   'just-wanna-love-you': { length: '3:27', tag: 'Julie Schatz', alt: 'Just Wanna Love You cover art: the song’s sound drawn as fine lines on deep teal' },
 };
+// Release dates and lengths are the ones on Apple Music. Only add a fact here once it is confirmed.
+const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const details = (id, t) => { const s = ITEMS[id], a = ABOUT[id], rows = [['Artists', s.by], ['Written by', a.wrote], ['Released', a.out && day(a.out)], ['Style', a.style], ['Key', a.key], ['Length', t.length], ['Sold', a.apple ? '' : 'Only in this store'], ['Use', 'For your own listening']].filter(r => r[1]);
+  if (!s.by.includes(',')) rows[0][0] = 'Artist';
+  return `<details class="st-info"><summary aria-label="Details for ${esc(s.title)}">Song details</summary><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></details>`; };
 const track = id => { const own = Object.keys(ABOUT).find(k => k === id); if (own) return { preview: '/assets/beats/previews/' + own + '.mp3', length: ABOUT[own].length }; const t = between(home, 'data-apple-id="' + id + '"', '</li>'); return { preview: between(t, 'data-preview="', '"'), length: between(t, 'data-length="', '"') }; };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-i-play" d="M8 5v14l11-7z"/><path class="st-i-pause" d="M7 5h3.500v14H7zm6.500 0H17v14h-3.500z"/></svg>'.split('.500').join('.5');
 const buttons = (id, s) => `<div class="st-actions">
@@ -47,6 +52,7 @@ const card = id => { const s = ITEMS[id], a = ABOUT[id], t = track(a.apple || id
           <h3>${esc(s.title)}</h3>
           <p class="st-meta">${a.tag}, ${t.length}</p>
           ${buttons(id, s)}
+          ${details(id, t)}
         </li>`; };
 const ELSE = [
   ['Sexy And You Know It', 'sexy-and-you-know-it', '1790408268?i=1790408379', 'sexy-and-you-know-it-block-crown-mike-ferullo-remix'],
@@ -81,6 +87,7 @@ const main = `<main class="region-main store" id="store">
         <p class="st-meta">${ABOUT[lead].tag}, ${LT.length}</p>
         <p>${ABOUT[lead].line}</p>
         ${buttons(lead, L)}
+        ${details(lead, LT)}
         <a class="st-link" href="/get-up/">About the song</a>
       </div>
     </section>
@@ -131,7 +138,7 @@ const main = `<main class="region-main store" id="store">
     <section aria-labelledby="st-how">
       <h2 id="st-how">Good to know</h2>
       <dl class="st-facts">
-        <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
+        <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Please do not upload, resell or release them. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
         <div><dt>Giving more</dt><dd>The listed price is always enough. If you would like to give more, you can choose the amount before you pay.</dd></div>
         <div><dt>How it arrives</dt><dd>On the page right after you pay, and by email.</dd></div>
         <div><dt>If something goes wrong</dt><dd>Write to <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a> and Julie will put it right.</dd></div>
@@ -161,6 +168,7 @@ const title = 'Julie Schatz Store | Songs and Sample Packs', desc = 'Buy songs a
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'CollectionPage', '@id': SITE + '/store/#page', url: SITE + '/store/', name: 'Julie’s store', description: desc, publisher: { '@id': SITE + '/#business' }, about: { '@id': SITE + '/#julie' },
     mainEntity: { '@type': 'ItemList', itemListElement: Object.keys(ITEMS).filter(forSale).map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: ITEMS[id].title + ' (digital download)', image: SITE + ITEMS[id].cover, description: ITEMS[id].title + (ITEMS[id].type === 'song' ? ' by ' + ITEMS[id].by + '. Music file to download and keep.' : '. ' + ITEMS[id].by + ', royalty-free, by Julie Schatz.'), brand: { '@type': 'Brand', name: 'Julie Schatz' }, offers: { '@type': 'Offer', url: SITE + (ITEMS[id].type === 'song' ? '/store/' : '/sample-pack/' + id + '/'), price: (ITEMS[id].price / 100).toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '/#business' } } } })) } },
+  ...ids.map(id => { const s = ITEMS[id], a = ABOUT[id], [m, c] = track(a.apple || id).length.split(':').map(Number); return { '@type': 'MusicRecording', '@id': SITE + '/store/#' + id, name: s.title, byArtist: s.by.split(', ').map(n => n === 'Julie Schatz' ? { '@type': 'Person', '@id': SITE + '/#julie', name: n } : { '@type': n === 'Soul Shades' ? 'MusicGroup' : 'Person', name: n }), duration: 'PT' + m + 'M' + c + 'S', ...(a.out ? { datePublished: a.out } : {}), ...(a.style ? { genre: a.style } : {}), image: SITE + s.cover }; }),
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Store', item: SITE + '/store/' }] } ] };
 
 function page(o) {
