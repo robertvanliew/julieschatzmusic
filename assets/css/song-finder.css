@@ -475,3 +475,12 @@ main.region-main.mp.sf .print-playlist-col h3 { margin:0 0 8px; font-family:var(
   main.region-main.mp.sf .card h3 { font-size:21px; }
 }
 @media (prefers-reduced-motion:reduce) { .sf *, .sf *::before { transition:none !important; } }
+
+/* Optional questions in the inquiry form, closed until someone wants them */
+.inquiry-modal__more { border-top:1px solid var(--mp-rule); border-bottom:1px solid var(--mp-rule); }
+.inquiry-modal__more summary { display:flex; align-items:center; justify-content:space-between; min-height:52px; font-family:var(--mp-sans); font-size:16px; font-weight:500; color:var(--mp-white); cursor:pointer; list-style:none; }
+.inquiry-modal__more summary::-webkit-details-marker { display:none; }
+.inquiry-modal__more summary::after { content:''; flex:none; width:8px; height:8px; margin:0 6px 4px 12px; border:solid var(--mp-gold); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+.inquiry-modal__more[open] summary::after { margin-bottom:-4px; transform:rotate(225deg); }
+.inquiry-modal__more summary:focus-visible { outline:2px solid var(--mp-gold); outline-offset:3px; }
+.inquiry-modal__more-in { display:grid; gap:20px; padding:12px 0 24px; }
