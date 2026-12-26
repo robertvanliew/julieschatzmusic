@@ -1024,6 +1024,14 @@ footer.repertoire-footer a:hover { color: #fff; }
 }
 
 /* ─── Inquiry form modal ─── */
+/* Optional questions, closed until someone wants them */
+.more-details { margin: 0; border-top: 1px solid rgba(244,239,230,0.18); border-bottom: 1px solid rgba(244,239,230,0.18); }
+.more-details summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #fff; cursor: pointer; list-style: none; }
+.more-details summary::-webkit-details-marker { display: none; }
+.more-details summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 6px 4px 12px; border: solid #d4b872; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.more-details[open] summary::after { margin-bottom: -4px; transform: rotate(225deg); }
+.more-details summary:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+.more-details__in { display: flex; flex-direction: column; gap: 16px; padding: 4px 0 20px; }
 .inquiry-form { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px; }
 .field-group { display: flex; flex-direction: column; gap: 6px; }
 .field-group.is-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -1540,47 +1548,9 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
             <input type="email" id="inq-email" name="email" autocomplete="email" placeholder="you@email.com" required>
           </div>
         </div>
-        <div class="field-group is-row">
-          <div class="field-group">
-            <label class="field-label" for="inq-date">Event Date</label>
-            <input type="date" id="inq-date" name="event_date" required>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-phone">Phone</label>
-            <input type="tel" id="inq-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9\s\-().]{10,}" placeholder="+1 555 123 4567" required>
-          </div>
-        </div>
-        <div class="field-group is-row">
-          <div class="field-group">
-            <label class="field-label" for="inq-start_time">Start time (approximate)</label>
-            <select id="inq-start_time" name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-hours">How long do you need music?</label>
-            <select id="inq-hours" name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
-          </div>
-        </div>
         <div class="field-group">
-          <label class="field-label" for="inq-venue">Venue or town</label>
-          <input type="text" id="inq-venue" name="venue" placeholder="Venue name, or just the town for now" required minlength="2">
-        </div>
-        <div class="field-group is-row">
-          <div class="field-group">
-            <label class="field-label" for="inq-guests">Guest Count</label>
-            <select id="inq-guests" name="guest_count" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="under-50">Under 50</option>
-              <option value="50-100">50–100</option>
-              <option value="100-150">100–150</option>
-              <option value="150-250">150–250</option>
-              <option value="250-plus">250+</option>
-              <option value="not-sure">Not sure yet</option>
-            </select>
-          </div>
-        <div class="field-group">
-          <label class="field-label" for="inq-referral">How Did You Hear About Julie?</label>
-          <input type="text" id="inq-referral" name="referral" placeholder="Instagram, planner, friend…">
-        </div>
+          <label class="field-label" for="inq-date">Event Date</label>
+          <input type="date" id="inq-date" name="event_date" required>
         </div>
         <div class="field-group">
           <label class="field-label" for="inq-event-type">Event Type</label>
@@ -1609,19 +1579,61 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
             </optgroup>
           </select>
         </div>
-        <div class="field-group">
-          <label class="field-label" for="inq-notes">Tell Me About Your Event</label>
-          <textarea id="inq-notes" name="message" placeholder="Venue atmosphere, musical vibe, cocktail-hour or reception music, special requests, anything you want Julie to know…" rows="4" required minlength="30"></textarea>
-          <span class="field-hint" id="ceremonyMsgCounter">0 / 30 minimum</span>
-        </div>
-        <label class="consent-row">
-          <input type="checkbox" id="inq-email-copy" checked>
-          <span>Email me a copy of my song picks.</span>
-        </label>
         <label class="consent-row">
           <input type="checkbox" name="consent" required>
           <span>I agree to be contacted about this inquiry. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span>
         </label>
+        <label class="consent-row">
+          <input type="checkbox" id="inq-email-copy" checked>
+          <span>Email me a copy of my song picks.</span>
+        </label>
+        <details class="more-details">
+          <summary>Add more details (optional)</summary>
+          <div class="more-details__in">
+            <div class="field-group is-row">
+              <div class="field-group">
+                <label class="field-label" for="inq-phone">Phone</label>
+                <input type="tel" id="inq-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9\s\-().]{10,}" placeholder="+1 555 123 4567">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inq-venue">Venue or town</label>
+                <input type="text" id="inq-venue" name="venue" placeholder="Venue name, or just the town for now">
+              </div>
+            </div>
+            <div class="field-group is-row">
+              <div class="field-group">
+                <label class="field-label" for="inq-start_time">Start time (approximate)</label>
+                <select id="inq-start_time" name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inq-hours">How long do you need music?</label>
+                <select id="inq-hours" name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
+              </div>
+            </div>
+            <div class="field-group is-row">
+              <div class="field-group">
+                <label class="field-label" for="inq-guests">Guest Count</label>
+                <select id="inq-guests" name="guest_count">
+                  <option value="" selected>Choose…</option>
+                  <option value="under-50">Under 50</option>
+                  <option value="50-100">50–100</option>
+                  <option value="100-150">100–150</option>
+                  <option value="150-250">150–250</option>
+                  <option value="250-plus">250+</option>
+                  <option value="not-sure">Not sure yet</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inq-referral">How Did You Hear About Julie?</label>
+                <input type="text" id="inq-referral" name="referral" placeholder="Instagram, planner, friend…">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inq-notes">Tell Me About Your Event</label>
+              <textarea id="inq-notes" name="message" placeholder="Venue atmosphere, musical vibe, cocktail-hour or reception music, special requests, anything you want Julie to know…" rows="4"></textarea>
+            </div>
+          </div>
+        </details>
         <button type="submit">Send Inquiry to Julie</button>
         <p class="form-error" id="ceremonyFormError" hidden></p>
         <p class="form-note">Typically responds within 24 hours · All inquiries confidential</p>
@@ -2435,20 +2447,6 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
   const loadedAt = Date.now();
   if (loadedAtField) loadedAtField.value = String(loadedAt);
 
-  // Live message-length counter
-  const msgInput = document.getElementById('inq-notes');
-  const msgCounter = document.getElementById('ceremonyMsgCounter');
-  const MIN_MESSAGE = 30;
-  if (msgInput && msgCounter) {
-    const updateCounter = function () {
-      const len = (msgInput.value || '').trim().length;
-      msgCounter.textContent = len + ' / ' + MIN_MESSAGE + ' minimum';
-      msgCounter.classList.toggle('is-met', len >= MIN_MESSAGE);
-    };
-    msgInput.addEventListener('input', updateCounter);
-    updateCounter();
-  }
-
   const formError = document.getElementById('ceremonyFormError');
   function showError(msg) {
     if (formError) {
@@ -2489,8 +2487,22 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       return;
     }
 
-    // 3. Disposable email
+    // 3. Required fields
+    for (const f of inquiryForm.querySelectorAll('[required]')) {
+      if (f.type === 'checkbox' ? f.checked : f.value.trim()) continue;
+      const label = f.type === 'checkbox' ? '' : f.closest('.field-group').querySelector('.field-label').textContent;
+      showError(label ? 'Please fill in: ' + label + '.' : 'Please confirm consent to be contacted before submitting.');
+      f.focus();
+      return;
+    }
+
+    // Email format, then disposable inboxes
     const email = (formData.get('email') || '').toString().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showError('That email address looks invalid. Please double-check.');
+      document.getElementById('inq-email').focus();
+      return;
+    }
     if (isDisposableEmail(email)) {
       showError('Please use a real email address. Disposable inboxes are blocked.');
       const emailField = document.getElementById('inq-email');
@@ -2514,11 +2526,13 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
       }
     }
 
-    // 5. Message min-length
-    const msg = (formData.get('message') || '').toString().trim();
-    if (msg.length < MIN_MESSAGE) {
-      showError('Please share a few more details about your event (' + MIN_MESSAGE + '+ characters).');
-      if (msgInput) msgInput.focus();
+    // 5. Phone is optional, but a typed one has to be usable
+    const phoneField = document.getElementById('inq-phone');
+    const digits = phoneField.value.replace(/\D/g, '');
+    if (phoneField.value.trim() && (digits.length < 10 || digits.length > 15)) {
+      phoneField.closest('details').open = true;
+      showError('Please include a phone number with area code (10 to 15 digits), or leave it blank.');
+      phoneField.focus();
       return;
     }
 
