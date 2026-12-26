@@ -222,7 +222,7 @@ function page(o) {
   t = t.split('<link rel="stylesheet" href="/assets/css/inner-page.css">').join('<link rel="stylesheet" href="/assets/css/inner-page.css">\n<link rel="stylesheet" href="/assets/css/store.css">');
   t = t.split('<li><a href="/sample-pack-store/">Store</a></li>').join('<li><a href="/store/">Store</a></li>');
   swap('<main class="region-main">', '\n\n  <footer', o.main);
-  t = t.split('<script src="/assets/js/get-up.js" defer></script>').join('<script src="/assets/js/' + o.js + '" defer></script>');
+  t = t.split('<script src="/assets/js/get-up.js" defer></script>').join('<script src="/assets/js/' + o.js + '" defer></script>' + (o.js === 'store.js' ? '\n<script src="/assets/js/license.js" defer></script>' : ''));
   return o.after ? o.after(t) : t;
 }
 const meta = (robots) => `<title>${title}</title>
