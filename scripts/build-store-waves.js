@@ -23,6 +23,5 @@ function draw(file) {
   }
   for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.mp3')).sort()) out[f.slice(0, -4)] = draw(path.join(DIR, f));
   fs.writeFileSync(path.join(__dirname, 'store-waves.json'), JSON.stringify(out) + '\n');
-  fs.writeFileSync(path.join(ROOT, 'assets/beats/bars.json'), JSON.stringify(Object.fromEntries(Object.keys(out).map(k => [k, out[k].w]))) + '\n'); // for the thank-you print
   console.log(Object.keys(out).map(k => k + ' ' + out[k].d + 's').join('\n'));
 })();

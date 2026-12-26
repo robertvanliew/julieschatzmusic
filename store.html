@@ -988,14 +988,13 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
 
   <div class="st-bag" id="stBag" data-bottom-bar role="region" aria-label="Your bag" hidden><p aria-live="polite"></p><button type="button" class="st-save" hidden></button><button type="button" class="st-clear">Empty bag</button><button type="button" class="st-btn st-btn--main">Check out</button></div>
   <dialog class="st-pay" id="stPay" aria-labelledby="st-pay-title">
-    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><div class="st-print"><div class="st-print__art"><canvas aria-hidden="true"></canvas><div class="st-print__grip" aria-hidden="true"><span>Drag up to give more</span></div></div><p class="st-print__label"><strong class="st-print__name"></strong><span>One of one. Yours to save after you pay.</span></p></div><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
+    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><img class="st-cover" alt="" width="640" height="640"><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
     <form class="st-give" id="stGive" novalidate hidden>
       <h3 tabindex="-1">Choose what you pay</h3>
       <p class="st-give__lead"></p>
       <label class="st-give__sum"><span class="st-give__name">Amount in US dollars</span><span aria-hidden="true">$</span><input name="sum" type="text" inputmode="decimal" autocomplete="off" maxlength="7"></label>
       <p class="st-give__say" role="status"></p>
       <div class="st-quick" role="group" aria-label="Quick amounts"></div>
-      <input class="st-tide" name="tide" type="range" min="0" max="16" step="any" value="0" aria-label="Give more than the listed price">
       <details class="st-give__note"><summary>Write Julie a note</summary><div class="st-card"><label for="stNote">Dear Julie,</label><textarea id="stNote" name="note" maxlength="240" rows="3" aria-label="Your note to Julie"></textarea><span class="st-card__left" aria-live="polite"></span></div></details>
       <button class="st-btn st-btn--main st-give__go">Continue</button>
     </form>
@@ -1105,7 +1104,6 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
 })();
 </script>
 
-<script src="/assets/js/store-art.js" defer></script>
 <script src="/assets/js/store.js" defer></script>
 <script src="/assets/js/global-inquire-cta.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>

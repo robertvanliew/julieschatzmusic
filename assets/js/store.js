@@ -143,8 +143,8 @@
   }
 
   // Step one: the listed price, or more
-  var give = document.getElementById('stGive'), sumBox = give.elements.sum, tide = give.elements.tide, change = pay.querySelector('.st-change');
-  var STEPS = window.JSMArt.STEPS, atStep = window.JSMArt.at, MOST = 50000, chosen = [], more = 0, quick = give.querySelector('.st-quick'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var give = document.getElementById('stGive'), sumBox = give.elements.sum, change = pay.querySelector('.st-change');
+  var MOST = 50000, chosen = [], more = 0, quick = give.querySelector('.st-quick');
   function amounts() { // the price and three round amounts above it, one tap each
     var base = sum(chosen); quick.textContent = '';
     [base].concat([500, 1000, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 40000, 50000].filter(function (c) { return c > base * 1.15; }).slice(0, 3)).forEach(function (c) {
@@ -156,12 +156,11 @@
     var base = sum(chosen), total = usd(base + more);
     if (!typing) sumBox.value = total.slice(1);
     sumBox.style.width = Math.max(1, sumBox.value.length) * 0.52 + 0.1 + 'em';
-    tide.value = atStep(more); tide.setAttribute('aria-valuetext', more ? usd(more) + ' more, ' + total + ' in total' : 'Listed price, ' + total);
     give.querySelector('.st-give__say').textContent = more ? usd(base) + ' price, plus ' + usd(more) + ' from you' : '';
     give.querySelector('.st-give__go').textContent = 'Continue with ' + total;
     give.classList.toggle('has-more', more > 0);
     [].forEach.call(quick.children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.sum) === base + more)); });
-    order(); print.wake();
+    order();
   }
   function order() {
     var list = pay.querySelector('ul'); list.textContent = '';
@@ -170,54 +169,16 @@
     if (more) { var mark = document.createElement('i'); mark.className = 'st-pay__mark'; mark.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 24q5-9 10 0t10 0 10 0 10 0M8 36q5-9 10 0t10 0 10 0 10 0"/></svg>'; row(mark, 'Extra from you', more); }
     pay.querySelector('.st-total').innerHTML = '<span>Total</span><span>' + usd(sum(chosen) + more) + '</span>';
   }
-  // The cover as a print, and the way to choose the amount: raise the gold on it. store-art.js draws it.
-  // Nothing moves unless the amount does.
-  var Art = window.JSMArt, print = (function () {
-    var hold = pay.querySelector('.st-print'), box = hold.querySelector('.st-print__art'), c = box.querySelector('canvas'), grip = hold.querySelector('.st-print__grip'), code = '', cover = null, art = null, edge = [], raf = 0, now = 0, grab = null;
-    function draw() {
-      raf = 0; var s = box.clientWidth, goal = Art.level(Number(tide.value)); if (!cover || !pay.open || !s) return;
-      now = calm.matches || Math.abs(goal - now) < 0.002 ? goal : now + (goal - now) * 0.18;
-      var px = Math.round(s * Math.min(2, devicePixelRatio || 1)); if (c.width !== px) c.width = c.height = px;
-      if (!art || art.px !== px) art = Art.engrave(cover, code, px);
-      Art.paint(c.getContext('2d'), art, 0, 0, px, now, edge);
-      grip.style.top = (1 - now) * 100 + '%';
-      if (now !== goal) raf = requestAnimationFrame(draw);
-    }
-    function wake() { if (!raf) raf = requestAnimationFrame(draw); }
-    function to(y) { // a height on the print, as one of the round amounts
-      var r = box.getBoundingClientRect(), much = Math.max(0, Math.min(1, 1 - (y - r.top) / r.height));
-      setMore(much < 0.06 ? 0 : STEPS[Math.max(1, Math.min(16, Math.round((much - 0.1) / 0.9 * 16)))] * 100);
-    }
-    grip.addEventListener('pointerdown', function (e) { var r = grip.getBoundingClientRect(); grab = e.clientY - (r.top + r.height / 2); grip.setPointerCapture(e.pointerId); e.preventDefault(); tide.focus({ preventScroll: true }); });
-    grip.addEventListener('pointermove', function (e) { if (grab !== null) to(e.clientY - grab); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { grip.addEventListener(n, function () { grab = null; }); });
-    c.addEventListener('click', function (e) { if (!give.hidden) to(e.clientY); });
-    addEventListener('resize', wake);
-    return {
-      wake: wake, code: function () { return code; },
-      use: function (id) {
-        var mine = code = Art.seed(), img = new Image(); cover = art = null; now = 0; edge = (waves[id] || { w: [] }).w; hold.classList.remove('is-ready');
-        hold.querySelector('.st-print__name').textContent = songs[id].title;
-        img.onload = function () { if (mine !== code) return; cover = img; wake(); hold.classList.add('is-ready'); };
-        img.src = songs[id].cover;
-      }
-    };
-  })();
   function choose(ids) {
     if (!ids.length) return;
     turn++; audio.pause(); still(); clean(); chosen = ids; status.textContent = '';
     give.querySelector('.st-give__lead').textContent = (ids.length === 1 ? songs[ids[0]].title + (songs[ids[0]].has ? ' come to ' : ' is ') : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more.';
-    print.use(ids[0]); step(true); amounts(); setMore(0);
+    var many = ids.length > 1, art = pay.querySelector('.st-cover'); pay.classList.toggle('is-many', many); if (!many) { art.src = songs[ids[0]].cover; art.alt = songs[ids[0]].title + ' cover'; } step(true); amounts(); setMore(0);
     if (!pay.open) { back = document.activeElement; pay.show(); behind(true); }
-    pay.scrollTop = 0; give.querySelector('h3').focus({ preventScroll: true }); print.wake();
+    pay.scrollTop = 0; give.querySelector('h3').focus({ preventScroll: true });
     stripeJs().catch(function () {}); // ready by the time they continue
   }
   function step(first) { give.hidden = !first; change.hidden = first; pay.classList.toggle('is-giving', first); }
-  tide.addEventListener('input', function () { setMore(STEPS[Math.round(Number(tide.value))] * 100); });
-  tide.addEventListener('keydown', function (e) {
-    var i = Math.round(atStep(more)), to = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: 16, PageUp: i + 3, PageDown: i - 3 }[e.key];
-    if (to !== undefined) { e.preventDefault(); setMore(STEPS[Math.max(0, Math.min(16, to))] * 100); }
-  });
   var letter = give.elements.note, left = give.querySelector('.st-card__left');
   letter.addEventListener('input', function () { var n = 240 - letter.value.length; left.textContent = n < 60 ? n + ' left' : ''; });
   function typed() { var v = sumBox.value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(v) ? Math.round(Number(v) * 100) : NaN; }
@@ -231,15 +192,15 @@
   sumBox.addEventListener('change', settle);
   sumBox.addEventListener('focus', function () { sumBox.select(); });
   give.addEventListener('submit', function (e) { e.preventDefault(); if (settle()) checkout(chosen, more, give.elements.note.value.trim()); });
-  change.addEventListener('click', function () { turn++; clean(); status.textContent = ''; step(true); print.wake(); give.querySelector('h3').focus(); });
+  change.addEventListener('click', function () { turn++; clean(); status.textContent = ''; step(true); give.querySelector('h3').focus(); });
 
   function checkout(ids, extra, note) {
     var mine = ++turn;
-    clean(); step(false); print.wake();
+    clean(); step(false);
     status.textContent = 'Opening secure checkout.';
     pay.scrollTop = 0; change.focus({ preventScroll: true });
     var sale = items(ids); sale.value += extra / 100; report('begin_checkout', sale);
-    post({ items: ids, more: extra, note: note || undefined, art: print.code() })
+    post({ items: ids, more: extra, note: note || undefined })
       .then(function (r) {
         if (mine !== turn) return;
         if (r.code === 503) return problem('The store opens soon.', ids);
