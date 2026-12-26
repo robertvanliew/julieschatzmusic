@@ -21,7 +21,7 @@
         s.files.forEach(function (f, i) { var a = document.createElement('a'); a.className = 'st-btn' + (i ? '' : ' st-btn--main'); a.href = f.url; a.rel = 'noreferrer'; a.textContent = 'Download ' + f.label; a.setAttribute('aria-label', 'Download ' + s.title + ', ' + f.label); files.appendChild(a); });
         li.append(img, text, files); list.appendChild(li);
       });
-      say((r.j.more ? 'Your extra means a lot. ' : '') + (r.j.items.length > 1 ? 'Everything is ready. It is all yours to keep.' : r.j.items[0].title + ' is ready. It is yours to keep.'));
+      say((r.j.more ? (r.j.gift ? 'Your donation means a lot. ' : 'Your extra means a lot. ') : '') + (r.j.items.length > 1 ? 'Everything is ready. It is all yours to keep.' : r.j.items[0].title + ' is ready. It is yours to keep.'));
       document.getElementById('tyNote').hidden = false;
       if (order.indexOf('free:')) try { localStorage.removeItem('jsm-bag'); } catch (e) {}
       setTimeout(load, 50 * 60000); // file links last an hour; keep them fresh while the page is open

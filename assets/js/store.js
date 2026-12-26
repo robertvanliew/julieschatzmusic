@@ -108,7 +108,7 @@
     bagBar.hidden = !bag.length;
     document.body.style.paddingBottom = bag.length ? bagBar.offsetHeight + 'px' : '';
     dispatchEvent(new Event('resize')); // the floating Back button moves above the bar
-    bagBar.querySelector('p').textContent = bag.length ? bag.length + (bag.length === 1 ? ' item, ' : ' items, ') + usd(sum(bag)) : '';
+    bagBar.querySelector('p').textContent = bag.length ? bag.length + (bag.length === 1 ? ' item, ' : ' items, ') + (sum(bag) ? usd(sum(bag)) : 'free') : '';
   }
   document.querySelectorAll('[data-bag]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -145,10 +145,11 @@
   // Step one: the listed price, or more
   var give = document.getElementById('stGive'), sumBox = give.elements.sum, change = pay.querySelector('.st-change');
   var MOST = 50000, chosen = [], more = 0, quick = give.querySelector('.st-quick');
+  function gift() { return !sum(chosen); } // only free remixes chosen: the amount is a donation
   function amounts() { // the price and three round amounts above it, one tap each
     var base = sum(chosen); quick.textContent = '';
     [base].concat([500, 1000, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 40000, 50000].filter(function (c) { return c > base * 1.15; }).slice(0, 3)).forEach(function (c) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = usd(c); b.dataset.sum = c; b.addEventListener('click', function () { setMore(c - base); }); quick.appendChild(b);
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c ? usd(c) : 'Free'; b.dataset.sum = c; b.addEventListener('click', function () { setMore(c - base); }); quick.appendChild(b);
     });
   }
   function setMore(cents, typing) {
@@ -156,23 +157,25 @@
     var base = sum(chosen), total = usd(base + more);
     if (!typing) sumBox.value = total.slice(1);
     sumBox.style.width = Math.max(1, sumBox.value.length) * 0.52 + 0.1 + 'em';
-    give.querySelector('.st-give__say').textContent = more ? usd(base) + ' price, plus ' + usd(more) + ' from you' : '';
-    give.querySelector('.st-give__go').textContent = 'Continue with ' + total;
+    give.querySelector('.st-give__say').textContent = more && base ? usd(base) + ' price, plus ' + usd(more) + ' from you' : '';
+    give.querySelector('.st-give__go').textContent = !gift() ? 'Continue with ' + total : more ? 'Continue with a ' + total + ' donation' : 'Get it free';
     give.classList.toggle('has-more', more > 0);
     [].forEach.call(quick.children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.sum) === base + more)); });
     order();
   }
   function order() {
     var list = pay.querySelector('ul'); list.textContent = '';
-    function row(img, title, cents) { var li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('span'); name.textContent = title; cost.textContent = usd(cents); li.append(img, name, cost); list.appendChild(li); }
+    function row(img, title, cents) { var li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('span'); name.textContent = title; cost.textContent = cents ? usd(cents) : 'Free'; li.append(img, name, cost); list.appendChild(li); }
     chosen.forEach(function (id) { var img = new Image(56, 56); img.src = songs[id].cover; img.alt = ''; row(img, songs[id].title, songs[id].price); });
-    if (more) { var mark = document.createElement('i'); mark.className = 'st-pay__mark'; mark.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 24q5-9 10 0t10 0 10 0 10 0M8 36q5-9 10 0t10 0 10 0 10 0"/></svg>'; row(mark, 'Extra from you', more); }
-    pay.querySelector('.st-total').innerHTML = '<span>Total</span><span>' + usd(sum(chosen) + more) + '</span>';
+    if (more) { var mark = document.createElement('i'); mark.className = 'st-pay__mark'; mark.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 24q5-9 10 0t10 0 10 0 10 0M8 36q5-9 10 0t10 0 10 0 10 0"/></svg>'; row(mark, gift() ? 'Your donation' : 'Extra from you', more); }
+    pay.querySelector('.st-total').innerHTML = '<span>Total</span><span>' + (sum(chosen) + more ? usd(sum(chosen) + more) : 'Free') + '</span>';
   }
   function choose(ids) {
     if (!ids.length) return;
     turn++; audio.pause(); still(); clean(); chosen = ids; status.textContent = '';
-    give.querySelector('.st-give__lead').textContent = (ids.length === 1 ? songs[ids[0]].title + (songs[ids[0]].has ? ' come to ' : ' is ') : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more.';
+    give.querySelector('h3').textContent = gift() ? 'Free, or leave a donation' : 'Choose what you pay';
+    give.querySelector('.st-give__name').textContent = gift() ? 'Donation in US dollars, optional' : 'Amount in US dollars';
+    give.querySelector('.st-give__lead').textContent = gift() ? 'For promotional use only, not for sale. A donation goes to Julie and is never required.' : (ids.length === 1 ? songs[ids[0]].title + (songs[ids[0]].has ? ' come to ' : ' is ') : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more.';
     var many = ids.length > 1, art = pay.querySelector('.st-cover'); pay.classList.toggle('is-many', many); if (!many) { art.src = songs[ids[0]].cover; art.alt = songs[ids[0]].title + ' cover'; } step(true); amounts(); setMore(0);
     if (!pay.open) { back = document.activeElement; pay.show(); behind(true); }
     pay.scrollTop = 0; give.querySelector('h3').focus({ preventScroll: true });
@@ -181,12 +184,12 @@
   function step(first) { give.hidden = !first; change.hidden = first; pay.classList.toggle('is-giving', first); }
   var letter = give.elements.note, left = give.querySelector('.st-card__left');
   letter.addEventListener('input', function () { var n = 240 - letter.value.length; left.textContent = n < 60 ? n + ' left' : ''; });
-  function typed() { var v = sumBox.value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(v) ? Math.round(Number(v) * 100) : NaN; }
+  function typed() { var v = sumBox.value.replace(/[$,\s]/g, ''); if (!v && gift()) return 0; return /^\d+(\.\d{0,2})?$/.test(v) ? Math.round(Number(v) * 100) : NaN; }
   sumBox.addEventListener('input', function () { var c = typed(); setMore(c >= sum(chosen) ? c - sum(chosen) : 0, true); });
   function settle() { // an amount below the price, or above the most we take, goes back to the nearest one allowed
-    var c = typed(), base = sum(chosen), ok = c >= base && c - base <= MOST;
-    setMore(c >= base ? c - base : 0);
-    if (!ok) give.querySelector('.st-give__say').textContent = c > base ? 'The most you can add is ' + usd(MOST) : 'The price starts at ' + usd(base);
+    var c = typed(), base = sum(chosen), ok = c >= base && c - base <= MOST && !(gift() && c > 0 && c < 100);
+    setMore(ok || c > base + MOST ? c - base : 0);
+    if (!ok) give.querySelector('.st-give__say').textContent = c - base > MOST ? 'The most you can add is ' + usd(MOST) : gift() ? 'Donations start at $1' : 'The price starts at ' + usd(base);
     return ok;
   }
   sumBox.addEventListener('change', settle);

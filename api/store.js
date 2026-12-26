@@ -43,7 +43,7 @@ module.exports = async function handler(req, res) {
       if (!ids) return send(res, 409, { error: 'This order has not been paid yet.', pending: session.status === 'complete' });
       if (refunded(session)) return send(res, 410, { error: 'This order was refunded, so its downloads are closed.' });
       if (Date.now() / 1000 - session.created > ORDER_DAYS * 86400) return send(res, 410, { error: 'This download link has expired. Write to bookings@julieschatzmusic.com and Julie will send your music again.' });
-      return send(res, 200, { items: await downloads(ids), more: Number(session.metadata.more) > 0 });
+      return send(res, 200, { items: await downloads(ids), more: Number(session.metadata.more) > 0, gift: ids.every(id => ITEMS[id].gift) });
     }
 
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -70,7 +70,8 @@ module.exports = async function handler(req, res) {
     if (!asked.length || !asked.every(forSale)) return send(res, 400, { error: 'Please choose something first.' });
     const more = moreOf(body.more), note = noteOf(body.note);
     if (more === null) return send(res, 400, { error: 'Please check the amount.' });
-    const ids = tidy(asked);
+    const ids = tidy(asked), price = ids.reduce((n, id) => n + ITEMS[id].price, 0);
+    if (!price && more && more < 100) return send(res, 400, { error: 'Donations start at $1. You can also download for free.' });
 
     // Never take money for a file that is not there.
     const ready = await downloads(ids);
@@ -85,9 +86,9 @@ module.exports = async function handler(req, res) {
         quantity: 1,
         price_data: {
           currency: 'usd', unit_amount: ITEMS[id].price,
-          product_data: { name: ITEMS[id].title, description: 'Digital download. ' + ITEMS[id].by, images: [SITE + ITEMS[id].cover] },
+          product_data: { name: ITEMS[id].title, description: (ITEMS[id].gift ? 'Free download, for promotional use only. ' : 'Digital download. ') + ITEMS[id].by, images: [SITE + ITEMS[id].cover] },
         },
-      })).concat(more ? [{ quantity: 1, price_data: { currency: 'usd', unit_amount: more, product_data: { name: 'Extra for the music', description: 'The amount you chose to add' } } }] : []),
+      })).concat(more ? [{ quantity: 1, price_data: { currency: 'usd', unit_amount: more, product_data: price ? { name: 'Extra for the music', description: 'The amount you chose to add' } : { name: 'Donation to Julie Schatz', description: 'Optional. The downloads are free either way.' } } }] : []),
       allow_promotion_codes: true, // Julie makes codes in Stripe, no code change needed
       customer_creation: 'always',
       custom_fields: [{

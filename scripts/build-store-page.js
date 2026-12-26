@@ -19,16 +19,30 @@ const ABOUT = {
   'every-time': { length: '3:19', tag: 'Julie Schatz', alt: 'Every Time cover art: the song’s sound drawn as fine lines on deep violet' },
   'every-time-you-call-my-name': { length: '2:16', tag: 'Julie Schatz', alt: 'Every Time You Call My Name cover art: the song’s sound drawn as fine lines on dark red' },
   'just-wanna-love-you': { length: '3:27', tag: 'Julie Schatz', alt: 'Just Wanna Love You cover art: the song’s sound drawn as fine lines on deep teal' },
+  // Tempo and key come from Julie's file names.
+  'i-can-feel-it': { length: '3:35', out: '2024-06-28', style: 'House', tempo: '118 BPM', key: 'D minor', tag: 'House, 2024', alt: 'I Can Feel It cover art' },
+  // Free, for promotional use only
+  'always-on-time': { length: '4:15', tempo: '109 BPM', key: 'A minor', tag: 'Remake', alt: 'Always on Time cover art: the track’s sound drawn as fine lines on dark amber' },
+  'folded': { length: '2:36', tag: 'Remix', alt: 'Folded cover art: the track’s sound drawn as fine lines on dark rose' },
+  'in-a-sentimental-mood': { length: '2:54', tag: 'Remix', alt: 'In a Sentimental Mood cover art: the track’s sound drawn as fine lines on deep blue' },
+  'losing-control-naima': { length: '2:37', tag: 'Remix', alt: 'Losing Control / Naima cover art: the track’s sound drawn as fine lines on deep red' },
+  'snooze': { length: '1:50', tag: 'Remix', alt: 'Snooze cover art: the track’s sound drawn as fine lines on indigo' },
+  // Beats
+  'conquer-beat': { length: '2:04', style: 'Trap, dark and epic', tempo: '87 BPM', key: 'C minor', tag: 'Trap, 87 BPM', alt: 'Conquer cover art: the track’s sound drawn as fine lines on dark red' },
+  'galaxy-beat': { length: '3:18', style: 'Dark cinematic hip hop, trap', tempo: '86 BPM', key: 'A minor', tag: 'Cinematic hip hop, 86 BPM', alt: 'Galaxy cover art: the track’s sound drawn as fine lines on midnight blue' },
+  'fighting-chance-beat': { length: '2:57', style: 'Dark East Coast hip hop', tempo: '88 BPM', key: 'E♭ minor', tag: 'East Coast hip hop, 88 BPM', alt: 'Fighting Chance cover art: the track’s sound drawn as fine lines on warm black' },
+  'highest-heights-beat': { length: '2:08', style: 'Hip hop, energetic and confident', tempo: '82 BPM', key: 'C minor', tag: 'Hip hop, 82 BPM', alt: 'Highest Heights cover art: the track’s sound drawn as fine lines on dark green' },
+  'trenches-beat': { length: '2:34', style: 'Trap and R&amp;B', tempo: '118 BPM', key: 'A♭ minor', tag: 'Trap and R&amp;B, 118 BPM', alt: 'Trenches cover art: the track’s sound drawn as fine lines on deep purple' },
 };
 // Release dates and lengths are the ones on Apple Music. Only add a fact here once it is confirmed.
 const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const details = (id, t) => { const s = ITEMS[id], a = ABOUT[id], rows = [['Artists', s.by], ['Written by', a.wrote], ['Released', a.out && day(a.out)], ['Style', a.style], ['Key', a.key], ['Length', t.length], ['Sold', a.apple ? '' : 'Only in this store'], ['Use', 'For your own listening']].filter(r => r[1]);
+const details = (id, t) => { const s = ITEMS[id], a = ABOUT[id], rows = [['Artists', s.type === 'beat' ? 'Julie Schatz' : s.by], ['Written by', a.wrote], ['Released', a.out && day(a.out)], ['Style', a.style], ['Tempo', a.tempo], ['Key', a.key], ['Length', t.length], ['Price', s.gift && 'Free, donation optional'], ['Sold', a.out || s.gift || s.type === 'beat' ? '' : 'Only in this store'], ['Use', s.type === 'beat' ? 'Yours to build a song on and release' : s.gift ? 'Promotional use only, not for sale' : 'For your own listening']].filter(r => r[1]);
   if (!s.by.includes(',')) rows[0][0] = 'Artist';
-  return `<details class="st-info"><summary aria-label="Details for ${esc(s.title)}">Song details</summary><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></details>`; };
+  return `<details class="st-info"><summary aria-label="Details for ${esc(s.title)}">${s.type === 'beat' ? 'Beat' : 'Song'} details</summary><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></details>`; };
 const track = id => { const own = Object.keys(ABOUT).find(k => k === id); if (own) return { preview: '/assets/beats/previews/' + own + '.mp3', length: ABOUT[own].length }; const t = between(home, 'data-apple-id="' + id + '"', '</li>'); return { preview: between(t, 'data-preview="', '"'), length: between(t, 'data-length="', '"') }; };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-i-play" d="M8 5v14l11-7z"/><path class="st-i-pause" d="M7 5h3.500v14H7zm6.500 0H17v14h-3.500z"/></svg>'.split('.500').join('.5');
 const buttons = (id, s) => `<div class="st-actions">
-            <button type="button" class="st-btn st-btn--main" data-buy="${id}">Buy now, ${usd(s.price)}</button>
+            <button type="button" class="st-btn st-btn--main" data-buy="${id}">${s.gift ? 'Free download' : 'Buy now, ' + usd(s.price)}</button>
             <button type="button" class="st-btn" data-bag="${id}" aria-pressed="false">Add to bag</button>
           </div>`;
 // The samples in each pack preview, six seconds each, in order. Names come from Julie's file names.
@@ -56,7 +70,6 @@ const card = id => { const s = ITEMS[id], a = ABOUT[id], t = track(a.apple || id
         </li>`; };
 const ELSE = [
   ['Sexy And You Know It', 'sexy-and-you-know-it', '1790408268?i=1790408379', 'sexy-and-you-know-it-block-crown-mike-ferullo-remix'],
-  ['I Can Feel It (In the Air Tonight)', 'i-can-feel-it', '1752911711?i=1752911713', 'i-can-feel-it-in-the-air-tonight'],
   ['Find Me', 'find-me-another-life', '1723842014?i=1723842109', 'find-me'],
   ['Another Life', 'find-me-another-life', '1723842014?i=1723842115', 'another-life'],
   ['11:11', 'eleven-eleven', '1732253784?i=1732253785', '11-11'],
@@ -77,7 +90,7 @@ const pack = id => { const p = ITEMS[id]; return `
 const main = `<main class="region-main store" id="store">
     <header class="st-head">
       <h1>Julie’s store</h1>
-      <p class="st-lede">Songs and sample packs by Julie Schatz, sold by Julie Schatz. Download right away and keep them for good.</p>
+      <p class="st-lede">Songs, beats and sample packs by Julie Schatz, sold by Julie Schatz. Download right away and keep them for good.</p>
     </header>
 
     <section class="st-lead" aria-labelledby="st-lead-title">
@@ -94,7 +107,21 @@ const main = `<main class="region-main store" id="store">
 
     <section aria-labelledby="st-songs">
       <h2 id="st-songs">More songs</h2>
-      <ul class="st-grid">${ids.slice(1).map(card).join('')}
+      <ul class="st-grid">${ids.slice(1).filter(id => !ITEMS[id].gift).map(card).join('')}
+      </ul>
+    </section>
+
+    <section aria-labelledby="st-remixes">
+      <h2 id="st-remixes">Free remixes</h2>
+      <p class="st-note">Julie’s own remixes, shared for promotional use only. They are free to download and not for sale. If you would like to support her music, you can leave a donation. The original songs belong to their writers and owners.</p>
+      <ul class="st-grid">${ids.filter(id => ITEMS[id].gift).map(card).join('')}
+      </ul>
+    </section>
+
+    <section aria-labelledby="st-beats" id="beats">
+      <h2 id="st-beats">Beats</h2>
+      <p class="st-note">Finished instrumentals, ready for a vocal. Buy one, write your song on it and release it.</p>
+      <ul class="st-grid">${of('beat').map(card).join('')}
       </ul>
     </section>
 
@@ -138,7 +165,9 @@ const main = `<main class="region-main store" id="store">
     <section aria-labelledby="st-how">
       <h2 id="st-how">Good to know</h2>
       <dl class="st-facts">
-        <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Please do not upload, resell or release them. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
+        <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Please do not upload, resell or release them. Beats are music files to build your own song on. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
+        <div><dt>Using a beat</dt><dd>You can release and sell the song you make with it. Julie still owns the beat, and she may sell it to other people too. Please do not resell or upload the beat by itself.</dd></div>
+        <div><dt>Free remixes</dt><dd>For promotional use and your own listening only. Please do not sell them, upload them or use them in ads or videos. A donation is a gift to Julie. It does not buy the track or any rights to it, and it is not tax-deductible.</dd></div>
         <div><dt>Giving more</dt><dd>The listed price is always enough. If you would like to give more, you can choose the amount before you pay.</dd></div>
         <div><dt>How it arrives</dt><dd>On the page right after you pay, and by email.</dd></div>
         <div><dt>If something goes wrong</dt><dd>Write to <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a> and Julie will put it right.</dd></div>
@@ -162,13 +191,13 @@ const main = `<main class="region-main store" id="store">
     <button type="button" class="st-close" aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </dialog>
   <script type="application/json" id="stWaves">${JSON.stringify(Object.fromEntries(Object.keys(WAVES).map(id => [id, { ...WAVES[id], heard: HEARD[id] }])))}</script>
-  <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(Object.keys(ITEMS).filter(forSale).map(id => { const s = ITEMS[id]; return [id, { title: s.title, price: s.price, cover: s.cover, has: s.has, other: s.type === 'song' && !ABOUT[id].apple ? ['Write to Julie', 'mailto:bookings@julieschatzmusic.com'] : s.type === 'song' ? ['Buy ' + s.title + ' on iTunes', between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&')] : ['See ' + s.title, '/sample-pack/' + id + '/'] }]; })))}</script>`;
+  <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(Object.keys(ITEMS).filter(forSale).map(id => { const s = ITEMS[id]; return [id, { title: s.title, price: s.price, cover: s.cover, has: s.has, other: ABOUT[id] && !ABOUT[id].apple ? ['Write to Julie', 'mailto:bookings@julieschatzmusic.com'] : s.type === 'song' ? ['Buy ' + s.title + ' on iTunes', between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&')] : ['See ' + s.title, '/sample-pack/' + id + '/'] }]; })))}</script>`;
 
 const title = 'Julie Schatz Store | Songs and Sample Packs', desc = 'Buy songs and royalty-free sample packs straight from Julie Schatz: live violin, piano, vocals, keys and bass. Hear them first, download right away.';
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'CollectionPage', '@id': SITE + '/store/#page', url: SITE + '/store/', name: 'Julie’s store', description: desc, publisher: { '@id': SITE + '/#business' }, about: { '@id': SITE + '/#julie' },
-    mainEntity: { '@type': 'ItemList', itemListElement: Object.keys(ITEMS).filter(forSale).map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: ITEMS[id].title + ' (digital download)', image: SITE + ITEMS[id].cover, description: ITEMS[id].title + (ITEMS[id].type === 'song' ? ' by ' + ITEMS[id].by + '. Music file to download and keep.' : '. ' + ITEMS[id].by + ', royalty-free, by Julie Schatz.'), brand: { '@type': 'Brand', name: 'Julie Schatz' }, offers: { '@type': 'Offer', url: SITE + (ITEMS[id].type === 'song' ? '/store/' : '/sample-pack/' + id + '/'), price: (ITEMS[id].price / 100).toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '/#business' } } } })) } },
-  ...ids.map(id => { const s = ITEMS[id], a = ABOUT[id], [m, c] = track(a.apple || id).length.split(':').map(Number); return { '@type': 'MusicRecording', '@id': SITE + '/store/#' + id, name: s.title, byArtist: s.by.split(', ').map(n => n === 'Julie Schatz' ? { '@type': 'Person', '@id': SITE + '/#julie', name: n } : { '@type': n === 'Soul Shades' ? 'MusicGroup' : 'Person', name: n }), duration: 'PT' + m + 'M' + c + 'S', ...(a.out ? { datePublished: a.out } : {}), ...(a.style ? { genre: a.style } : {}), image: SITE + s.cover }; }),
+    mainEntity: { '@type': 'ItemList', itemListElement: Object.keys(ITEMS).filter(id => forSale(id) && !ITEMS[id].gift).map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: ITEMS[id].title + ' (digital download)', image: SITE + ITEMS[id].cover, description: ITEMS[id].title + (ITEMS[id].type === 'song' ? ' by ' + ITEMS[id].by + '. Music file to download and keep.' : ITEMS[id].type === 'beat' ? ', a beat by Julie Schatz. ' + ABOUT[id].tag.replace('&amp;', '&') + '. Music file to build your own song on.' : '. ' + ITEMS[id].by + ', royalty-free, by Julie Schatz.'), brand: { '@type': 'Brand', name: 'Julie Schatz' }, offers: { '@type': 'Offer', url: SITE + (ABOUT[id] ? '/store/' : '/sample-pack/' + id + '/'), price: (ITEMS[id].price / 100).toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '/#business' } } } })) } },
+  ...[...ids, ...of('beat')].map(id => { const s = ITEMS[id], a = ABOUT[id], [m, c] = track(a.apple || id).length.split(':').map(Number); return { '@type': 'MusicRecording', '@id': SITE + '/store/#' + id, name: s.title, byArtist: s.by.replace('Beat by ', '').split(', ').map(n => n === 'Julie Schatz' ? { '@type': 'Person', '@id': SITE + '/#julie', name: n } : { '@type': n === 'Soul Shades' ? 'MusicGroup' : 'Person', name: n }), duration: 'PT' + m + 'M' + c + 'S', ...(a.out ? { datePublished: a.out } : {}), ...(a.style ? { genre: a.style.replace('&amp;', '&') } : {}), ...(a.key ? { recordingOf: { '@type': 'MusicComposition', name: s.title, musicalKey: a.key } } : {}), image: SITE + s.cover }; }),
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Store', item: SITE + '/store/' }] } ] };
 
 function page(o) {
