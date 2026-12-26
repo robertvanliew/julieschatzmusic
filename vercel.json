@@ -40,6 +40,7 @@
     { "source": "/photo-licensing/", "destination": "/photo-licensing.html" },
     { "source": "/get-up/", "destination": "/get-up.html" },
     { "source": "/store/", "destination": "/store.html" },
+    { "source": "/sample-pack-license/", "destination": "/sample-pack-license.html" },
     { "source": "/store/thank-you/", "destination": "/store-thank-you.html" },
     { "source": "/webster-hall-nyc/", "destination": "/webster-hall-nyc.html" },
     { "source": "/sony-hall-nyc/", "destination": "/sony-hall-nyc.html" },

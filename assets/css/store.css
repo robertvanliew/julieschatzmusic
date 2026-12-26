@@ -228,3 +228,26 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
 @media (prefers-reduced-motion:reduce) { .st-info summary::after { transition:none; } }
 @media (min-width:601px) { :root body main.store section.st-lead { align-items:start; } } /* the cover stays put when the details open */
 @media (min-width:901px) { .st-lead__text { padding-top:clamp(24px,5vw,72px); } }
+
+/* Julie's sample pack license */
+:root body main.store .st-terms { max-width:44ch; margin:14px 0 0; font-size:15px; line-height:1.5; color:var(--st-quiet); }
+.st-terms a { color:#fff; text-decoration:underline; text-decoration-color:var(--st-gold); text-underline-offset:4px; }
+.st-agree { display:flex; gap:12px; align-items:center; min-height:44px; margin:10px 0 0; font-size:16px; cursor:pointer; }
+.st-agree a { color:#fff; text-decoration:underline; text-decoration-color:var(--st-gold); text-underline-offset:4px; }
+.st-agree input:focus-visible { outline:2px solid var(--st-gold); outline-offset:3px; }
+.st-agree__say { margin:0; font-size:16px; line-height:1.5; color:var(--st-gold); }
+.st-agree__say:empty { display:none; }
+:root body main.store.st-license { max-width:760px; }
+.st-license section { margin-top:40px; }
+
+/* The cover moves slowly while its preview plays, like a camera across a painting */
+.st-art { overflow:hidden; border-radius:4px; }
+@media (prefers-reduced-motion:no-preference) {
+  .st-art img { transition:transform 1.2s cubic-bezier(0.2,0.7,0.2,1); }
+  .st-art.is-live img { transform:scale(1.07); transition:transform 30s linear; }
+}
+:root body main.st-license h1 { font-size:clamp(40px,5vw,60px); }
+.st-license .st-head { margin-bottom:32px; }
+.st-license section h2 { margin-bottom:16px; font-size:28px; }
+:root body main.st-license ul { margin:12px 0 0; padding-left:22px; list-style:disc; }
+.st-license li { margin-top:8px; }

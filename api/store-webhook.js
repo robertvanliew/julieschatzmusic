@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
     const mail = buildStoreEmail({ name: who.name || '', order: s.id, total: s.amount_total, more: Number(s.metadata.more) || 0, items: ids.map(id => ITEMS[id]) });
     // Stripe may call twice for one payment. The key makes sure one email goes out.
     await email(who.email, mail, 'store-' + s.id);
-    if (s.metadata.note) await email('bookings@julieschatzmusic.com', buildNoteEmail({ name: who.name || '', from: who.email, note: s.metadata.note, total: s.amount_total, items: ids.map(id => ITEMS[id].title) }), 'note-' + s.id);
+    if (s.metadata.note) await email('bookings@julieschatzmusic.com', buildNoteEmail({ name: who.name || '', from: who.email, note: s.metadata.note, total: s.amount_total, gift: ids.every(id => ITEMS[id].gift), items: ids.map(id => ITEMS[id].title) }), 'note-' + s.id);
     const news = (s.custom_fields || []).find(f => f.key === 'news');
     if (s.customer && news && news.dropdown && news.dropdown.value === 'yes') {
       await stripe('POST', '/customers/' + s.customer, { metadata: { news: 'yes', from: 'store' } }).catch(e => console.error('store list:', e.message));
