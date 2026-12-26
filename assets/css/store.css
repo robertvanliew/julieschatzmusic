@@ -226,3 +226,5 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
 .st-info dd { margin:0; }
 .st-info + .st-link { margin-top:4px; }
 @media (prefers-reduced-motion:reduce) { .st-info summary::after { transition:none; } }
+@media (min-width:601px) { :root body main.store section.st-lead { align-items:start; } } /* the cover stays put when the details open */
+@media (min-width:901px) { .st-lead__text { padding-top:clamp(24px,5vw,72px); } }
