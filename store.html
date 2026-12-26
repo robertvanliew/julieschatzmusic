@@ -880,6 +880,7 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
       <h2 id="st-how">Good to know</h2>
       <dl class="st-facts">
         <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
+        <div><dt>Giving more</dt><dd>The listed price is always enough. If you would like to give more, you can choose the amount before you pay.</dd></div>
         <div><dt>How it arrives</dt><dd>On the page right after you pay, and by email.</dd></div>
         <div><dt>If something goes wrong</dt><dd>Write to <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a> and Julie will put it right.</dd></div>
       </dl>
@@ -888,7 +889,16 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
 
   <div class="st-bag" id="stBag" data-bottom-bar role="region" aria-label="Your bag" hidden><p aria-live="polite"></p><button type="button" class="st-save" hidden></button><button type="button" class="st-clear">Empty bag</button><button type="button" class="st-btn st-btn--main">Check out</button></div>
   <dialog class="st-pay" id="stPay" aria-labelledby="st-pay-title">
-    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p></div>
+    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
+    <form class="st-give" id="stGive" novalidate hidden>
+      <h3 tabindex="-1">Choose what you pay</h3>
+      <p class="st-give__lead"></p>
+      <label class="st-give__sum"><span class="st-give__name">Amount in US dollars</span><span aria-hidden="true">$</span><input name="sum" type="text" inputmode="decimal" autocomplete="off" maxlength="7"></label>
+      <p class="st-give__say" role="status"></p>
+      <div class="st-tide"><canvas aria-hidden="true"></canvas><span class="st-tide__hint" aria-hidden="true">Drag to give more</span><input name="tide" type="range" min="0" max="16" step="any" value="0" aria-label="Give more than the listed price"></div>
+      <details class="st-give__note"><summary>Write Julie a note</summary><textarea name="note" maxlength="240" rows="3" aria-label="Your note to Julie"></textarea></details>
+      <button class="st-btn st-btn--main st-give__go">Continue</button>
+    </form>
     <div class="st-pay__form"><p class="st-status" role="status"></p><div id="stForm"></div></div>
     <button type="button" class="st-close" aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </dialog>

@@ -7,7 +7,7 @@
 
 'use strict';
 
-const { SITE, ITEMS, ORDER_DAYS, forSale, tidy, isOpen, stripe, paidItems, refunded, freeToken, freeOk, email, downloads, readBody, send } = require('../lib/store.js');
+const { SITE, ITEMS, ORDER_DAYS, forSale, tidy, isOpen, stripe, paidItems, refunded, freeToken, freeOk, email, downloads, readBody, send, moreOf, noteOf } = require('../lib/store.js');
 const { buildFreeEmail } = require('../lib/store-email.js');
 const { visitor, overLimit } = require('../lib/form-guard.js');
 
@@ -43,7 +43,7 @@ module.exports = async function handler(req, res) {
       if (!ids) return send(res, 409, { error: 'This order has not been paid yet.', pending: session.status === 'complete' });
       if (refunded(session)) return send(res, 410, { error: 'This order was refunded, so its downloads are closed.' });
       if (Date.now() / 1000 - session.created > ORDER_DAYS * 86400) return send(res, 410, { error: 'This download link has expired. Write to bookings@julieschatzmusic.com and Julie will send your music again.' });
-      return send(res, 200, { items: await downloads(ids) });
+      return send(res, 200, { items: await downloads(ids), more: Number(session.metadata.more) > 0 });
     }
 
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -68,6 +68,8 @@ module.exports = async function handler(req, res) {
 
     const asked = Array.isArray(body.items) ? body.items.slice(0, 40).map(String) : [];
     if (!asked.length || !asked.every(forSale)) return send(res, 400, { error: 'Please choose something first.' });
+    const more = moreOf(body.more), note = noteOf(body.note);
+    if (more === null) return send(res, 400, { error: 'Please check the amount.' });
     const ids = tidy(asked);
 
     // Never take money for a file that is not there.
@@ -85,7 +87,7 @@ module.exports = async function handler(req, res) {
           currency: 'usd', unit_amount: ITEMS[id].price,
           product_data: { name: ITEMS[id].title, description: 'Digital download. ' + ITEMS[id].by, images: [SITE + ITEMS[id].cover] },
         },
-      })),
+      })).concat(more ? [{ quantity: 1, price_data: { currency: 'usd', unit_amount: more, product_data: { name: 'Extra for the music', description: 'The amount you chose to add' } } }] : []),
       allow_promotion_codes: true, // Julie makes codes in Stripe, no code change needed
       customer_creation: 'always',
       custom_fields: [{
@@ -93,7 +95,7 @@ module.exports = async function handler(req, res) {
         label: { type: 'custom', custom: 'Hear from Julie about new music?' },
         dropdown: { options: [{ label: 'Yes, email me', value: 'yes' }, { label: 'No thanks', value: 'no' }] },
       }],
-      metadata: { store: 'julie-schatz', items: ids.join(',') },
+      metadata: { store: 'julie-schatz', items: ids.join(','), more: more || null, note: note || null },
     });
     return send(res, 200, { clientSecret: session.client_secret, key: process.env.STRIPE_PUBLISHABLE_KEY });
   } catch (e) {

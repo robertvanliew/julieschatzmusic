@@ -119,8 +119,8 @@
   });
   bagBar.querySelector('.st-save').addEventListener('click', function () { if (offer) { report('bundle_upgrade', items([offer.id])); add(offer.id); paint(); } });
   bagBar.querySelector('.st-clear').addEventListener('click', function () { bag = []; paint(); });
-  bagBar.querySelector('.st-btn--main').addEventListener('click', function () { checkout(bag.slice()); });
-  document.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { checkout([b.dataset.buy]); }); });
+  bagBar.querySelector('.st-btn--main').addEventListener('click', function () { choose(bag.slice()); });
+  document.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { choose([b.dataset.buy]); }); });
 
   function stripeJs() {
     if (window.Stripe) return Promise.resolve();
@@ -141,22 +141,100 @@
     status.textContent = text + ' ';
     if (ids.length === 1) { var a = document.createElement('a'), o = songs[ids[0]].other; a.href = o[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = o[0]; status.appendChild(a); }
   }
-  function checkout(ids) {
-    if (!ids.length) return;
-    var mine = ++turn;
-    audio.pause(); still(); clean();
+
+  // Step one: the listed price, or more. Two waves, the sign of Aquarius. The ivory one is the
+  // price, shaped by the song's own sound; the gold one is what the buyer adds.
+  var give = document.getElementById('stGive'), sumBox = give.elements.sum, tide = give.elements.tide, change = pay.querySelector('.st-change');
+  var STEPS = [0, 1, 2, 3, 4, 5, 7, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100], MOST = 50000, chosen = [], more = 0;
+  function atStep(cents) { // where an amount sits along the wave
+    var d = cents / 100, i = 0;
+    while (i < STEPS.length - 1 && STEPS[i + 1] <= d) i++;
+    return i === STEPS.length - 1 ? i : i + (d - STEPS[i]) / (STEPS[i + 1] - STEPS[i]);
+  }
+  function setMore(cents, typing) {
+    more = Math.max(0, Math.min(MOST, cents));
+    var base = sum(chosen), total = usd(base + more);
+    if (!typing) sumBox.value = total.slice(1);
+    sumBox.style.width = Math.max(1, sumBox.value.length) * 0.52 + 0.1 + 'em';
+    tide.value = atStep(more); tide.setAttribute('aria-valuetext', more ? usd(more) + ' more, ' + total + ' in total' : 'Listed price, ' + total);
+    give.querySelector('.st-give__say').textContent = more ? usd(base) + ' price, plus ' + usd(more) + ' from you' : 'This is the listed price';
+    give.querySelector('.st-give__go').textContent = 'Continue with ' + total;
+    give.classList.toggle('has-more', more > 0);
+    order(); water.wake();
+  }
+  function order() {
     var list = pay.querySelector('ul'); list.textContent = '';
-    ids.forEach(function (id) {
-      var li = document.createElement('li'), img = new Image(56, 56), name = document.createElement('span'), cost = document.createElement('span');
-      img.src = songs[id].cover; img.alt = ''; name.textContent = songs[id].title; cost.textContent = usd(songs[id].price);
-      li.append(img, name, cost); list.appendChild(li);
-    });
-    pay.querySelector('.st-total').innerHTML = '<span>Total</span><span>' + usd(sum(ids)) + '</span>';
+    function row(img, title, cents) { var li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('span'); name.textContent = title; cost.textContent = usd(cents); li.append(img, name, cost); list.appendChild(li); }
+    chosen.forEach(function (id) { var img = new Image(56, 56); img.src = songs[id].cover; img.alt = ''; row(img, songs[id].title, songs[id].price); });
+    if (more) { var mark = document.createElement('i'); mark.className = 'st-pay__mark'; mark.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 24q5-9 10 0t10 0 10 0 10 0M8 36q5-9 10 0t10 0 10 0 10 0"/></svg>'; row(mark, 'Extra from you', more); }
+    pay.querySelector('.st-total').innerHTML = '<span>Total</span><span>' + usd(sum(chosen) + more) + '</span>';
+  }
+  var water = (function () {
+    var c = give.querySelector('canvas'), g = c.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)'), raf = 0, now = 0, t0 = 0, shape = [];
+    function sound(u) { // the song's loudness at this point along the wave, smoothed
+      if (!shape.length) return 0.5;
+      var p = Math.max(0, Math.min(1, u)) * (shape.length - 1), i = Math.floor(p), f = p - i; f = f * f * (3 - 2 * f);
+      return shape[i] * (1 - f) + shape[Math.min(i + 1, shape.length - 1)] * f;
+    }
+    function draw(ms) {
+      raf = 0; if (give.hidden || !pay.open) return;
+      var W = c.clientWidth, H = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), still = calm.matches, t = still ? 0 : (ms - t0) / 1000;
+      if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+      var goal = Number(tide.value) / 16; now = still ? goal : now + (goal - now) * 0.16;
+      var pad = 22, hx = pad + now * (W - pad * 2), rise = Math.pow(now, 0.6) * H * 0.36, swell = 0.7 + now * 0.5;
+      function low(x) { var e = sound(x / W); return H * 0.63 + swell * H * (0.115 * (0.5 + e) * Math.sin(x * 0.021 - t * 1.1) + 0.055 * e * Math.sin(x * 0.053 + t * 1.7)); }
+      function high(x) { var k = Math.min(1, x / Math.max(60, hx * 0.55)); return low(x) - rise * k * k * (3 - 2 * k); }
+      function line(f, from, to) { g.beginPath(); for (var x = from; x < to; x += 3) g.lineTo(x, f(x)); g.lineTo(to, f(to)); }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = g.lineJoin = 'round';
+      for (var d = 4; d > 0; d--) { line(function (x) { return low(x) + d * H * 0.045 + Math.sin(x * 0.017 + d + t * 0.6) * 2; }, 0, W); g.strokeStyle = 'rgba(150,104,214,' + (0.5 - d * 0.1) + ')'; g.lineWidth = 1; g.stroke(); }
+      if (rise > 1) {
+        var fill = g.createLinearGradient(0, H * 0.63 - rise, 0, H * 0.72); fill.addColorStop(0, 'rgba(212,184,114,0.34)'); fill.addColorStop(1, 'rgba(212,184,114,0)');
+        line(high, 0, hx); for (var x = hx; x > 0; x -= 3) g.lineTo(x, low(x)); g.closePath(); g.fillStyle = fill; g.fill();
+      }
+      line(low, 0, W); g.strokeStyle = '#f4efe6'; g.lineWidth = 2.5; g.stroke();
+      line(high, 0, hx); g.strokeStyle = '#d4b872'; g.lineWidth = 3; g.stroke();
+      g.beginPath(); g.arc(hx, high(hx), 13, 0, 7); g.fillStyle = '#d4b872'; g.fill(); g.beginPath(); g.arc(hx, high(hx), 5, 0, 7); g.fillStyle = '#1d0f33'; g.fill();
+      if (!still) raf = requestAnimationFrame(draw);
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener('resize', wake);
+    return { wake: wake, use: function (id) { var ids = [id].concat(songs[id].has || []), f = ids.map(function (i) { return waves[i]; }).filter(Boolean)[0], w = f ? f.w : [], n = 28; now = 0; t0 = performance.now(); shape = []; for (var i = 0; w.length && i < n; i++) { var part = w.slice(Math.floor(i * w.length / n), Math.max(Math.floor(i * w.length / n) + 1, Math.floor((i + 1) * w.length / n))); shape.push(part.reduce(function (a, b) { return a + b; }, 0) / part.length / 100); } } };
+  })();
+  function choose(ids) {
+    if (!ids.length) return;
+    turn++; audio.pause(); still(); clean(); chosen = ids; status.textContent = '';
+    give.querySelector('.st-give__lead').textContent = (ids.length === 1 ? songs[ids[0]].title + ' is ' : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more if you would like to.';
+    water.use(ids[0]); step(true); setMore(0);
+    if (!pay.open) { back = document.activeElement; pay.show(); behind(true); }
+    pay.scrollTop = 0; give.querySelector('h3').focus({ preventScroll: true }); water.wake();
+    stripeJs().catch(function () {}); // ready by the time they continue
+  }
+  function step(first) { give.hidden = !first; change.hidden = first; pay.classList.toggle('is-giving', first); }
+  tide.addEventListener('input', function () { setMore(STEPS[Math.round(Number(tide.value))] * 100); });
+  tide.addEventListener('keydown', function (e) {
+    var i = Math.round(atStep(more)), to = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: 16, PageUp: i + 3, PageDown: i - 3 }[e.key];
+    if (to !== undefined) { e.preventDefault(); setMore(STEPS[Math.max(0, Math.min(16, to))] * 100); }
+  });
+  function typed() { var v = sumBox.value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(v) ? Math.round(Number(v) * 100) : NaN; }
+  sumBox.addEventListener('input', function () { var c = typed(); setMore(c >= sum(chosen) ? c - sum(chosen) : 0, true); });
+  function settle() { // an amount below the price, or above the most we take, goes back to the nearest one allowed
+    var c = typed(), base = sum(chosen), ok = c >= base && c - base <= MOST;
+    setMore(c >= base ? c - base : 0);
+    if (!ok) give.querySelector('.st-give__say').textContent = c > base ? 'The most you can add is ' + usd(MOST) : 'The price starts at ' + usd(base);
+    return ok;
+  }
+  sumBox.addEventListener('change', settle);
+  sumBox.addEventListener('focus', function () { sumBox.select(); });
+  give.addEventListener('submit', function (e) { e.preventDefault(); if (settle()) checkout(chosen, more, give.elements.note.value.trim()); });
+  change.addEventListener('click', function () { turn++; clean(); status.textContent = ''; step(true); water.wake(); give.querySelector('h3').focus(); });
+
+  function checkout(ids, extra, note) {
+    var mine = ++turn;
+    clean(); step(false);
     status.textContent = 'Opening secure checkout.';
-    if (!pay.open) { back = document.activeElement; pay.show(); behind(true); pay.querySelector('.st-close').focus(); }
-    report('begin_checkout', items(ids));
-    post({ items: ids })
-     
+    pay.scrollTop = 0; change.focus({ preventScroll: true });
+    var sale = items(ids); sale.value += extra / 100; report('begin_checkout', sale);
+    post({ items: ids, more: extra, note: note || undefined })
       .then(function (r) {
         if (mine !== turn) return;
         if (r.code === 503) return problem('The store opens soon.', ids);
@@ -188,5 +266,5 @@
   paint();
   // A "Buy now" button elsewhere on the site links here with ?buy=get-up
   var want = new URLSearchParams(location.search).get('buy');
-  if (want && Object.prototype.hasOwnProperty.call(songs, want)) { history.replaceState(null, '', location.pathname); checkout([want]); }
+  if (want && Object.prototype.hasOwnProperty.call(songs, want)) { history.replaceState(null, '', location.pathname); choose([want]); }
 })();
