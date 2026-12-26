@@ -40,7 +40,7 @@
         area.hidden = false; full.width = W; full.height = H; c.width = Math.round(c.clientWidth * Math.min(2, devicePixelRatio || 1)); c.height = Math.round(c.width * H / W);
         function draw(gold, on) {
           on = on || c; g = on.getContext('2d'); g.setTransform(on.width / W, 0, 0, on.width / W, 0, 0);
-          g.fillStyle = '#1d0f33'; g.fillRect(0, 0, W, H); Art.paint(g, art, M, M, W - M * 2, gold, wave, 0, 0);
+          g.fillStyle = '#1d0f33'; g.fillRect(0, 0, W, H); Art.paint(g, art, M, M, W - M * 2, gold, wave);
           g.fillStyle = '#f4efe6'; g.textBaseline = 'alphabetic'; var size = 104; do { g.font = '400 ' + size + 'px "Playfair Display", Georgia, serif'; size -= 4; } while (g.measureText(p.title).width > W - M * 2 && size > 40);
           g.fillText(p.title, M, 1690); g.font = '400 38px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(244,239,230,0.8)'; g.fillText(p.by, M, 1766); g.fillText(day, M, 1880);
           var end = 'julieschatzmusic.com'; g.fillText(end, W - M - g.measureText(end).width, 1880);

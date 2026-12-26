@@ -49,11 +49,11 @@ window.JSMArt = (function () {
     };
   }
   // Draws the print. `much` is 0 to 1 of gold; `wave` is the song's 56 loudness bars, which shape the gold's edge.
-  function paint(g, art, x, y, size, much, wave, t, beat) {
+  function paint(g, art, x, y, size, much, wave) {
     g.fillStyle = '#160b28'; g.fillRect(x, y, size, size);
     if (much <= 0) { g.drawImage(art.ivory, x, y, size, size); return; }
     var top = y + size * (1 - much) , tall = size * 0.06 * Math.min(1, (1 - much) * 8), k = 120, soft = wave.map(function (v, i) { var a = 0, n = 0; for (var j = Math.max(0, i - 2); j <= Math.min(wave.length - 1, i + 2); j++) { a += wave[j]; n++; } return a / n; });
-    function edge(i) { var p = i / k * (wave.length - 1), a = Math.floor(p), f = p - a; f = f * f * (3 - 2 * f); var e = soft.length ? (soft[a] * (1 - f) + soft[Math.min(a + 1, soft.length - 1)] * f) / 100 : 0.5; return top + tall * (0.6 - 1.2 * e) + tall * 0.35 * Math.sin(i * 0.18 + t * 1.3) * (0.4 + beat); }
+    function edge(i) { var p = i / k * (wave.length - 1), a = Math.floor(p), f = p - a; f = f * f * (3 - 2 * f); var e = soft.length ? (soft[a] * (1 - f) + soft[Math.min(a + 1, soft.length - 1)] * f) / 100 : 0.5; return top + tall * (0.6 - 1.2 * e); }
     function trace(close) { g.beginPath(); for (var i = 0; i <= k; i++) g.lineTo(x + size * i / k, much >= 1 ? y : Math.max(y, edge(i))); if (close !== undefined) { g.lineTo(x + size, close); g.lineTo(x, close); g.closePath(); } }
     g.save(); trace(y); g.clip(); g.drawImage(art.ivory, x, y, size, size); g.restore();
     g.save(); trace(y + size); g.clip(); g.fillStyle = '#2a1712'; g.fillRect(x, y, size, size); g.drawImage(art.gold, x, y, size, size); g.restore();

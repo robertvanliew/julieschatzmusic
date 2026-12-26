@@ -111,9 +111,8 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
 .st-pay.is-giving .st-pay__form { display:none; }
 .st-pay.is-giving .st-close { color:#fff; }
 .st-pay.is-giving .st-close:hover { background:rgba(255,255,255,0.12); }
-.st-pay[open].is-giving { min-height:min(840px, calc(100dvh - 48px)); } /* stays one size while the amount changes */
 .st-pay__order > img { margin-bottom:28px; }
-.st-give { position:sticky; top:0; align-self:start; box-sizing:border-box; min-height:min(840px, calc(100dvh - 48px)); display:flex; flex-direction:column; align-items:center; min-width:0; padding:52px 40px 36px; font-family:var(--st-sans); color:#fff; text-align:center; }
+.st-give { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; padding:64px 48px; font-family:var(--st-sans); color:#fff; text-align:center; }
 .st-give h3 { margin:0; font:400 32px/1.2 var(--st-serif); color:#fff; outline:none; }
 .st-give__lead { max-width:40ch; margin:10px 0 0; text-wrap:balance; font-size:17px; line-height:1.5; color:var(--st-quiet); }
 .st-give__sum { display:flex; align-items:baseline; justify-content:center; max-width:100%; margin:18px 0 0; font:400 96px/1.1 var(--st-serif); cursor:text; }
@@ -128,26 +127,6 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
 .st-quick button:hover { border-color:var(--st-gold); }
 .st-quick button[aria-pressed="true"] { border-color:#f4efe6; background:#f4efe6; color:#1d0f33; }
 .has-more .st-quick button[aria-pressed="true"] { border-color:var(--st-gold); background:var(--st-gold); }
-.st-give__sound { position:absolute; left:20px; top:20px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 12px; border:0; border-radius:999px; background:none; font:500 15px/1 var(--st-sans); color:#fff; cursor:pointer; }
-.st-give__sound:hover { background:rgba(255,255,255,0.12); }
-.st-give__sound svg { width:22px; height:22px; fill:currentColor; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.st-give__sound .on { fill:none; opacity:0; }
-.st-give__sound.is-on { color:var(--st-gold); }
-.st-give__sound.is-on .on { opacity:1; }
-.st-print { display:block; width:100%; aspect-ratio:1; border-radius:4px; background:#160b28; opacity:0; transition:opacity 600ms ease; }
-.st-print.is-ready { opacity:1; }
-.st-print__say { margin:12px 0 0; font:400 15px/1.5 var(--st-sans); color:var(--st-quiet); }
-.st-give__top .st-print { display:none; }
-.st-tide { position:relative; align-self:stretch; flex:1 0 220px; max-height:340px; margin:4px -40px 0; overflow:hidden; }
-.st-tide canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
-.st-tide input { position:absolute; top:0; left:50px; width:calc(100% - 100px); height:100%; margin:0; opacity:0; cursor:grab; touch-action:pan-y; }
-.st-tide input::-webkit-slider-runnable-track { height:340px; }
-.st-tide input::-webkit-slider-thumb { width:44px; height:340px; }
-.st-tide input::-moz-range-thumb { width:44px; height:340px; border:0; }
-.st-tide input:active { cursor:grabbing; }
-.st-tide:has(input:focus-visible) { outline:2px solid var(--st-gold); outline-offset:-2px; border-radius:8px; }
-.st-tide__hint { position:absolute; left:52px; top:24%; font-size:15px; font-weight:500; color:var(--st-gold); pointer-events:none; transition:opacity 200ms ease; }
-.has-more .st-tide__hint { opacity:0; }
 .st-give__note { align-self:stretch; max-width:440px; width:100%; margin:4px auto 0; }
 .st-give__note summary { display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500; text-decoration:underline; text-decoration-color:var(--st-gold); text-underline-offset:5px; cursor:pointer; list-style:none; }
 .st-give__note summary::-webkit-details-marker { display:none; }
@@ -183,19 +162,9 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
   .st-pay__form { padding:20px 4px; }
   .st-close { color:#fff; }
   .st-give { position:relative; min-height:0; padding:68px 20px 0; }
-  .st-give__top { display:grid; grid-template-columns:92px minmax(0,1fr); gap:16px; align-items:center; width:100%; max-width:440px; text-align:left; }
-  .st-give__top .st-print { display:block; }
-  .st-give__top .st-give__lead { margin-top:6px; font-size:16px; text-wrap:pretty; }
-  .st-give__sound { left:8px; top:12px; }
-  .st-pay__order .st-print, .st-print__say { display:none; }
   .st-give h3 { font-size:25px; }
   .st-give__sum { margin-top:10px; font-size:76px; }
-  .st-tide { flex:none; height:168px; margin:0 -20px; }
-  .st-pay[open].is-giving { min-height:0; }
-  .st-tide input { left:16px; width:calc(100% - 32px); }
-  .st-tide__hint { left:18px; top:14px; }
   .st-give__go { position:sticky; bottom:calc(16px + env(safe-area-inset-bottom)); margin-bottom:20px; }
-  .is-giving .st-pay__order { display:none; } /* keeps the wave and the button on one screen; the order shows on the next step */
   .st-close:hover { background:rgba(255,255,255,0.12); }
 }
 @media (min-width:601px) and (max-width:900px) {
@@ -219,7 +188,7 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
   .ty-list li { grid-template-columns:80px minmax(0,1fr); gap:12px 18px; }
   .ty-files { grid-column:1 / -1; }
 }
-@media (prefers-reduced-motion:reduce) { .st-btn, .st-play, .st-tide__hint, .st-give__sum input { transition:none; } .st-wavebar { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .st-btn, .st-play, .st-give__sum input { transition:none; } .st-wavebar { animation:none; } }
 
 .ty-print { display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:56px; align-items:center; margin:64px 0; }
 .ty-print[hidden] { display:none; }
@@ -229,12 +198,42 @@ body:has(main.store) .jsm-global-cta-wrap { display:none !important; }
 .ty-print__do { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
 .ty-print__state { min-height:1.6em; }
 @media (max-width:820px) { .ty-print { grid-template-columns:minmax(0,1fr); gap:28px; } .ty-print canvas { max-width:440px; } }
-@media (prefers-reduced-motion:reduce) { .st-print, .st-quick button { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .st-print, .st-print__grip::after, .st-quick button { transition:none; } }
 @media (min-width:901px) and (max-height:880px) { /* laptops: everything, button included, without scrolling */
   .st-give { padding-top:44px; padding-bottom:28px; }
-  .st-tide { flex-basis:170px; }
-  .st-pay.is-giving .st-pay__order { padding-top:28px; }
-  .is-giving .st-pay__order > img { width:104px; margin-bottom:18px; }
-  .st-pay__order .st-print { width:200px; }
-  .is-giving .st-pay__order h2 { margin:20px 0 10px; font-size:24px; }
 }
+/* Choosing the amount: the print on one side, the figure on the other */
+.st-print__art { position:relative; }
+.st-print canvas { display:block; width:100%; aspect-ratio:1; background:#160b28; opacity:0; transition:opacity 700ms ease; }
+.st-print.is-ready canvas { opacity:1; }
+.st-print__grip { position:absolute; left:0; right:0; top:100%; height:52px; margin-top:-26px; cursor:ns-resize; touch-action:none; }
+.st-print__grip::after { content:''; position:absolute; right:-14px; top:12px; width:28px; height:28px; box-sizing:border-box; border:2px solid #1d0f33; border-radius:50%; background:var(--st-gold); box-shadow:0 2px 10px rgba(0,0,0,0.5); transition:transform 200ms ease; }
+.st-print__grip:hover::after { transform:scale(1.15); }
+.st-print__grip span { position:absolute; right:24px; top:11px; padding:6px 12px; border-radius:999px; background:#1d0f33; font:500 15px/1.2 var(--st-sans); color:var(--st-gold); transition:opacity 200ms ease; }
+.st-pay:has(.has-more) .st-print__grip span { opacity:0; }
+.st-pay:not(.is-giving) .st-print__grip { display:none; }
+.st-print__label { margin:20px 0 0; font:400 15px/1.55 var(--st-sans); color:var(--st-quiet); }
+.st-print__label strong { display:block; margin-bottom:4px; font:400 21px/1.3 var(--st-serif); color:#fff; }
+.st-pay:not(.is-giving) .st-print__label { display:none; }
+.st-tide { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
+.st-pay:has(.st-tide:focus-visible) .st-print__grip::after { outline:2px solid #fff; outline-offset:3px; }
+.st-pay[open].is-giving { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.is-giving .st-pay__order { display:grid; align-content:center; padding:56px 56px 48px; }
+.is-giving .st-pay__order > :not(.st-print) { display:none; }
+.st-quick { margin-top:20px; }
+.st-give__note { margin-top:28px; }
+.st-give__go { margin-top:20px; }
+@media (min-width:901px) and (max-height:700px) { .is-giving .st-print__art { max-width:340px; } .st-give { padding-top:40px; padding-bottom:32px; } }
+@media (max-width:900px) {
+  .st-pay[open].is-giving { display:block; }
+  .st-pay.is-giving .st-pay__order { display:block; padding:56px 20px 0; background:none; }
+  .is-giving .st-print { width:min(290px, 100%); margin:0 auto; }
+  .st-pay .st-print__label { display:none; } /* the line under the heading names the song */
+  .st-give:has(details[open]) .st-give__go { position:static; }
+  .st-pay:not(.is-giving) .st-print { display:none; }
+  .st-give { padding:32px 20px 0; }
+  .st-give__lead { margin-top:4px; }
+  .st-quick { margin-top:12px; }
+  .st-give__note { margin-top:10px; }
+}
+@media (min-width:601px) and (max-width:900px) { .is-giving .st-print { width:420px; } }

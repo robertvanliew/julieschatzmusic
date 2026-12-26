@@ -141,15 +141,14 @@ const main = `<main class="region-main store" id="store">
 
   <div class="st-bag" id="stBag" data-bottom-bar role="region" aria-label="Your bag" hidden><p aria-live="polite"></p><button type="button" class="st-save" hidden></button><button type="button" class="st-clear">Empty bag</button><button type="button" class="st-btn st-btn--main">Check out</button></div>
   <dialog class="st-pay" id="stPay" aria-labelledby="st-pay-title">
-    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><canvas class="st-print" role="img" aria-label="Your print: the cover engraved in fine lines, with gold for anything you add"></canvas><p class="st-print__say">Your print. The lines fall differently for every order, so this one is only yours. Save it after you pay.</p><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
+    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><div class="st-print"><div class="st-print__art"><canvas aria-hidden="true"></canvas><div class="st-print__grip" aria-hidden="true"><span>Drag up to give more</span></div></div><p class="st-print__label"><strong class="st-print__name"></strong><span>Engraved for this order. No other print has the same lines, and it is yours to save after you pay.</span></p></div><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
     <form class="st-give" id="stGive" novalidate hidden>
-      <button type="button" class="st-give__sound" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span>Play the song</span></button>
-      <div class="st-give__top"><canvas class="st-print" aria-hidden="true"></canvas><div><h3 tabindex="-1">Choose what you pay</h3>
-      <p class="st-give__lead"></p></div></div>
+      <h3 tabindex="-1">Choose what you pay</h3>
+      <p class="st-give__lead"></p>
       <label class="st-give__sum"><span class="st-give__name">Amount in US dollars</span><span aria-hidden="true">$</span><input name="sum" type="text" inputmode="decimal" autocomplete="off" maxlength="7"></label>
       <p class="st-give__say" role="status"></p>
       <div class="st-quick" role="group" aria-label="Quick amounts"></div>
-      <div class="st-tide"><canvas class="st-tide__wave" aria-hidden="true"></canvas><span class="st-tide__hint" aria-hidden="true">Drag to give more</span><input name="tide" type="range" min="0" max="16" step="any" value="0" aria-label="Give more than the listed price"></div>
+      <input class="st-tide" name="tide" type="range" min="0" max="16" step="any" value="0" aria-label="Give more than the listed price">
       <details class="st-give__note"><summary>Write Julie a note</summary><div class="st-card"><label for="stNote">Dear Julie,</label><textarea id="stNote" name="note" maxlength="240" rows="3" aria-label="Your note to Julie"></textarea><span class="st-card__left" aria-live="polite"></span></div></details>
       <button class="st-btn st-btn--main st-give__go">Continue</button>
     </form>
