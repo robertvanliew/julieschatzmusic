@@ -22,7 +22,8 @@
         li.append(img, text, files); list.appendChild(li);
       });
       say((r.j.gift ? 'Your donation means a lot. ' : r.j.more ? 'Your extra means a lot. ' : '') + (r.j.items.length > 1 ? 'Everything is ready. It is all yours to keep.' : r.j.items[0].title + ' is ready. It is yours to keep.'));
-      document.getElementById('tyNote').hidden = false; document.getElementById('tyLicense').hidden = !r.j.license;
+      document.getElementById('tyNote').hidden = false; var box = document.getElementById('tyLicense'); box.hidden = !r.j.licenses.length; box.textContent = 'Your license: ';
+      r.j.licenses.forEach(function (l, i) { var a = document.createElement('a'); a.className = 'st-link'; a.href = l.file; a.download = l.file.split('/').pop(); a.textContent = 'Download the ' + l.name; if (i) box.append(' and '); box.append(a); });
       if (order.indexOf('free:')) try { localStorage.removeItem('jsm-bag'); } catch (e) {}
       setTimeout(load, 50 * 60000); // file links last an hour; keep them fresh while the page is open
     }).catch(function () { say('Your downloads did not load. Check your connection, then reload this page.'); });

@@ -7,7 +7,7 @@
 
 'use strict';
 
-const { SITE, ITEMS, ORDER_DAYS, licensed, forSale, tidy, isOpen, stripe, paidItems, refunded, freeToken, freeOk, email, downloads, readBody, send, moreOf, noteOf } = require('../lib/store.js');
+const { SITE, ITEMS, ORDER_DAYS, licensed, licenses, forSale, tidy, isOpen, stripe, paidItems, refunded, freeToken, freeOk, email, downloads, readBody, send, moreOf, noteOf } = require('../lib/store.js');
 const { buildFreeEmail } = require('../lib/store-email.js');
 const { visitor, overLimit } = require('../lib/form-guard.js');
 
@@ -33,7 +33,7 @@ module.exports = async function handler(req, res) {
       if (overLimit('store-order:' + ip, 40, 600000)) return send(res, 429, { error: 'Too many tries. Please wait a few minutes.' });
       if (free) {
         if (!freeOk(free)) return send(res, 410, { error: 'This link has expired. You can ask for the free pack again in the store.' });
-        return send(res, 200, { items: await downloads(['free-sampler']), license: true });
+        return send(res, 200, { items: await downloads(['free-sampler']), licenses: licenses(['free-sampler']) });
       }
       if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(order)) return send(res, 400, { error: 'That order link is not complete. Please use the link in your email.' });
       let session;
@@ -43,7 +43,7 @@ module.exports = async function handler(req, res) {
       if (!ids) return send(res, 409, { error: 'This order has not been paid yet.', pending: session.status === 'complete' });
       if (refunded(session)) return send(res, 410, { error: 'This order was refunded, so its downloads are closed.' });
       if (Date.now() / 1000 - session.created > ORDER_DAYS * 86400) return send(res, 410, { error: 'This download link has expired. Write to bookings@julieschatzmusic.com and Julie will send your music again.' });
-      return send(res, 200, { items: await downloads(ids), more: Number(session.metadata.more) > 0, gift: ids.every(id => ITEMS[id].gift), license: ids.some(licensed) });
+      return send(res, 200, { items: await downloads(ids), more: Number(session.metadata.more) > 0, gift: ids.every(id => ITEMS[id].gift), licenses: licenses(ids) });
     }
 
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -96,7 +96,7 @@ module.exports = async function handler(req, res) {
         label: { type: 'custom', custom: 'Hear from Julie about new music?' },
         dropdown: { options: [{ label: 'Yes, email me', value: 'yes' }, { label: 'No thanks', value: 'no' }] },
       }],
-      metadata: { store: 'julie-schatz', items: ids.join(','), more: more || null, note: note || null, license: ids.some(licensed) ? 'agreed' : null },
+      metadata: { store: 'julie-schatz', items: ids.join(','), more: more || null, note: note || null, license: ids.some(licensed) ? 'agreed: ' + licenses(ids).map(l => l.name).join(', ') : null },
     });
     return send(res, 200, { clientSecret: session.client_secret, key: process.env.STRIPE_PUBLISHABLE_KEY });
   } catch (e) {

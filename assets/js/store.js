@@ -178,7 +178,7 @@
     give.querySelector('.st-give__name').textContent = gift() ? 'Donation in US dollars' : 'Amount in US dollars';
     give.querySelector('.st-give__lead').textContent = gift() ? 'For promotional use only. Your donation supports Julie’s music.' : (ids.length === 1 ? songs[ids[0]].title + (songs[ids[0]].has ? ' come to ' : ' is ') : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more.';
     var many = ids.length > 1, art = pay.querySelector('.st-cover'); pay.classList.toggle('is-many', many); if (!many) { art.src = songs[ids[0]].cover; art.alt = songs[ids[0]].title + ' cover'; } step(true); amounts(); setMore(gift() && ids.length === 1 ? 300 - sum(ids) : 0);
-    agree.checked = false; agreeRow.hidden = !needsLicense(); agreeSay.textContent = '';
+    agree.checked = false; agreeRow.hidden = !needsLicense(); agreeLinks(); agreeSay.textContent = '';
     if (!pay.open) { back = document.activeElement; pay.show(); behind(true); }
     pay.scrollTop = 0; give.querySelector('h3').focus({ preventScroll: true });
     stripeJs().catch(function () {}); // ready by the time they continue
@@ -186,6 +186,14 @@
   function step(first) { give.hidden = !first; change.hidden = first; pay.classList.toggle('is-giving', first); }
   var agree = give.elements.agree, agreeRow = give.querySelector('.st-agree'), agreeSay = give.querySelector('.st-agree__say');
   agree.addEventListener('change', function () { agreeSay.textContent = ''; agree.removeAttribute('aria-invalid'); });
+  function agreeLinks() { // names the license, or both when the bag holds a beat and a pack
+    var span = agreeRow.querySelector('span'), seen = []; span.textContent = 'I agree to the ';
+    chosen.forEach(function (id) {
+      var l = songs[id].license; if (!l || seen.indexOf(l[1]) > -1) return;
+      var a = document.createElement('a'); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l[0];
+      if (seen.length) span.append(' and '); span.append(a); seen.push(l[1]);
+    });
+  }
   function agreed() {
     if (!needsLicense() || agree.checked) return true;
     agreeSay.textContent = 'Please agree to the license first.'; agree.setAttribute('aria-invalid', 'true'); agree.focus(); return false;
@@ -228,8 +236,8 @@
   pay.querySelector('.st-close').addEventListener('click', function () { pay.close(); });
 
   // The free pack, sent by email
-  var free = document.getElementById('stFree'), say = free.querySelector('.st-free__say'), busy = false;
-  free.addEventListener('submit', function (e) {
+  var free = document.getElementById('stFree'), say = free && free.querySelector('.st-free__say'), busy = false;
+  if (free) free.addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return;
     var mail = free.elements.email;
     if (!mail.value.trim() || !mail.checkValidity()) { say.textContent = 'Please check your email address.'; mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
@@ -239,6 +247,32 @@
       say.textContent = r.code === 503 ? 'The store opens soon.' : r.j.error || 'That did not work. Please try again.';
     }).catch(function () { say.textContent = 'That did not work. Check your connection and try again.'; }).then(function () { busy = false; });
   });
+
+  // Share: the phone's own share sheet, or a short menu on a computer
+  var menu = document.createElement('div'), from = null; menu.className = 'st-menu'; menu.hidden = true; menu.setAttribute('role', 'group');
+  function shut(focus) { if (menu.hidden) return; menu.hidden = true; from.setAttribute('aria-expanded', 'false'); if (focus) from.focus(); }
+  function shared(how, b) { report('share', { method: how, content_type: 'music', item_id: b.dataset.share }); }
+  function copy(b, link) {
+    function ok() { b.lastChild.textContent = 'Link copied'; setTimeout(function () { b.lastChild.textContent = 'Share'; }, 2000); shared('copy_link', b); }
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, function () { window.prompt('Copy this link:', link); }); else window.prompt('Copy this link:', link);
+  }
+  document.querySelectorAll('.st-share').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var link = location.origin + b.dataset.share, text = b.dataset.name + ' by Julie Schatz', u = encodeURIComponent(link), t = encodeURIComponent(text);
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: text, url: link }).then(function () { shared('native_share', b); }).catch(function () {}); return; }
+      if (from === b && !menu.hidden) { shut(true); return; }
+      shut(); from = b; menu.textContent = ''; menu.setAttribute('aria-label', 'Share ' + b.dataset.name);
+      var c = document.createElement('button'); c.type = 'button'; c.textContent = 'Copy link'; c.addEventListener('click', function () { shut(true); copy(b, link); }); menu.append(c);
+      [['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u], ['X', 'https://x.com/intent/post?text=' + t + '&url=' + u], ['WhatsApp', 'https://wa.me/?text=' + t + '%20' + u], ['Email', 'mailto:?subject=' + t + '&body=' + u]].forEach(function (s) {
+        var a = document.createElement('a'); a.href = s[1]; a.textContent = s[0]; if (s[0] !== 'Email') { a.target = '_blank'; a.rel = 'noopener'; }
+        a.addEventListener('click', function () { shared(s[0].toLowerCase(), b); shut(); }); menu.append(a);
+      });
+      b.parentNode.append(menu); menu.hidden = false; b.setAttribute('aria-expanded', 'true'); c.focus({ preventScroll: true });
+    });
+  });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(true); });
 
   paint();
   // A "Buy now" button elsewhere on the site links here with ?buy=get-up
