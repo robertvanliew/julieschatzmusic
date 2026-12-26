@@ -141,7 +141,7 @@ const main = `<main class="region-main store" id="store">
 
   <div class="st-bag" id="stBag" data-bottom-bar role="region" aria-label="Your bag" hidden><p aria-live="polite"></p><button type="button" class="st-save" hidden></button><button type="button" class="st-clear">Empty bag</button><button type="button" class="st-btn st-btn--main">Check out</button></div>
   <dialog class="st-pay" id="stPay" aria-labelledby="st-pay-title">
-    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><div class="st-print"><div class="st-print__art"><canvas aria-hidden="true"></canvas><div class="st-print__grip" aria-hidden="true"><span>Drag up to give more</span></div></div><p class="st-print__label"><strong class="st-print__name"></strong><span>Engraved for this order. No other print has the same lines, and it is yours to save after you pay.</span></p></div><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
+    <div class="st-pay__order"><img src="/assets/email/logo-ivory.png" alt="Julie Schatz Music" width="150"><div class="st-print"><div class="st-print__art"><canvas aria-hidden="true"></canvas><div class="st-print__grip" aria-hidden="true"><span>Drag up to give more</span></div></div><p class="st-print__label"><strong class="st-print__name"></strong><span>One of one. Yours to save after you pay.</span></p></div><h2 id="st-pay-title">Your order</h2><ul></ul><p class="st-total"></p><button type="button" class="st-change" hidden>Change the amount</button></div>
     <form class="st-give" id="stGive" novalidate hidden>
       <h3 tabindex="-1">Choose what you pay</h3>
       <p class="st-give__lead"></p>

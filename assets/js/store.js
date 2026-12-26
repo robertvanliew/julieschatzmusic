@@ -157,7 +157,7 @@
     if (!typing) sumBox.value = total.slice(1);
     sumBox.style.width = Math.max(1, sumBox.value.length) * 0.52 + 0.1 + 'em';
     tide.value = atStep(more); tide.setAttribute('aria-valuetext', more ? usd(more) + ' more, ' + total + ' in total' : 'Listed price, ' + total);
-    give.querySelector('.st-give__say').textContent = more ? usd(base) + ' price, plus ' + usd(more) + ' from you' : 'This is the listed price';
+    give.querySelector('.st-give__say').textContent = more ? usd(base) + ' price, plus ' + usd(more) + ' from you' : '';
     give.querySelector('.st-give__go').textContent = 'Continue with ' + total;
     give.classList.toggle('has-more', more > 0);
     [].forEach.call(quick.children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.sum) === base + more)); });
@@ -206,7 +206,7 @@
   function choose(ids) {
     if (!ids.length) return;
     turn++; audio.pause(); still(); clean(); chosen = ids; status.textContent = '';
-    give.querySelector('.st-give__lead').textContent = (ids.length === 1 ? songs[ids[0]].title + (songs[ids[0]].has ? ' come to ' : ' is ') : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more if you would like to.';
+    give.querySelector('.st-give__lead').textContent = (ids.length === 1 ? songs[ids[0]].title + (songs[ids[0]].has ? ' come to ' : ' is ') : 'Your bag comes to ') + usd(sum(ids)) + '. Pay that, or more.';
     print.use(ids[0]); step(true); amounts(); setMore(0);
     if (!pay.open) { back = document.activeElement; pay.show(); behind(true); }
     pay.scrollTop = 0; give.querySelector('h3').focus({ preventScroll: true }); print.wake();
