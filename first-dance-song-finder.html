@@ -2245,6 +2245,7 @@ document.addEventListener('DOMContentLoaded', function () {
         headers: { 'Accept': 'application/json' }
       });
       if (response.ok) {
+        if (window.jsmLead) window.jsmLead(form); // GA4 generate_lead
         // Meta conversion event: Lead (form successfully submitted to Formspree)
         try {
           const fd = new FormData(form);
