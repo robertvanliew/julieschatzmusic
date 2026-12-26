@@ -15,8 +15,12 @@ const ABOUT = {
   'wait-for-me': { apple: '1800388925', tag: 'Single, 2025', alt: 'Wait For Me cover art: a figure walking a sunlit path through dark woods' },
   'beyond-your-mind': { apple: '1793706674', tag: 'UK garage, 2025', alt: 'Beyond Your Mind cover art: a trumpet lying on a wet concrete floor' },
   'buzz-in-london': { apple: '1784185762', tag: 'Single, 2024', alt: 'Buzz in London cover art: a red Underground train rushing into a tiled station' },
+  // Only sold here. The preview is ours: assets/beats/previews/<id>.mp3
+  'every-time': { length: '3:19', tag: 'Julie Schatz', alt: 'Every Time cover art: the song’s sound drawn as fine lines on deep violet' },
+  'every-time-you-call-my-name': { length: '2:16', tag: 'Julie Schatz', alt: 'Every Time You Call My Name cover art: the song’s sound drawn as fine lines on dark red' },
+  'just-wanna-love-you': { length: '3:27', tag: 'Julie Schatz', alt: 'Just Wanna Love You cover art: the song’s sound drawn as fine lines on deep teal' },
 };
-const track = id => { const t = between(home, 'data-apple-id="' + id + '"', '</li>'); return { preview: between(t, 'data-preview="', '"'), length: between(t, 'data-length="', '"') }; };
+const track = id => { const own = Object.keys(ABOUT).find(k => k === id); if (own) return { preview: '/assets/beats/previews/' + own + '.mp3', length: ABOUT[own].length }; const t = between(home, 'data-apple-id="' + id + '"', '</li>'); return { preview: between(t, 'data-preview="', '"'), length: between(t, 'data-length="', '"') }; };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-i-play" d="M8 5v14l11-7z"/><path class="st-i-pause" d="M7 5h3.500v14H7zm6.500 0H17v14h-3.500z"/></svg>'.split('.500').join('.5');
 const buttons = (id, s) => `<div class="st-actions">
             <button type="button" class="st-btn st-btn--main" data-buy="${id}">Buy now, ${usd(s.price)}</button>
@@ -37,7 +41,7 @@ const play = (id, s, t) => `<button type="button" class="st-play" data-song="${i
 
 const of = type => Object.keys(ITEMS).filter(id => ITEMS[id].type === type);
 const ids = of('song'), lead = ids[0], L = ITEMS[lead], LT = track(ABOUT[lead].apple);
-const card = id => { const s = ITEMS[id], a = ABOUT[id], t = track(a.apple); return `
+const card = id => { const s = ITEMS[id], a = ABOUT[id], t = track(a.apple || id); return `
         <li class="st-song">
           <div class="st-art"><img src="${s.cover}" alt="${esc(a.alt)}" width="640" height="640" loading="lazy" decoding="async">${play(id, s, t)}</div>
           <h3>${esc(s.title)}</h3>
@@ -151,7 +155,7 @@ const main = `<main class="region-main store" id="store">
     <button type="button" class="st-close" aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </dialog>
   <script type="application/json" id="stWaves">${JSON.stringify(Object.fromEntries(Object.keys(WAVES).map(id => [id, { ...WAVES[id], heard: HEARD[id] }])))}</script>
-  <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(Object.keys(ITEMS).filter(forSale).map(id => { const s = ITEMS[id]; return [id, { title: s.title, price: s.price, cover: s.cover, has: s.has, other: s.type === 'song' ? ['Buy ' + s.title + ' on iTunes', between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&')] : ['See ' + s.title, '/sample-pack/' + id + '/'] }]; })))}</script>`;
+  <script type="application/json" id="stSongs">${JSON.stringify(Object.fromEntries(Object.keys(ITEMS).filter(forSale).map(id => { const s = ITEMS[id]; return [id, { title: s.title, price: s.price, cover: s.cover, has: s.has, other: s.type === 'song' && !ABOUT[id].apple ? ['Write to Julie', 'mailto:bookings@julieschatzmusic.com'] : s.type === 'song' ? ['Buy ' + s.title + ' on iTunes', between(between(home, 'data-apple-id="' + ABOUT[id].apple + '"', '</li>'), 'class="track-buy" data-buy href="', '"').split('&amp;').join('&')] : ['See ' + s.title, '/sample-pack/' + id + '/'] }]; })))}</script>`;
 
 const title = 'Julie Schatz Store | Songs and Sample Packs', desc = 'Buy songs and royalty-free sample packs straight from Julie Schatz: live violin, piano, vocals, keys and bass. Hear them first, download right away.';
 const ld = { '@context': 'https://schema.org', '@graph': [
