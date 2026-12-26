@@ -175,11 +175,12 @@ const main = `<main class="region-main store" id="store">
       <h2 id="st-how">Good to know</h2>
       <dl class="st-facts">
         <div><dt>What you get</dt><dd>Songs are music files to keep, for your own listening. Please do not upload, resell or release them. Beats are music files to build your own song on. Sample packs are ZIP files to open on a computer and use in your own productions.</dd></div>
-        <div><dt>Using a beat</dt><dd>One purchase covers one song. You can release it on your own or with an independent label and keep the streaming income. Credit Julie as producer and co-writer. A major label release needs her clearance first. Julie still owns the beat and may sell it to other people too.</dd></div>
+        <div><dt>Using a beat</dt><dd>One purchase covers one song. Release it on your own or with an independent label, with no limit on streams, and keep the income from your recording. Credit Julie as producer and split the songwriting 50/50 with her. A major label release needs her clearance first. Julie still owns the beat and may sell it to other people too.</dd></div>
+        <div><dt>Live violin on your song</dt><dd>Julie can record real violin for your version of a beat. <a href="mailto:bookings@julieschatzmusic.com?subject=Live%20violin%20for%20my%20song" target="_blank">Write to her for a price</a>.</dd></div>
         <div><dt>Remixes</dt><dd>For promotional use and your own listening only. Please do not sell them, upload them or use them in ads or videos. Your donation supports Julie. It gives you no rights to the original song, and it is not tax-deductible.</dd></div>
         <div><dt>Giving more</dt><dd>The listed price is always enough. If you would like to give more, you can choose the amount before you pay.</dd></div>
         <div><dt>How it arrives</dt><dd>On the page right after you pay, and by email.</dd></div>
-        <div><dt>If something goes wrong</dt><dd>Write to <a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a> and Julie will put it right.</dd></div>
+        <div><dt>If something goes wrong</dt><dd>Write to <a href="mailto:bookings@julieschatzmusic.com" target="_blank">bookings@julieschatzmusic.com</a> and Julie will put it right.</dd></div>
       </dl>
     </section>
   </main>
@@ -301,7 +302,7 @@ write(K.page.slice(1, -1) + '.html', page({ js: 'store-license.js',
     <p><a class="st-link" href="${BACK}">Back to the ${THEM}</a></p>
   </main>`,
   after: t => t.replace('<script src="/assets/js/store-license.js" defer></script>', ''),
-}).split('bookings@julieschatzmusic.com</p>').join('<a href="mailto:bookings@julieschatzmusic.com">bookings@julieschatzmusic.com</a></p>'));
+}).split('bookings@julieschatzmusic.com</p>').join('<a href="mailto:bookings@julieschatzmusic.com" target="_blank">bookings@julieschatzmusic.com</a></p>'));
 });
 
 // One page per song and beat, for shared links. Get Up already has /get-up/.
