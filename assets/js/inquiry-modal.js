@@ -9,7 +9,7 @@
  * file fails to load, the links still work and go to the homepage form.
  *
  * The form posts to /api/inquiry/ exactly like the homepage form: same fields,
- * same checks (honeypot, time trap, email, phone, date, message length).
+ * same checks (honeypot, time trap, email, phone, date).
  * lead-tracking.js adds page_url / attribution fields on submit and
  * window.jsmLead() records generate_lead, so pop-up leads are counted and
  * Julie's email says which page they came from (form_source "inquiry-modal").
@@ -26,7 +26,6 @@
   var hasInlineForm = path === '/' || /^\/bookings(\/|\.html)?$/.test(path);
   var BOOKINGS_EMAIL = 'bookings@julieschatzmusic.com';
 
-  var MIN_MESSAGE = 30;
   var DISPOSABLE = ['mailinator.com', 'tempmail.com', 'temp-mail.io', 'temp-mail.org', 'guerrillamail.com', 'guerrillamail.net',
     'sharklasers.com', 'yopmail.com', '10minutemail.com', 'throwawaymail.com', 'dispostable.com', 'trashmail.com', 'maildrop.cc',
     'getairmail.com', 'mailnesia.com', 'mytemp.email', 'fakeinbox.com', 'spam4.me', 'mohmal.com', 'tempr.email', 'emailondeck.com',
@@ -71,8 +70,14 @@
     '.jim input::placeholder,.jim textarea::placeholder{color:rgba(255,255,255,0.5);}',
     '.jim input:focus,.jim select:focus,.jim textarea:focus{border-color:rgba(168,85,247,0.8);background:rgba(168,85,247,0.08);}',
     '.jim textarea{resize:vertical;min-height:110px;}',
-    '.jim__hint{font-family:"Inter",system-ui,sans-serif;font-size:11px;color:rgba(244,239,230,0.6);}',
-    '.jim__hint.is-met{color:#d4b872;}',
+    '.jim__song{margin:0 0 20px;padding-left:14px;border-left:2px solid #d4b872;font:500 15px/1.5 "Inter",system-ui,sans-serif;color:#fff;}.jim__song[hidden]{display:none;}',
+    '.jim__more{margin:0 0 18px;border-top:1px solid rgba(244,239,230,0.18);border-bottom:1px solid rgba(244,239,230,0.18);}',
+    '.jim__more summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;font:500 15px "Inter",system-ui,sans-serif;color:#fff;cursor:pointer;list-style:none;}',
+    '.jim__more summary::-webkit-details-marker{display:none;}',
+    '.jim__more summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px 12px;border:solid #d4b872;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);}',
+    '.jim__more[open] summary::after{margin-bottom:-4px;transform:rotate(225deg);}',
+    '.jim__more summary:focus-visible{outline:2px solid #d4b872;outline-offset:2px;}',
+    '.jim__more-in{padding:10px 0 4px;}',
     '.jim__consent{display:flex;gap:10px;align-items:flex-start;margin:6px 0 18px;font-family:"Inter",system-ui,sans-serif;font-size:13px;color:rgba(244,239,230,0.8);}',
     '.jim__consent input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;padding:0;border-radius:4px;-webkit-appearance:auto;appearance:auto;accent-color:#9333ea;}',
     '.jim__consent a{color:#d4b872;}',
@@ -94,6 +99,7 @@
     '<div class="jim__body">' +
     '<h2 id="jimTitle">Tell Julie about your event</h2>' +
     '<p class="jim__lede">A few details and Julie replies within 24 hours with availability and a quote.</p>' +
+    '<p class="jim__song" hidden></p>' +
     '<form class="jim__form" action="/api/inquiry/" method="POST" novalidate>' +
     '<input type="text" name="_gotcha" class="jim__gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<input type="hidden" name="_subject" value="New Booking Inquiry · pop-up form">' +
@@ -103,17 +109,9 @@
     '<div class="jim__row">' +
     '<label class="jim__field"><span class="jim__label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Full name" required minlength="2"></label>' +
     '<label class="jim__field"><span class="jim__label">Email</span><input type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>' +
-    '</div><div class="jim__row">' +
-    '<label class="jim__field"><span class="jim__label">Event date</span><input type="date" name="event_date" required></label>' +
-    '<label class="jim__field"><span class="jim__label">Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+1 555 123 4567" required></label>' +
-    '</div><div class="jim__row">' +
-    '<label class="jim__field"><span class="jim__label">Start time (approximate)</span><select name="start_time">' + timeOptions() + '</select></label>' +
-    '<label class="jim__field"><span class="jim__label">How long do you need music?</span><select name="event_hours">' +
-    '<option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option>' +
-    '<option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select></label>' +
     '</div>' +
-    '<label class="jim__field"><span class="jim__label">Venue or town</span><input type="text" name="venue" placeholder="Venue name, or just the town for now" required minlength="2"></label>' +
     '<div class="jim__row">' +
+    '<label class="jim__field"><span class="jim__label">Event date</span><input type="date" name="event_date" required></label>' +
     '<label class="jim__field"><span class="jim__label">Event type</span><select name="event_type" required>' +
     '<option value="" disabled selected>Select…</option>' +
     '<optgroup label="Wedding"><option value="wedding-ceremony">Wedding Ceremony</option><option value="wedding-cocktail">Cocktail Hour Only</option>' +
@@ -123,15 +121,28 @@
     '<option value="corporate">Corporate Gala / Brand Event</option><option value="dj-dx-julie">DJ DX × Julie (DJ + Live Violin)</option></optgroup>' +
     '<optgroup label="Other"><option value="production">Production &amp; Studio Work</option><option value="other">Other / Not Sure Yet</option></optgroup>' +
     '</select></label>' +
+    '</div>' +
+    '<label class="jim__consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about this inquiry. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span></label>' +
+    '<details class="jim__more"><summary>Add more details (optional)</summary><div class="jim__more-in">' +
+    '<div class="jim__row">' +
+    '<label class="jim__field"><span class="jim__label">Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+1 555 123 4567"></label>' +
+    '<label class="jim__field"><span class="jim__label">Venue or town</span><input type="text" name="venue" placeholder="Venue name, or just the town for now"></label>' +
+    '</div>' +
+    '<div class="jim__row">' +
+    '<label class="jim__field"><span class="jim__label">Start time (approximate)</span><select name="start_time">' + timeOptions() + '</select></label>' +
+    '<label class="jim__field"><span class="jim__label">How long do you need music?</span><select name="event_hours">' +
+    '<option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option>' +
+    '<option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select></label>' +
+    '</div>' +
+    '<div class="jim__row">' +
     '<label class="jim__field"><span class="jim__label">Guest count</span><select name="guest_count">' +
-    '<option value="not-sure" selected>Not sure yet</option><option value="under-50">Under 50</option><option value="50-100">50–100</option>' +
+    '<option value="" selected>Not sure yet</option><option value="under-50">Under 50</option><option value="50-100">50–100</option>' +
     '<option value="100-150">100–150</option><option value="150-250">150–250</option><option value="250-plus">250+</option></select></label>' +
+    '<label class="jim__field"><span class="jim__label">How did you hear about Julie?</span><input type="text" name="referral" placeholder="Instagram, planner, friend…"></label>' +
     '</div>' +
     '<label class="jim__field"><span class="jim__label">Tell Julie about your event</span>' +
-    '<textarea name="message" rows="4" required minlength="' + MIN_MESSAGE + '" placeholder="Ceremony, cocktail hour or reception? Songs you love, the feel you want for the day…"></textarea>' +
-    '<span class="jim__hint" data-counter>0 / ' + MIN_MESSAGE + ' minimum</span></label>' +
-    '<label class="jim__field"><span class="jim__label">How did you hear about Julie? (optional)</span><input type="text" name="referral" placeholder="Instagram, planner, friend…"></label>' +
-    '<label class="jim__consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about this inquiry. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span></label>' +
+    '<textarea name="message" rows="4" placeholder="Ceremony, cocktail hour or reception? Songs you love, the feel you want for the day…"></textarea></label>' +
+    '</div></details>' +
     '<button type="submit" class="jim__submit">Send inquiry</button>' +
     '<p class="jim__error" data-error hidden></p>' +
     '<p class="jim__note">Typically responds within 24 hours. All inquiries confidential.</p>' +
@@ -157,15 +168,6 @@
     date.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
     date.max = (d.getFullYear() + 3) + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 
-    var msg = form.querySelector('[name="message"]'), counter = form.querySelector('[data-counter]');
-    var update = function () {
-      var n = msg.value.trim().length;
-      counter.textContent = n + ' / ' + MIN_MESSAGE + ' minimum';
-      counter.classList.toggle('is-met', n >= MIN_MESSAGE);
-    };
-    msg.addEventListener('input', update);
-    form._jimUpdate = update;
-
     dialog.querySelector('.jim__close').addEventListener('click', close);
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
     dialog.addEventListener('close', function () {
@@ -188,13 +190,16 @@
         if (ev) form.querySelector('[name="event_type"]').value = ev;
       }
       var msg = form.querySelector('[name="message"]');
-      if (note && !msg.value.trim()) { msg.value = note + ': '; form._jimUpdate(); }
+      if (note && !msg.value.trim()) { msg.value = note + ': '; }
       // Song finder "Ask for it live" links: /#inquire?song=Moon%20River
       var song = (params.get('song') || '').trim();
       if (song && msg.value.indexOf(song) === -1) {
         msg.value = ('Song request: ' + song + '. ' + msg.value).trim() + ' ';
-        form._jimUpdate();
       }
+      // The message is folded away, so say which song is in it.
+      var said = dialog.querySelector('.jim__song');
+      said.hidden = !song;
+      said.textContent = song ? 'Your song: ' + song + '. It is already in your message.' : '';
     }
     document.body.classList.add('jim-open');
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
@@ -209,10 +214,17 @@
     else { dialog.removeAttribute('open'); document.body.classList.remove('jim-open'); }
   }
 
+  // Opens "Add more details" when the field is inside it.
+  function showMore(field) {
+    var more = field.closest('details');
+    if (more) more.open = true;
+  }
+
   function showError(msg, field) {
     var el = form.querySelector('[data-error]');
     el.textContent = msg;
     el.hidden = false;
+    if (field) showMore(field);
     if (field && field.focus) field.focus();
   }
 
@@ -239,7 +251,7 @@
 
     var phone = form.querySelector('[name="phone"]');
     var digits = phone.value.replace(/\D/g, '');
-    if (digits.length < 10) return showError('Please include a phone number with area code (10+ digits).', phone);
+    if (phone.value.trim() && digits.length < 10) return showError('Please include a phone number with area code (10+ digits), or leave it blank.', phone);
     if (digits.length > 15 || /(\d)\1{6,}/.test(digits) || /1234567|2345678|3456789|4567890/.test(digits)) return showError('Please enter a valid phone number.', phone);
 
     var date = form.querySelector('[name="event_date"]');
@@ -247,9 +259,6 @@
     today.setHours(0, 0, 0, 0);
     if (isNaN(picked.getTime())) return showError('Please select a valid event date.', date);
     if (picked < today) return showError('Please pick a date that has not passed yet.', date);
-
-    var msg = form.querySelector('[name="message"]');
-    if (msg.value.trim().length < MIN_MESSAGE) return showError('Please share a few more details about your event (' + MIN_MESSAGE + '+ characters).', msg);
 
     var btn = form.querySelector('.jim__submit');
     btn.disabled = true;

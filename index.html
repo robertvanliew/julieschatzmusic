@@ -2807,6 +2807,14 @@ nav {
 @media (max-width: 600px) {
   .ceremony-draft-banner { margin: 18px 24px 0; }
 }
+/* Optional questions, closed until someone wants them */
+.more-details { margin: 24px 0; border-top: 1px solid rgba(244,239,230,0.18); border-bottom: 1px solid rgba(244,239,230,0.18); }
+.more-details summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #fff; cursor: pointer; list-style: none; }
+.more-details summary::-webkit-details-marker { display: none; }
+.more-details summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 6px 4px 12px; border: solid #d4b872; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.more-details[open] summary::after { margin-bottom: -4px; transform: rotate(225deg); }
+.more-details summary:focus-visible { outline: 2px solid #d4b872; outline-offset: 3px; }
+.more-details__in { padding: 12px 0 0; }
 .inquiry-form {
   display: flex;
   flex-direction: column;
@@ -5068,47 +5076,9 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required>
         </div>
       </div>
-      <div class="field-row">
-        <div class="field-group">
-          <span class="field-label">Event Date</span>
-          <input type="date" name="event_date" id="eventDateInput" required>
-        </div>
-        <div class="field-group">
-          <span class="field-label">Phone</span>
-          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9\s\-().]{10,25}" maxlength="25" placeholder="+1 555 123 4567" required>
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field-group">
-          <span class="field-label">Start time (approximate)</span>
-          <select name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
-        </div>
-        <div class="field-group">
-          <span class="field-label">How long do you need music?</span>
-          <select name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
-        </div>
-      </div>
       <div class="field-group">
-          <span class="field-label">Venue or town</span>
-          <input type="text" name="venue" placeholder="Venue name, or just the town for now" required minlength="2">
-        </div>
-      <div class="field-row">
-        <div class="field-group">
-          <span class="field-label">Guest Count</span>
-          <select name="guest_count" required>
-            <option value="" disabled selected>Choose…</option>
-            <option value="under-50">Under 50</option>
-            <option value="50-100">50–100</option>
-            <option value="100-150">100–150</option>
-            <option value="150-250">150–250</option>
-            <option value="250-plus">250+</option>
-            <option value="not-sure">Not sure yet</option>
-          </select>
-        </div>
-      <div class="field-group">
-        <span class="field-label">How Did You Hear About Julie?</span>
-        <input type="text" name="referral" placeholder="Instagram, planner, friend…">
-      </div>
+        <span class="field-label">Event Date</span>
+        <input type="date" name="event_date" id="eventDateInput" required>
       </div>
       <div class="field-group">
         <span class="field-label">Event Type</span>
@@ -5143,15 +5113,57 @@ src="https://www.facebook.com/tr?id=2030903521125913&ev=PageView&noscript=1"
           <a href="/wedding-ceremony-songs/" class="picker-suggestion__link">Build your ceremony →</a>
         </div>
       </div>
-      <div class="field-group">
-        <span class="field-label">Tell Me About Your Event</span>
-        <textarea name="message" placeholder="Venue atmosphere, musical vibe, special requests, what kind of feeling you want for the day…" rows="4" required minlength="30"></textarea>
-        <span class="field-hint" data-counter>0 / 30 minimum</span>
-      </div>
       <label class="consent-row">
         <input type="checkbox" name="consent" required>
         <span>I agree to be contacted about this inquiry. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span>
       </label>
+      <details class="more-details">
+        <summary>Add more details (optional)</summary>
+        <div class="more-details__in">
+          <div class="field-row">
+            <div class="field-group">
+              <span class="field-label">Phone</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9\s\-().]{10,25}" maxlength="25" placeholder="+1 555 123 4567">
+            </div>
+            <div class="field-group">
+              <span class="field-label">Venue or town</span>
+              <input type="text" name="venue" placeholder="Venue name, or just the town for now">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <span class="field-label">Start time (approximate)</span>
+              <select name="start_time"><option value="" selected>Not sure yet</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option></select>
+            </div>
+            <div class="field-group">
+              <span class="field-label">How long do you need music?</span>
+              <select name="event_hours"><option value="not-sure" selected>Not sure yet</option><option value="30-min">30 minutes (ceremony only)</option><option value="1-hr">1 hour</option><option value="1.5-hr">1.5 hours</option><option value="2-hr">2 hours</option><option value="3-hr">3 hours</option><option value="4-hr">4 hours</option><option value="5-plus-hr">5+ hours</option></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <span class="field-label">Guest Count</span>
+              <select name="guest_count">
+                <option value="" selected>Choose…</option>
+                <option value="under-50">Under 50</option>
+                <option value="50-100">50–100</option>
+                <option value="100-150">100–150</option>
+                <option value="150-250">150–250</option>
+                <option value="250-plus">250+</option>
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <span class="field-label">How Did You Hear About Julie?</span>
+              <input type="text" name="referral" placeholder="Instagram, planner, friend…">
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Tell Me About Your Event</span>
+            <textarea name="message" placeholder="Venue atmosphere, musical vibe, special requests, what kind of feeling you want for the day…" rows="4"></textarea>
+          </div>
+        </div>
+      </details>
       <button type="submit" class="submit-inquiry-btn">Send Inquiry</button>
       <p class="form-note">Typically responds within 24 hours &middot; All inquiries confidential</p>
       <p class="form-error" data-form-error hidden></p>
@@ -7314,6 +7326,8 @@ function openInquiryFromHash() {
   if (song && msgField && !msgField.value.includes(song)) {
     msgField.value = ('Song request: ' + song + '. ' + msgField.value).trim() + ' ';
     msgField.dispatchEvent(new Event('input', { bubbles: true }));
+    const more = msgField.closest('details');
+    if (more) more.open = true; // so they see their song is already in the message
   }
   if (!dropdown.classList.contains('active')) {
     dropdown.classList.add('active');
@@ -7528,6 +7542,12 @@ if (testimonialsTrack) {
       alert(msg);
     }
   }
+  // Opens "Add more details" first when the field is inside it.
+  function reveal(field) {
+    const more = field.closest('details');
+    if (more) more.open = true;
+    field.focus();
+  }
   function clearError(form) {
     const errorEl = form.querySelector('[data-form-error]');
     if (errorEl) { errorEl.hidden = true; errorEl.textContent = ''; }
@@ -7655,27 +7675,27 @@ if (testimonialsTrack) {
         if (digits.length < 10) {
           e.preventDefault();
           showError(form, 'Please include a phone number with country code (10+ digits).');
-          phoneField.focus();
+          reveal(phoneField);
           return;
         }
         if (digits.length > 15) {
           e.preventDefault();
           showError(form, 'That phone number is too long. Please enter a real number (max 15 digits including country code).');
-          phoneField.focus();
+          reveal(phoneField);
           return;
         }
         // Reject runs of >6 identical digits - classic spam pattern
         if (/(\d)\1{6,}/.test(digits)) {
           e.preventDefault();
           showError(form, 'Please enter a valid phone number.');
-          phoneField.focus();
+          reveal(phoneField);
           return;
         }
         // Reject obvious incrementing sequences (12345678910...)
         if (/0?1234567|2345678|3456789|4567890|5678901|6789012|7890123|8901234|9012345/.test(digits)) {
           e.preventDefault();
           showError(form, 'Please enter a valid phone number.');
-          phoneField.focus();
+          reveal(phoneField);
           return;
         }
       }
