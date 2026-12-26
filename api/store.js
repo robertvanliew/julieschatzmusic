@@ -7,7 +7,7 @@
 
 'use strict';
 
-const { SITE, ITEMS, ORDER_DAYS, forSale, tidy, isOpen, stripe, paidItems, refunded, freeToken, freeOk, email, downloads, readBody, send, moreOf, noteOf } = require('../lib/store.js');
+const { SITE, ITEMS, ORDER_DAYS, forSale, tidy, isOpen, stripe, paidItems, refunded, freeToken, freeOk, email, downloads, readBody, send, moreOf, noteOf, artOf } = require('../lib/store.js');
 const { buildFreeEmail } = require('../lib/store-email.js');
 const { visitor, overLimit } = require('../lib/form-guard.js');
 
@@ -43,7 +43,11 @@ module.exports = async function handler(req, res) {
       if (!ids) return send(res, 409, { error: 'This order has not been paid yet.', pending: session.status === 'complete' });
       if (refunded(session)) return send(res, 410, { error: 'This order was refunded, so its downloads are closed.' });
       if (Date.now() / 1000 - session.created > ORDER_DAYS * 86400) return send(res, 410, { error: 'This download link has expired. Write to bookings@julieschatzmusic.com and Julie will send your music again.' });
-      return send(res, 200, { items: await downloads(ids), more: Number(session.metadata.more) > 0 });
+      const m = session.metadata, first = ITEMS[ids[0]];
+      return send(res, 200, {
+        items: await downloads(ids), more: Number(m.more) > 0,
+        print: artOf(m.art) ? { seed: m.art, id: ids[0], title: ids.length > 1 ? first.title + ' and more' : first.title, by: first.type === 'song' ? first.by : 'Julie Schatz', cover: first.cover, more: Number(m.more) || 0, note: m.note || '', on: session.created } : null,
+      });
     }
 
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -68,7 +72,7 @@ module.exports = async function handler(req, res) {
 
     const asked = Array.isArray(body.items) ? body.items.slice(0, 40).map(String) : [];
     if (!asked.length || !asked.every(forSale)) return send(res, 400, { error: 'Please choose something first.' });
-    const more = moreOf(body.more), note = noteOf(body.note);
+    const more = moreOf(body.more), note = noteOf(body.note), art = artOf(body.art);
     if (more === null) return send(res, 400, { error: 'Please check the amount.' });
     const ids = tidy(asked);
 
@@ -95,7 +99,7 @@ module.exports = async function handler(req, res) {
         label: { type: 'custom', custom: 'Hear from Julie about new music?' },
         dropdown: { options: [{ label: 'Yes, email me', value: 'yes' }, { label: 'No thanks', value: 'no' }] },
       }],
-      metadata: { store: 'julie-schatz', items: ids.join(','), more: more || null, note: note || null },
+      metadata: { store: 'julie-schatz', items: ids.join(','), more: more || null, note: note || null, art: art || null },
     });
     return send(res, 200, { clientSecret: session.client_secret, key: process.env.STRIPE_PUBLISHABLE_KEY });
   } catch (e) {

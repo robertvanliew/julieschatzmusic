@@ -284,6 +284,11 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
       <p class="st-lede" id="tyLine" role="status">Getting your downloads ready.</p>
     </header>
     <ul class="ty-list" id="tyList"></ul>
+    <section class="ty-print" id="tyPrint" hidden>
+      <canvas id="tyArt" role="img"></canvas>
+      <div><h2>Your print</h2><p id="tyPrintSay"></p><blockquote id="tyLetter" hidden><p></p></blockquote>
+      <p class="ty-print__do"><button type="button" class="st-btn st-btn--main" id="tySave">Save your print</button><button type="button" class="st-btn" id="tyShare" hidden>Share it</button></p><p class="ty-print__state" id="tyState" role="status"></p></div>
+    </section>
     <p class="ty-note" id="tyNote" hidden>You also have an email with a link back to this page. It works for 30 days, so save your files.</p>
     <p><a class="st-link" href="/store/">Back to the store</a></p>
     <noscript><p>Please turn on JavaScript to see your downloads, or use the link in your email.</p></noscript>
@@ -389,6 +394,7 @@ figcaption { font-family:'Inter',sans-serif; font-size:13px; line-height:1.5; co
 })();
 </script>
 
+<script src="/assets/js/store-art.js" defer></script>
 <script src="/assets/js/store-thank-you.js" defer></script>
 <script src="/assets/js/nav-dropdown.js" defer></script>
 </body>
