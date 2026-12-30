@@ -87,12 +87,12 @@ const TOOLS = [
   {
     name: 'get_price_estimate',
     title: 'Price estimate from the published rate sheet',
-    description: 'Starting price from Julie\'s published rate sheet. Zones by distance from Brooklyn: 1 = NYC, Hoboken, Jersey City; 2 = most of Long Island, Westchester, Northern NJ, Greenwich; 3 = Fairfield County CT, Central NJ, deeper Suffolk; 4 = Hamptons, deep Hudson Valley, inland CT (quoted individually). Corporate events start at $1,200 for solo violin; other corporate formats are quoted individually. DJ + live violin starts at $3,500.',
+    description: 'Starting price from Julie\'s published rate sheet. Zones by distance from Brooklyn: 1 = NYC, Hoboken, Jersey City; 2 = most of Long Island, Westchester, Northern NJ, Greenwich; 3 = Fairfield County CT, Central NJ, deeper Suffolk; 4 = Hamptons, deep Hudson Valley, inland CT (quoted individually). Corporate events start at $1,200 for solo violin; other corporate formats are quoted individually. DJ + live violin for weddings and private events (4 hours, Zone 1) is $3,800 added to a ceremony or cocktail booking, or $4,500 on its own; for corporate events it starts at $3,500.',
     inputSchema: {
       type: 'object',
       properties: {
         event_type: { type: 'string', enum: ['wedding', 'private', 'corporate'], description: 'wedding, private event (party, proposal, dinner), or corporate' },
-        music: { type: 'string', enum: ['violin', 'piano', 'both', 'duo'], description: 'Solo violin, solo piano, violin and piano with Julie on both, or the Soul Shades duo (two musicians)' },
+        music: { type: 'string', enum: ['violin', 'piano', 'both', 'duo'], description: 'Solo violin, solo piano, violin and piano with Julie on both, or the Violin and Piano Duo (two musicians)' },
         coverage: { type: 'string', enum: ['one', 'both', 'two'], description: 'Weddings: one = ceremony or cocktail hour (up to 1 hour), both = ceremony and cocktail hour. Private events: one = up to 1 hour, two = 2 hours.' },
         zone: { type: 'integer', minimum: 1, maximum: 4, description: 'Travel zone (see description). Default 1.' },
         extra_hours: { type: 'integer', minimum: 0, maximum: 6, description: 'Extra hours beyond the package, $300 each' },

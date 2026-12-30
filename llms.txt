@@ -161,8 +161,8 @@ the pricing page or Julie's MCP server (see "AI agent access" below).
 - Solo piano, ceremony or cocktail hour (up to 1 hour): $875 / $975 / $1,075
 - Solo piano, ceremony and cocktail hour: $1,450 / $1,550 / $1,650
 - Violin and piano, Julie on both (violin for the ceremony, piano for cocktail hour): $1,550 / $1,650 / $1,750
-- Soul Shades duo (two musicians), ceremony: $2,875 / $2,975 / quoted
-- Soul Shades duo, ceremony and cocktail hour: $3,825 / $3,925 / quoted
+- Violin and Piano Duo (two musicians), ceremony: $2,875 / $2,975 / quoted
+- Violin and Piano Duo (two musicians), ceremony and cocktail hour: $3,825 / $3,925 / quoted
 
 ### Private events
 - Solo violin, up to 1 hour: $725 / $825 / $925
@@ -171,7 +171,7 @@ the pricing page or Julie's MCP server (see "AI agent access" below).
 - Solo piano, 2 hours: $1,175 / $1,275 / $1,375
 
 ### DJ and live violin (reception, 4 hours, sound and lighting included)
-DJ + live violin starts at $3,500 (same as https://djdxmusic.com/violin-dj-duo-nyc-nj). Wedding rate sheet:
+For weddings and private events:
 - Added to a ceremony or cocktail booking: $3,800 / $4,000 / $4,200
 - Standalone: $4,500 / $4,700 / $4,900
 
@@ -181,7 +181,7 @@ format, hours, guest count and production. DJ + live violin for corporate events
 starts at $3,500.
 
 ### Add-ons and terms
-- Extra hour: $300 per hour (Soul Shades duo quoted)
+- Extra hour: $300 per hour (Violin and Piano Duo (two musicians) quoted)
 - Custom song outside the repertoire: +$200 per song
 - Bookings made less than two weeks out: +25%
 - Zone 4 and destination events are quoted individually

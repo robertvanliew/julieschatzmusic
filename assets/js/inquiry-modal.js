@@ -116,7 +116,7 @@
     '<option value="" disabled selected>Select…</option>' +
     '<optgroup label="Wedding"><option value="wedding-ceremony">Wedding Ceremony</option><option value="wedding-cocktail">Cocktail Hour Only</option>' +
     '<option value="wedding-ceremony-cocktail">Ceremony + Cocktail Hour</option><option value="wedding-full-day">Full Day Soloist (through dinner)</option>' +
-    '<option value="duo-ceremony">Soul Shades · Ceremony</option><option value="duo-ceremony-cocktail">Soul Shades · Ceremony + Cocktail</option></optgroup>' +
+    '<option value="duo-ceremony">Violin and Piano Duo · Ceremony</option><option value="duo-ceremony-cocktail">Violin and Piano Duo · Ceremony + Cocktail</option></optgroup>' +
     '<optgroup label="Private and corporate"><option value="private-1hr">Private Event (1 hour)</option><option value="proposal">Proposal</option>' +
     '<option value="corporate">Corporate Gala / Brand Event</option><option value="dj-dx-julie">DJ DX × Julie (DJ + Live Violin)</option></optgroup>' +
     '<optgroup label="Other"><option value="production">Production &amp; Studio Work</option><option value="other">Other / Not Sure Yet</option></optgroup>' +
