@@ -81,8 +81,7 @@ const ELSE = [
   ['11:11', 'eleven-eleven', '1732253784?i=1732253785', '11-11'],
 ];
 // Prices must match the pack pages, so the two never disagree.
-const beats = read('beats.html');
-[...of('pack'), ...of('bundle')].forEach(id => { const c = between(beats, 'class="pack-cover" href="/sample-pack/' + id + '/"', '</article>'); if (!c.includes('>' + usd(ITEMS[id].price) + '<') || !c.includes(ITEMS[id].cover)) throw Error('price or cover differs from the pack page: ' + id); });
+[...of('pack'), ...of('bundle')].filter(forSale).forEach(id => { const c = read('beats/' + path.basename(ITEMS[id].cover, '.webp') + '.html'); if (!c.includes('<span>' + usd(ITEMS[id].price) + '</span>') || !c.includes('/store/?buy=' + id + '"')) throw Error('price or link differs on the pack page: ' + id); });
 const ALL = 'all-9-packs-bundle', B = ITEMS[ALL], apart = B.has.reduce((n, id) => n + ITEMS[id].price, 0);
 const clip = id => fs.existsSync(path.join(root, 'assets/beats/previews', id + '.mp3')) ? play(id, ITEMS[id], { preview: '/assets/beats/previews/' + id + '.mp3' }) : '';
 const pack = id => { const p = ITEMS[id]; return `
@@ -90,7 +89,7 @@ const pack = id => { const p = ITEMS[id]; return `
           <div class="st-art"><img src="${p.cover}" alt="${esc(p.title)} cover: ${PACK_ALT[id]}" width="1024" height="1024" loading="lazy" decoding="async">${clip(id)}</div>
           <h3>${p.title}</h3>
           <p class="st-meta">${p.by}</p>
-          ${forSale(id) ? buttons(id, p) : `<div class="st-actions"><a class="st-btn" href="/sample-pack/${id}/">See the pack, ${usd(p.price)}</a></div>`}
+          ${buttons(id, p)}
           <div class="st-foot st-foot--plain">${share(id)}</div>
         </li>`; };
 
@@ -144,7 +143,7 @@ const main = `<main class="region-main store" id="store">
           <div class="st-foot st-foot--plain">${share(ALL)}</div>
         </div>
       </div>
-      <ul class="st-grid">${[...of('pack'), ...of('bundle').filter(id => id !== ALL)].map(pack).join('')}
+      <ul class="st-grid">${[...of('pack'), ...of('bundle').filter(id => id !== ALL && forSale(id))].map(pack).join('')}
       </ul>
     </section>
 
@@ -221,7 +220,6 @@ function page(o) {
   swap('<script type="application/ld+json">', '</script>', '<script type="application/ld+json">\n' + JSON.stringify(o.ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Your music' }, null, 2) + '\n');
   t = t.split('<link rel="stylesheet" href="/assets/css/get-up.css">\n').join('');
   t = t.split('<link rel="stylesheet" href="/assets/css/inner-page.css">').join('<link rel="stylesheet" href="/assets/css/inner-page.css">\n<link rel="stylesheet" href="/assets/css/store.css">');
-  t = t.split('<li><a href="/sample-pack-store/">Store</a></li>').join('<li><a href="/store/">Store</a></li>');
   swap('<main class="region-main">', '\n\n  <footer', o.main);
   t = t.split('<script src="/assets/js/get-up.js" defer></script>').join('<script src="/assets/js/' + o.js + '" defer></script>' + (o.js === 'store.js' ? '\n<script src="/assets/js/license.js" defer></script>' : ''));
   return o.after ? o.after(t) : t;

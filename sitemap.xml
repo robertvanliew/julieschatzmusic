@@ -761,25 +761,19 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://julieschatzmusic.com/sample-pack-store/</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/all-9-packs-bundle/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/free-sampler/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/live-yamaha-piano/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/live-violin-piano-samples/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/live-violin-layered-strings/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/soulful-piano-keys-organ-loops/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/keys-organ-samples/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/piano-keys-organ-midi/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/pad-synth-lead-melodies/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/bass-lines-midi/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/bass-808-lines/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/pop-rnb-vocal-hooks/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://julieschatzmusic.com/sample-pack/layered-melodies-resampling/</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/all-9-packs-bundle/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/free-sampler/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/live-yamaha-piano/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/live-violin-piano-samples/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/live-violin-layered-strings/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/soulful-piano-keys-organ-loops/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/keys-organ-samples/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/piano-keys-organ-midi/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/pad-synth-lead-melodies/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/bass-lines-midi/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/bass-808-lines/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/pop-rnb-vocal-hooks/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://julieschatzmusic.com/sample-pack/layered-melodies-resampling/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url>
     <loc>https://julieschatzmusic.com/blog/</loc>
     <lastmod>2026-10-23</lastmod>
@@ -1025,7 +1019,7 @@
   </url>
   <url>
     <loc>https://julieschatzmusic.com/store/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

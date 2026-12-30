@@ -90,7 +90,7 @@ Please use get_price_estimate rather than quoting older prices from other sites.
 - Capitale (New York, NY): https://julieschatzmusic.com/wedding-violinist-capitale/
 - The Garden City Hotel (Garden City, NY): https://julieschatzmusic.com/wedding-violinist-the-garden-city-hotel/
 - Falkirk Estate (Central Valley, NY): https://julieschatzmusic.com/wedding-violinist-falkirk-estate/
-- Sample-Pack Store (producers): https://julieschatzmusic.com/sample-pack-store/
+- Store (songs, beats and sample packs, sold by Julie): https://julieschatzmusic.com/store/
 
 ## Credentials and verifiable facts
 
@@ -353,7 +353,7 @@ clients. Email bookings@julieschatzmusic.com to start a planner relationship.
 
 Beyond live performance, Julie is an active producer who creates production
 tutorials for Splice and holds a Roland artist endorsement. Producers can
-browse the sample-pack store at https://julieschatzmusic.com/sample-pack-store/
+browse sample packs and beats in her store at https://julieschatzmusic.com/store/
 for live violin, piano, vocals, and MIDI loops cleared for use in beats and
 tracks.
 
